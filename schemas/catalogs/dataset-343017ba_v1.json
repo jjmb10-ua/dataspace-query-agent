@@ -1,0 +1,306 @@
+{
+  "@id": "dataset-343017ba",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "ZGF0YXNldC0zNDMwMTdiYQ==:cG9saWN5Om9wZW5fYWNjZXNzOmRhdGFzZXQtMzQzMDE3YmE=",
+    "@type": "odrl:Offer",
+    "odrl:permission": [
+      {
+        "odrl:action": {
+          "@id": "odrl:use"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:derive"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          },
+          {
+            "odrl:action": {
+              "@id": "odrl:shareAlike"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:distribute"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      }
+    ],
+    "odrl:prohibition": [
+      {
+        "odrl:action": {
+          "@id": "odrl:sell"
+        }
+      }
+    ],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Número",
+            "dct:description": "Unique identifier for each treatment plant",
+            "dct:title": "Número",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre",
+            "dct:description": "Name of the sewage treatment plant",
+            "dct:title": "Nombre",
+            "cbm:sampleValue": "ET El Pardo nº1. Adelina Patti",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Volumen (m3)",
+            "dct:description": "Volume of treated wastewater in cubic meters",
+            "dct:title": "Volumen (m3)",
+            "cbm:sampleValue": "4600",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Año construcción",
+            "dct:description": "Year of construction for each treatment plant",
+            "dct:title": "Año construcción",
+            "cbm:sampleValue": "2011",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Vaciado",
+            "dct:description": "Method used to discharge treated water (bombeo, gravedad, mixto)",
+            "dct:title": "Vaciado",
+            "cbm:sampleValue": "Por bombeo",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Cauce vertido",
+            "dct:description": "Location where the treated wastewater is discharged into a river or stream",
+            "dct:title": "Cauce vertido",
+            "cbm:sampleValue": "Margen izquierdo río Manzanares",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "x (m)",
+            "dct:description": "East-west coordinate in meters",
+            "dct:title": "x (m)",
+            "cbm:sampleValue": "433960",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "y (m)",
+            "dct:description": "North-south coordinate in meters",
+            "dct:title": "y (m)",
+            "cbm:sampleValue": "4486240",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Longitud",
+            "dct:description": "Longitude in decimal degrees",
+            "dct:title": "Longitud",
+            "cbm:sampleValue": "-3,7796587",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Latitud",
+            "dct:description": "Latitude in decimal degrees",
+            "dct:title": "Latitud",
+            "cbm:sampleValue": "40,524264",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Codigo Distrito",
+            "dct:description": "District code for each treatment plant",
+            "dct:title": "Codigo Distrito",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Name of the district where each treatment plant is located",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "Fuencarral-El Pardo",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Número",
+            "dct:description": "Unique identifier for each treatment plant",
+            "dct:title": "Número",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre",
+            "dct:description": "Name of the sewage treatment plant",
+            "dct:title": "Nombre",
+            "cbm:sampleValue": "ET El Pardo nº1. Adelina Patti",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Volumen (m3)",
+            "dct:description": "Volume of treated wastewater in cubic meters",
+            "dct:title": "Volumen (m3)",
+            "cbm:sampleValue": "4600",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Año construcción",
+            "dct:description": "Year of construction for each treatment plant",
+            "dct:title": "Año construcción",
+            "cbm:sampleValue": "2011",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Vaciado",
+            "dct:description": "Method used to discharge treated water (bombeo, gravedad, mixto)",
+            "dct:title": "Vaciado",
+            "cbm:sampleValue": "Por bombeo",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Cauce vertido",
+            "dct:description": "Location where the treated wastewater is discharged into a river or stream",
+            "dct:title": "Cauce vertido",
+            "cbm:sampleValue": "Margen izquierdo río Manzanares",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "x (m)",
+            "dct:description": "East-west coordinate in meters",
+            "dct:title": "x (m)",
+            "cbm:sampleValue": "433960",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "y (m)",
+            "dct:description": "North-south coordinate in meters",
+            "dct:title": "y (m)",
+            "cbm:sampleValue": "4486240",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Longitud",
+            "dct:description": "Longitude in decimal degrees",
+            "dct:title": "Longitud",
+            "cbm:sampleValue": "-3,7796587",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Latitud",
+            "dct:description": "Latitude in decimal degrees",
+            "dct:title": "Latitud",
+            "cbm:sampleValue": "40,524264",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Codigo Distrito",
+            "dct:description": "District code for each treatment plant",
+            "dct:title": "Codigo Distrito",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Name of the district where each treatment plant is located",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "Fuencarral-El Pardo",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "CC",
+  "dct:accessRights": "dct:accessRights",
+  "dct:description": "This dataset contains the locations and characteristics of sewage treatment plants in Madrid, Spain. It includes information such as plant number, name, volume, construction year, discharge method, and geographical coordinates.",
+  "dspace:participantId": "AMAEM",
+  "dct:issued": "2026-03-24T21:49:17.201959+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-24T21:49:17.201959+00:00",
+  "dct:title": "Madrid Sewage Treatment Plants Locations",
+  "id": "dataset-343017ba",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "cbm:isSampleOf": "cbm:isSampleOf",
+  "dspace:slug": "sewage"
+}

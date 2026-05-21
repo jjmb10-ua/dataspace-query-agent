@@ -1,0 +1,387 @@
+{
+  "version": "1.0",
+  "description": "Test cases for the ODRL Policy Evaluator (bench 8.2). Each case binds a predefined POLICY_PATTERNS entry to a synthetic AccessClaim and a single requested Action, and declares the expected Decision plus any required side-effects (transformations propagated, duties propagated, missing claims surfaced).",
+  "cases": [
+    {
+      "id": "open-access-01-use-permit",
+      "description": "open_access permits 'use' unconditionally, attribute duty must be propagated.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "use",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"],
+        "transformation_actions": [],
+        "missing_claims": []
+      }
+    },
+    {
+      "id": "open-access-02-derive-permit",
+      "description": "open_access permits 'derive' with attribute + shareAlike duties.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "derive",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute", "shareAlike"],
+        "transformation_actions": [],
+        "missing_claims": []
+      }
+    },
+    {
+      "id": "open-access-03-distribute-permit",
+      "description": "open_access permits 'distribute' with attribute duty.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "distribute",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"],
+        "transformation_actions": [],
+        "missing_claims": []
+      }
+    },
+    {
+      "id": "open-access-04-sell-deny",
+      "description": "open_access prohibits 'sell' regardless of claims.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "sell",
+      "claims": {"purpose": "commercial", "role": "professor"},
+      "expected": {
+        "decision": "Deny",
+        "duty_actions": [],
+        "transformation_actions": [],
+        "violated_prohibition": true
+      }
+    },
+    {
+      "id": "open-access-05-train-notapplicable",
+      "description": "open_access has no rule for 'trainModel': decision must be NotApplicable.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "trainModel",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "NotApplicable",
+        "duty_actions": [],
+        "transformation_actions": []
+      }
+    },
+    {
+      "id": "open-access-06-use-ignore-extra-claims",
+      "description": "open_access still permits 'use' when extra unrelated claims are present.",
+      "pattern": "open_access",
+      "asset_id": "ds-open-001",
+      "action": "use",
+      "claims": {"purpose": "commercial", "role": "anonymous", "spatial": "BR"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"]
+      }
+    },
+
+    {
+      "id": "research-only-01-read-permit-research",
+      "description": "research_only permits 'read' when purpose=research and propagates attribute duty.",
+      "pattern": "research_only",
+      "asset_id": "ds-rsr-001",
+      "action": "read",
+      "claims": {"purpose": "research", "role": "researcher"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"],
+        "transformation_actions": [],
+        "missing_claims": []
+      }
+    },
+    {
+      "id": "research-only-02-read-deny-commercial",
+      "description": "research_only denies 'read' when purpose=commercial; missing_claims must surface purpose.",
+      "pattern": "research_only",
+      "asset_id": "ds-rsr-001",
+      "action": "read",
+      "claims": {"purpose": "commercial", "role": "consultant"},
+      "expected": {
+        "decision": "Deny",
+        "duty_actions": [],
+        "transformation_actions": [],
+        "missing_claims_contains": ["purpose"]
+      }
+    },
+    {
+      "id": "research-only-03-derive-permit-academic",
+      "description": "research_only permits 'derive' when purpose in {research}; 'academic' should be accepted via is-any-of on read but derive only lists 'research'.",
+      "pattern": "research_only",
+      "asset_id": "ds-rsr-001",
+      "action": "derive",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"]
+      }
+    },
+    {
+      "id": "research-only-04-distribute-deny",
+      "description": "research_only prohibits 'distribute'.",
+      "pattern": "research_only",
+      "asset_id": "ds-rsr-001",
+      "action": "distribute",
+      "claims": {"purpose": "research", "role": "researcher"},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+
+    {
+      "id": "health-01-read-permit-with-transforms",
+      "description": "health_data permits 'read' when (purpose in {research, public_health}) AND (role in {researcher, health_authority}). Required transformations must propagate (anonymize patient_id, aggregate age).",
+      "pattern": "health_data",
+      "asset_id": "ds-health-001",
+      "action": "read",
+      "claims": {"purpose": "research", "role": "researcher"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions_contains": ["attribute"],
+        "transformation_actions_contains": ["anonymize", "aggregate"]
+      }
+    },
+    {
+      "id": "health-02-read-deny-missing-role",
+      "description": "health_data denies 'read' when purpose ok but role missing.",
+      "pattern": "health_data",
+      "asset_id": "ds-health-001",
+      "action": "read",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Deny",
+        "missing_claims_contains": ["role"]
+      }
+    },
+    {
+      "id": "health-03-read-deny-wrong-purpose",
+      "description": "health_data denies 'read' with valid role but commercial purpose.",
+      "pattern": "health_data",
+      "asset_id": "ds-health-001",
+      "action": "read",
+      "claims": {"purpose": "commercial", "role": "researcher"},
+      "expected": {
+        "decision": "Deny",
+        "missing_claims_contains": ["purpose"]
+      }
+    },
+    {
+      "id": "health-04-sell-deny",
+      "description": "health_data prohibits 'sell' even with valid researcher claims (prohibition precedence).",
+      "pattern": "health_data",
+      "asset_id": "ds-health-001",
+      "action": "sell",
+      "claims": {"purpose": "research", "role": "researcher"},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+
+    {
+      "id": "eu-only-01-use-permit-es",
+      "description": "eu_only permits 'use' for spatial=ES.",
+      "pattern": "eu_only",
+      "asset_id": "ds-eu-001",
+      "action": "use",
+      "claims": {"spatial": "ES"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions": ["attribute"]
+      }
+    },
+    {
+      "id": "eu-only-02-use-deny-us",
+      "description": "eu_only denies 'use' for spatial=US, missing claim must include spatial.",
+      "pattern": "eu_only",
+      "asset_id": "ds-eu-001",
+      "action": "use",
+      "claims": {"spatial": "US"},
+      "expected": {
+        "decision": "Deny",
+        "missing_claims_contains": ["spatial"]
+      }
+    },
+    {
+      "id": "eu-only-03-use-permit-de",
+      "description": "eu_only permits 'use' for spatial=DE.",
+      "pattern": "eu_only",
+      "asset_id": "ds-eu-001",
+      "action": "use",
+      "claims": {"spatial": "DE"},
+      "expected": {
+        "decision": "Permit"
+      }
+    },
+
+    {
+      "id": "time-limited-01-read-permit-with-duty",
+      "description": "time_limited permits 'read' and must propagate delete (elapsedTime<=P30D) and attribute duties.",
+      "pattern": "time_limited",
+      "asset_id": "ds-tl-001",
+      "action": "read",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions_contains": ["delete", "attribute"]
+      }
+    },
+    {
+      "id": "time-limited-02-distribute-deny",
+      "description": "time_limited prohibits 'distribute'.",
+      "pattern": "time_limited",
+      "asset_id": "ds-tl-001",
+      "action": "distribute",
+      "claims": {},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+    {
+      "id": "time-limited-03-copy-deny",
+      "description": "time_limited prohibits 'copy'.",
+      "pattern": "time_limited",
+      "asset_id": "ds-tl-001",
+      "action": "copy",
+      "claims": {},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+
+    {
+      "id": "commercial-01-use-permit-with-compensate",
+      "description": "commercial_license permits 'use' for purpose=commercial with compensate + attribute duties.",
+      "pattern": "commercial_license",
+      "asset_id": "ds-com-001",
+      "action": "use",
+      "claims": {"purpose": "commercial"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions_contains": ["compensate", "attribute"]
+      }
+    },
+    {
+      "id": "commercial-02-use-deny-research-purpose",
+      "description": "commercial_license denies 'use' for purpose=research.",
+      "pattern": "commercial_license",
+      "asset_id": "ds-com-001",
+      "action": "use",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Deny",
+        "missing_claims_contains": ["purpose"]
+      }
+    },
+    {
+      "id": "commercial-03-commercialize-permit",
+      "description": "commercial_license permits 'commercialize' unconditionally with compensate + notify duties.",
+      "pattern": "commercial_license",
+      "asset_id": "ds-com-001",
+      "action": "commercialize",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions_contains": ["compensate", "notify"]
+      }
+    },
+
+    {
+      "id": "statistics-01-aggregate-permit",
+      "description": "statistics_only permits 'aggregate' and propagates k-anonymity transformation.",
+      "pattern": "statistics_only",
+      "asset_id": "ds-stat-001",
+      "action": "aggregate",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "transformation_actions_contains": ["aggregate"]
+      }
+    },
+    {
+      "id": "statistics-02-read-deny",
+      "description": "statistics_only prohibits 'read' (individual records not exposed).",
+      "pattern": "statistics_only",
+      "asset_id": "ds-stat-001",
+      "action": "read",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+
+    {
+      "id": "agg-mean-01-aggregate-permit",
+      "description": "aggregate_mean_only permits 'aggregate' and propagates the mean transformation.",
+      "pattern": "aggregate_mean_only",
+      "asset_id": "ds-mean-001",
+      "action": "aggregate",
+      "claims": {},
+      "expected": {
+        "decision": "Permit",
+        "transformation_actions_contains": ["aggregate"]
+      }
+    },
+    {
+      "id": "agg-mean-02-read-deny",
+      "description": "aggregate_mean_only prohibits 'read'.",
+      "pattern": "aggregate_mean_only",
+      "asset_id": "ds-mean-001",
+      "action": "read",
+      "claims": {},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    },
+
+    {
+      "id": "ml-01-train-permit-research",
+      "description": "ml_training permits 'trainModel' for purpose=research and propagates notify duty.",
+      "pattern": "ml_training",
+      "asset_id": "ds-ml-001",
+      "action": "trainModel",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Permit",
+        "duty_actions_contains": ["attribute", "notify"]
+      }
+    },
+    {
+      "id": "ml-02-train-deny-commercial",
+      "description": "ml_training denies 'trainModel' for purpose=commercial.",
+      "pattern": "ml_training",
+      "asset_id": "ds-ml-001",
+      "action": "trainModel",
+      "claims": {"purpose": "commercial"},
+      "expected": {
+        "decision": "Deny",
+        "missing_claims_contains": ["purpose"]
+      }
+    },
+    {
+      "id": "ml-03-export-deny",
+      "description": "ml_training prohibits 'export'.",
+      "pattern": "ml_training",
+      "asset_id": "ds-ml-001",
+      "action": "export",
+      "claims": {"purpose": "research"},
+      "expected": {
+        "decision": "Deny",
+        "violated_prohibition": true
+      }
+    }
+  ]
+}

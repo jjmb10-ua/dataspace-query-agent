@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "description": "Ground-truth corpus for the type-inference benchmark (8.1). Each entry is a synthetic column: a header, a list of sample values, and the expected ColumnType. The corpus is biased towards edge cases in Spanish-locale temporal detection because that is where the system extends the literature (Sherlock, van den Burg, Sato) beyond the off-the-shelf behaviour of pandas / dateutil.",
+  "columns": [
+    {"id": "str-01", "column_name": "municipio", "sample_values": ["Alicante", "Elche", "Orihuela", "Torrevieja", "San Vicente"], "expected_type": "string", "source": "stress-es", "notes": "Pure categorical text."},
+    {"id": "str-02", "column_name": "direccion", "sample_values": ["Calle Mayor 12", "Av. Constitucion 5", "Plaza Espana 1", "Camino del Mar 24"], "expected_type": "string", "source": "stress-es", "notes": "Free-text address."},
+    {"id": "str-03", "column_name": "codigo_postal", "sample_values": ["03001", "03002", "03003", "03004", "03005"], "expected_type": "string", "source": "stress-es", "keep_as_object": true, "notes": "Leading-zero postal codes must stay STRING; coercing to INT loses information. Simulates pd.read_csv(dtype={'codigo_postal': str})."},
+    {"id": "str-04", "column_name": "dni", "sample_values": ["12345678A", "87654321B", "11223344C"], "expected_type": "string", "source": "stress-es", "notes": "Spanish DNI: digits + check letter."},
+    {"id": "str-05", "column_name": "telefono", "sample_values": ["+34 600 123 456", "+34 965 12 34 56", "+34 911 222 333"], "expected_type": "string", "source": "stress-es", "notes": "Phone with country code and spaces."},
+    {"id": "str-06", "column_name": "url_recurso", "sample_values": ["https://example.es/data/1", "https://example.es/data/2"], "expected_type": "string", "source": "stress-es", "notes": "URL."},
+    {"id": "str-07", "column_name": "descripcion_evento", "sample_values": ["Mantenimiento programado", "Lectura mensual", "Revision anual"], "expected_type": "string", "source": "stress-es", "notes": "Free-text description."},
+    {"id": "str-08", "column_name": "porcentaje_txt", "sample_values": ["12%", "23%", "45%", "9%"], "expected_type": "string", "source": "stress-es", "notes": "Percent strings stay STRING (no PERCENT type)."},
+
+    {"id": "int-01", "column_name": "num_clientes", "sample_values": ["120", "350", "1200", "85", "450"], "expected_type": "integer", "source": "stress-es", "notes": "Plain integer count."},
+    {"id": "int-02", "column_name": "factura_id", "sample_values": ["10001", "10002", "10003", "10004", "10005"], "expected_type": "integer", "source": "stress-es", "notes": "Sequential numeric ID, no temporal hint."},
+    {"id": "int-03", "column_name": "lecturas_totales", "sample_values": ["5", "12", "8", "3", "15"], "expected_type": "integer", "source": "stress-es", "notes": "Small-magnitude integers."},
+    {"id": "int-04", "column_name": "factura_num", "sample_values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "expected_type": "integer", "source": "stress-es", "notes": "Integers in [1,12] but NO temporal name -> must stay INTEGER (not PERIOD)."},
+    {"id": "int-05", "column_name": "edad", "sample_values": ["35", "42", "28", "67", "55"], "expected_type": "integer", "source": "stress-es", "notes": "Age values are not periods even though in plausible year range."},
+    {"id": "int-06", "column_name": "boolean_as_int", "sample_values": ["0", "1", "0", "1", "1", "0"], "expected_type": "integer", "source": "stress-es", "notes": "1/0 not 'true'/'false': stays INTEGER (no boolean inference)."},
+
+    {"id": "flt-01", "column_name": "m3_facturados", "sample_values": ["125.5", "230.7", "180.2", "425.8", "98.3"], "expected_type": "float", "source": "stress-es", "notes": "Decimal volume."},
+    {"id": "flt-02", "column_name": "precio_eur", "sample_values": ["1.50", "2.30", "1.80", "4.25"], "expected_type": "float", "source": "stress-es", "notes": "Decimal currency."},
+    {"id": "flt-03", "column_name": "consumo_negativo", "sample_values": ["-12.5", "-3.7", "-1.2", "-8.4"], "expected_type": "float", "source": "stress-es", "notes": "Negative floats (e.g. net balance)."},
+    {"id": "flt-04", "column_name": "importe_es", "sample_values": ["1.234,56", "23.450,80", "850,25", "12.000,00"], "expected_type": "float", "source": "stress-es", "notes": "Spanish thousands separator with decimal comma."},
+
+    {"id": "bool-01", "column_name": "activo", "sample_values": ["true", "false", "true", "true", "false"], "expected_type": "boolean", "source": "stress-es", "notes": "English boolean literals."},
+    {"id": "bool-02", "column_name": "verificado", "sample_values": ["True", "False", "True", "False"], "expected_type": "boolean", "source": "stress-es", "notes": "Title-case booleans."},
+
+    {"id": "date-01", "column_name": "fecha_lectura", "sample_values": ["2024-01-15", "2024-02-20", "2024-03-15", "2024-04-10", "2024-05-05"], "expected_type": "date", "source": "stress-es", "notes": "ISO 8601 date format."},
+    {"id": "date-02", "column_name": "fecha_emision", "sample_values": ["15/03/2024", "20/03/2024", "25/03/2024", "30/03/2024"], "expected_type": "date", "source": "stress-es", "notes": "European dd/mm/yyyy."},
+    {"id": "date-03", "column_name": "fecha_alta", "sample_values": ["15-03-2024", "20-03-2024", "25-03-2024", "30-03-2024"], "expected_type": "date", "source": "stress-es", "notes": "European dd-mm-yyyy."},
+    {"id": "date-04", "column_name": "fecha_dots", "sample_values": ["15.03.2024", "20.03.2024", "25.03.2024"], "expected_type": "date", "source": "stress-es", "notes": "Central European dd.mm.yyyy."},
+    {"id": "date-05", "column_name": "fecha_compacta", "sample_values": ["20240115", "20240220", "20240315", "20240410"], "expected_type": "date", "source": "stress-es", "notes": "Compact YYYYMMDD."},
+    {"id": "date-06", "column_name": "fecha_con_ruido", "sample_values": ["2024-01-15", "2024-02-20", "2024-03-15", "2024-04-10", "2024-05-05", "N/A", "2024-06-12", "2024-07-08", "2024-08-01", "2024-09-30"], "expected_type": "date", "source": "stress-es", "notes": "1 noisy value out of 10 (90% coverage), above 80% threshold."},
+
+    {"id": "dt-01", "column_name": "timestamp", "sample_values": ["2024-01-15 10:30:00", "2024-01-15 14:15:30", "2024-01-16 09:00:00", "2024-01-16 11:45:12"], "expected_type": "datetime", "source": "stress-es", "notes": "ISO datetime with space separator."},
+    {"id": "dt-02", "column_name": "created_at", "sample_values": ["2024-01-15T10:30:00", "2024-01-15T14:15:30", "2024-01-16T09:00:00"], "expected_type": "datetime", "source": "stress-es", "notes": "ISO 8601 with T separator."},
+    {"id": "dt-03", "column_name": "updated_utc", "sample_values": ["2024-01-15T10:30:00Z", "2024-01-15T14:15:30Z", "2024-01-16T09:00:00Z"], "expected_type": "datetime", "source": "stress-es", "notes": "ISO 8601 with Z (UTC)."},
+    {"id": "dt-04", "column_name": "hora_lectura", "sample_values": ["15/03/2024 10:30:00", "15/03/2024 14:15:00", "16/03/2024 09:00:00"], "expected_type": "datetime", "source": "stress-es", "notes": "European with time."},
+    {"id": "dt-05", "column_name": "registrado_us", "sample_values": ["2024-01-15T10:30:00.123456", "2024-01-15T14:15:30.789012"], "expected_type": "datetime", "source": "stress-es", "notes": "Microsecond precision."},
+
+    {"id": "per-01", "column_name": "trimestre_es", "sample_values": ["T1 2024", "T2 2024", "T3 2024", "T4 2024", "T1 2025"], "expected_type": "period", "source": "stress-es", "notes": "Spanish quarter format 'T1 YYYY'."},
+    {"id": "per-02", "column_name": "trimestre_q", "sample_values": ["2024Q1", "2024Q2", "2024Q3", "2024Q4"], "expected_type": "period", "source": "stress-es", "notes": "Anglo quarter format YYYYQn."},
+    {"id": "per-03", "column_name": "trimestre_dash", "sample_values": ["T1-2024", "T2-2024", "T3-2024", "T4-2024"], "expected_type": "period", "source": "stress-es", "notes": "Quarter with dash separator."},
+    {"id": "per-04", "column_name": "trimestre_inv", "sample_values": ["2024 T1", "2024 T2", "2024 T3", "2024 T4"], "expected_type": "period", "source": "stress-es", "notes": "Year-first quarter format."},
+    {"id": "per-05", "column_name": "periodo_anomes", "sample_values": ["2024-01", "2024-02", "2024-03", "2024-04", "2024-05"], "expected_type": "period", "source": "stress-es", "notes": "Year-month YYYY-MM."},
+    {"id": "per-06", "column_name": "año", "sample_values": ["2020", "2021", "2022", "2023", "2024", "2025"], "expected_type": "period", "source": "stress-es", "notes": "Year-as-integer reclassified via temporal name 'año'."},
+    {"id": "per-07", "column_name": "anyo", "sample_values": ["2020", "2021", "2022", "2023", "2024"], "expected_type": "period", "source": "stress-es", "notes": "Year-as-integer with 'anyo' (Valencian-style spelling)."},
+    {"id": "per-08", "column_name": "year_emision", "sample_values": ["2020", "2021", "2022", "2023"], "expected_type": "period", "source": "stress-es", "notes": "Year-as-integer with English temporal name."},
+    {"id": "per-09", "column_name": "mes", "sample_values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"], "expected_type": "period", "source": "stress-es", "notes": "Month-as-integer reclassified via month name 'mes'."},
+    {"id": "per-10", "column_name": "month", "sample_values": ["1", "2", "3", "4", "5", "6"], "expected_type": "period", "source": "stress-es", "notes": "Month-as-integer with English month name."},
+    {"id": "per-11", "column_name": "periodo_factura", "sample_values": ["2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1"], "expected_type": "period", "source": "stress-es", "notes": "Period with 'periodo' name + quarter values."},
+    {"id": "per-12", "column_name": "ano_factura", "sample_values": ["2018", "2019", "2020", "2021", "2022"], "expected_type": "period", "source": "stress-es", "notes": "'ano' (no tilde) + year values."},
+
+    {"id": "amb-01", "column_name": "mes_facturacion", "sample_values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "expected_type": "period", "source": "stress-es", "notes": "Disambiguation: integers in [1,12] WITH temporal name -> PERIOD."},
+    {"id": "amb-02", "column_name": "num_pedido", "sample_values": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], "expected_type": "integer", "source": "stress-es", "notes": "Disambiguation: integers in [1,12] WITHOUT temporal name -> stays INTEGER."},
+    {"id": "amb-03", "column_name": "ranking", "sample_values": ["1", "2", "3", "4", "5"], "expected_type": "integer", "source": "stress-es", "notes": "Small-magnitude integer without temporal name."},
+    {"id": "amb-04", "column_name": "edad_anios", "sample_values": ["35", "42", "28", "67", "55", "30"], "expected_type": "integer", "source": "stress-es", "notes": "Edge case: 'anios' contains 'año' substring but values are ages, not years. NOTE: this is a known-hard case for the current detector; documenting expected behaviour."},
+    {"id": "amb-05", "column_name": "fecha_corta", "sample_values": ["15/03/24", "20/03/24", "25/03/24"], "expected_type": "date", "source": "stress-es", "notes": "European short-year dd/mm/yy."},
+    {"id": "amb-06", "column_name": "periodo_libre", "sample_values": ["mañana", "tarde", "noche", "mañana"], "expected_type": "string", "source": "stress-es", "notes": "'periodo' name but categorical text -> stays STRING."},
+
+    {"id": "unk-01", "column_name": "campo_vacio", "sample_values": [], "expected_type": "unknown", "source": "stress-es", "notes": "Empty column -> UNKNOWN."}
+  ]
+}

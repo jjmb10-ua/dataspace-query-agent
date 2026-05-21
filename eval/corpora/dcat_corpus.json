@@ -1,0 +1,824 @@
+{
+  "version": "2.0",
+  "scraped_at": "2026-05-17T12:05:46+00:00",
+  "source": "https://dadesobertes.gva.es",
+  "description": "Normalized DCAT corpus for benchmark 8.3. Each entry holds the expected title, description and CSV-derived schema; the bench compares this snapshot against the catalog produced by the agent. To refresh, re-run eval.tools.scrape_dadesobertes.",
+  "datasets": [
+    {
+      "package_id": "mer-soc-agr-transformacio",
+      "theme": "agricultura",
+      "label": "Sociedades Agrarias de Transformación",
+      "csv_path": "eval/corpora/dcat_downloads/mer-soc-agr-transformacio/data.csv",
+      "expected": {
+        "title": "Sociedades Agrarias de Transformación cuyo ámbito sea la Comunidad Valenciana",
+        "description": "En este conjunto de datos se presentan las Sociedades Agrarias de Transformación (SAT) cuyo ámbito sea la Comunidad Valenciana inscritas tanto en el entonces Registro General de Sociedades Agrarias de Transformación del Ministerio de Agricultura, Pesca y Alimentación como posteriormente, en virtud de las transferencias de competencias, en el Registro de Sociedades Agrarias de Transformación de la Comunidad Valenciana. Las SAT son sociedades civiles de finalidad económico-social en orden a la producción, transformación y comercialización de productos agrícolas, ganaderos o forestales, la realización de mejoras en el medio rural, promoción y desarrollo agrarios y la presentación de servicios comunes que sirvan a aquella finalidad. Estas gozan de personalidad jurídica y tienen plena capacidad de obrar desde su inscripción en el mencionado registro.",
+        "fields": [
+          {
+            "name": "Nº REGISTRO",
+            "datatype": "string"
+          },
+          {
+            "name": "DENOMINACIÓN",
+            "datatype": "string"
+          },
+          {
+            "name": "FECHA ALTA",
+            "datatype": "string"
+          },
+          {
+            "name": "SITUACIÓN",
+            "datatype": "string"
+          },
+          {
+            "name": "FECHA BAJA PROVISIONAL",
+            "datatype": "string"
+          },
+          {
+            "name": "FECHA DISOLUCIÓN",
+            "datatype": "string"
+          },
+          {
+            "name": "DURACIÓN",
+            "datatype": "string"
+          },
+          {
+            "name": "RESPONSABILIDAD",
+            "datatype": "string"
+          },
+          {
+            "name": "DOMICILIO SOCIAL",
+            "datatype": "string"
+          },
+          {
+            "name": "MUNICIPIO",
+            "datatype": "string"
+          },
+          {
+            "name": "PROVÍNCIA",
+            "datatype": "string"
+          },
+          {
+            "name": "C.P.",
+            "datatype": "string"
+          },
+          {
+            "name": "Nº SOCIOS",
+            "datatype": "number"
+          },
+          {
+            "name": " CAPITAL EUROS ",
+            "datatype": "string"
+          },
+          {
+            "name": "VOLUMEN NEGOCIOS",
+            "datatype": "string"
+          },
+          {
+            "name": "OBJETO SOCIAL",
+            "datatype": "string"
+          },
+          {
+            "name": "CULTIVO PRINCIPAL",
+            "datatype": "string"
+          },
+          {
+            "name": "CULTIVOA",
+            "datatype": "string"
+          },
+          {
+            "name": "CULTIVOB",
+            "datatype": "string"
+          },
+          {
+            "name": "GANADERIAP",
+            "datatype": "string"
+          },
+          {
+            "name": "GANADERIAS",
+            "datatype": "string"
+          },
+          {
+            "name": "HASBENEFIC",
+            "datatype": "number"
+          },
+          {
+            "name": "CABEZASBEN",
+            "datatype": "number"
+          },
+          {
+            "name": "SECANO",
+            "datatype": "number"
+          },
+          {
+            "name": "REGADIO",
+            "datatype": "number"
+          },
+          {
+            "name": "Unnamed: 25",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "san-pub-ev-esperanza-vida",
+      "theme": "salud",
+      "label": "Esperanza de vida",
+      "csv_path": "eval/corpora/dcat_downloads/san-pub-ev-esperanza-vida/data.csv",
+      "expected": {
+        "title": "Esperanza de vida en la Comunitat Valenciana",
+        "description": "Número medio de años que espera vivir una persona con una edad determinada (0 o 65 años), siempre que se mantengan las actuales tasas de mortalidad observadas. Para el cálculo de las tasas específicas por edad que se utilizan en la tabla de vida, se han utilizado la población del padrón municipal continuo y censo de población anual (Portal Estadístico de la Generalitat Valenciana) a nivel Comunitat Valenciana y provincial; y la población del Sistema Información Poblacional de la Conselleria de Sanitat, a nivel departamento de salud.",
+        "fields": [
+          {
+            "name": "periodo",
+            "datatype": "string"
+          },
+          {
+            "name": "sexo",
+            "datatype": "string"
+          },
+          {
+            "name": "comunitat_valenciana",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_alicante",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_castellon",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_valencia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_vinaros",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_castello",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_laplana",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_sagunt",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_clinic_malvarrosa",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_vilanova_lliria",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_valencia_lafe",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_requena",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_valencia_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_doctor_peset",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_ribera",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_gandia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_denia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_xativa_ontinyent",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_alcoi",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_marina_baixa",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_sant_joan_alacant",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elda",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_alacant_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elx_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_orihuela",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_torrevieja",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_manises",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elx_crevillent",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "sal-int-ve",
+      "theme": "salud-publica",
+      "label": "Interrupciones voluntarias del embarazo",
+      "csv_path": "eval/corpora/dcat_downloads/sal-int-ve/data.csv",
+      "expected": {
+        "title": "Interrupciones voluntarias del embarazo en la Comunitat Valenciana",
+        "description": "Indicador sobre interrupciones voluntarias del embarazo elaborado por el Registro de Interrupciones Voluntarias del Embarazo de la Comunitat Valenciana. Para el cálculo de las tasas, se han utilizado como denominadores, la población del padrón municipal continuo y censo de población anual (Portal Estadístico de la Generalitat Valenciana) a nivel Comunitat Valenciana y provincial; y la población del Sistema de Información Poblacional de la Conselleria de Sanitat, a nivel departamento de salud.",
+        "fields": [
+          {
+            "name": "periodo",
+            "datatype": "string"
+          },
+          {
+            "name": "comunitat_valenciana",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_alicante",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_castellon",
+            "datatype": "number"
+          },
+          {
+            "name": "prov_valencia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_vinaros",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_castello",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_laplana",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_sagunt",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_clinic_malvarrosa",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_vilanova_lliria",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_valencia_lafe",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_requena",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_valencia_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_doctor_peset",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_ribera",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_gandia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_denia",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_xativa_ontinyent",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_alcoi",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_marina_baixa",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_sant_joan_alacant",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elda",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_alacant_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elx_hospital_general",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_orihuela",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_torrevieja",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_manises",
+            "datatype": "number"
+          },
+          {
+            "name": "dpto_salud_elx_crevillent",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "edu-alu-danza-2025",
+      "theme": "educacion",
+      "label": "Alumnado de Conservatorios de Danza 2025",
+      "csv_path": "eval/corpora/dcat_downloads/edu-alu-danza-2025/data.csv",
+      "expected": {
+        "title": "Alumnado matriculado en Conservatorios Profesionales de Danza 2025",
+        "description": "Detalle de alumnado matriculado en los Conservatorios Profesionales de Danza desglosado por especialidad.",
+        "fields": [
+          {
+            "name": "ANYO_ACADEMICO",
+            "datatype": "string"
+          },
+          {
+            "name": "COD_PROV",
+            "datatype": "number"
+          },
+          {
+            "name": "NOM_PROV",
+            "datatype": "string"
+          },
+          {
+            "name": "COD_MUN",
+            "datatype": "number"
+          },
+          {
+            "name": "NOM_MUN",
+            "datatype": "string"
+          },
+          {
+            "name": "COD_CONSER",
+            "datatype": "number"
+          },
+          {
+            "name": "NOM_CONSER",
+            "datatype": "string"
+          },
+          {
+            "name": "COD_GRADO",
+            "datatype": "string"
+          },
+          {
+            "name": "DESC_GRADO",
+            "datatype": "string"
+          },
+          {
+            "name": "ESPECIALIDAD",
+            "datatype": "string"
+          },
+          {
+            "name": "CURSO",
+            "datatype": "string"
+          },
+          {
+            "name": "MUJERES",
+            "datatype": "number"
+          },
+          {
+            "name": "HOMBRES",
+            "datatype": "number"
+          },
+          {
+            "name": "OTROS",
+            "datatype": "number"
+          },
+          {
+            "name": "TOTAL_MATRICULACIONES",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "tra-hyr-atmv-horaris-i-rutes",
+      "theme": "transporte",
+      "label": "Horarios y rutas transporte ATMV",
+      "csv_path": "eval/corpora/dcat_downloads/tra-hyr-atmv-horaris-i-rutes/data.csv",
+      "expected": {
+        "title": "Itinerarios y horarios de los servicios de transporte público interurbano en autobús",
+        "description": "Estos archivos en formato csv y gtfs contienen todos los itinerarios y rutas que realizan los distintos servicios de transporte público interurbano en autobús concesionados por la Generalitat. Se genera diariamente incluyendo las modificaciones que se hayan comunicado en cuanto a modificaciones de trazado y horarios puntuales. Contiene los horarios referidos hasta los 10 días siguientes. Este tipo de archivos son usados por determinados software con el fin de establecer rutas multimodales y orientar respecto de las posibilidades de transporte que se disponen entre dos puntos del territorio. Más información en los ficheros GTFS en http://gtfs.org/es/",
+        "fields": [
+          {
+            "name": "agency_id",
+            "datatype": "number"
+          },
+          {
+            "name": "agency_name",
+            "datatype": "string"
+          },
+          {
+            "name": "agency_url",
+            "datatype": "string"
+          },
+          {
+            "name": "agency_timezone",
+            "datatype": "string"
+          },
+          {
+            "name": "agency_lang",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "emp-erte-dana-pob",
+      "theme": "empleo",
+      "label": "ERTE DANA por población",
+      "csv_path": "eval/corpora/dcat_downloads/emp-erte-dana-pob/data.csv",
+      "expected": {
+        "title": "Expedientes de regulación temporal de empleo ERTE - DANA, por poblaciones desde el 29 de octubre de 2024",
+        "description": "Consulta detallada de los centros de trabajo afectados por expedientes de regulación temporal de empleo (ERTE) de la Comunitat Valenciana por fuerza mayor, DANA, desde el 29 de octubre del 2024",
+        "fields": [
+          {
+            "name": "autoridad_laboral",
+            "datatype": "string"
+          },
+          {
+            "name": "fecha_solicitud",
+            "datatype": "string"
+          },
+          {
+            "name": "fecha_res_fm",
+            "datatype": "string"
+          },
+          {
+            "name": "fecha_spee",
+            "datatype": "string"
+          },
+          {
+            "name": "tipo_resolucion",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_cnae",
+            "datatype": "number"
+          },
+          {
+            "name": "desc_cnae",
+            "datatype": "string"
+          },
+          {
+            "name": "sector",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_municipio",
+            "datatype": "number"
+          },
+          {
+            "name": "empresa_municipio",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_provincia",
+            "datatype": "number"
+          },
+          {
+            "name": "empresa_provincia",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_localidad_centro_trab",
+            "datatype": "number"
+          },
+          {
+            "name": "localidad_centro_trab",
+            "datatype": "string"
+          },
+          {
+            "name": "total_trab",
+            "datatype": "number"
+          },
+          {
+            "name": "total_trab_hombres",
+            "datatype": "number"
+          },
+          {
+            "name": "total_trab_mujeres",
+            "datatype": "number"
+          },
+          {
+            "name": "total_trab_sindet",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "cul-agc-ivc",
+      "theme": "cultura",
+      "label": "Agenda cultural IVC",
+      "csv_path": "eval/corpora/dcat_downloads/cul-agc-ivc/data.csv",
+      "expected": {
+        "title": "Agenda cultural del Institut Valencià de Cultura (IVC)",
+        "description": "Información sobre la agenda cultural del Institut Valencià de Cultura. Incluye todos los espectáculos, sesiones y actividades programadas en los espacios del IVC en Alicante, València, Castellón y Peñíscola, de sus diferentes áreas: Artes Escénicas, Música, Filmoteca y Museos.",
+        "fields": [
+          {
+            "name": "titulo_evento",
+            "datatype": "string"
+          },
+          {
+            "name": "tipo_evento",
+            "datatype": "string"
+          },
+          {
+            "name": "fecha_inicio",
+            "datatype": "string"
+          },
+          {
+            "name": "fecha_fin",
+            "datatype": "string"
+          },
+          {
+            "name": "hora",
+            "datatype": "string"
+          },
+          {
+            "name": "duracion",
+            "datatype": "string"
+          },
+          {
+            "name": "provincia",
+            "datatype": "string"
+          },
+          {
+            "name": "municipio",
+            "datatype": "string"
+          },
+          {
+            "name": "lugar_evento",
+            "datatype": "string"
+          },
+          {
+            "name": "direccion",
+            "datatype": "string"
+          },
+          {
+            "name": "cp",
+            "datatype": "number"
+          },
+          {
+            "name": "precio",
+            "datatype": "string"
+          },
+          {
+            "name": "latitud",
+            "datatype": "string"
+          },
+          {
+            "name": "longitud",
+            "datatype": "string"
+          },
+          {
+            "name": "web",
+            "datatype": "string"
+          },
+          {
+            "name": "idioma",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "med-est-cont-atmos",
+      "theme": "medio-ambiente",
+      "label": "Estaciones de Vigilancia Atmosférica",
+      "csv_path": "eval/corpora/dcat_downloads/med-est-cont-atmos/data.csv",
+      "expected": {
+        "title": "Estaciones de la Red Valenciana de Vigilancia y Control de la Contaminación Atmosférica",
+        "description": "La Comunidad Valenciana dispone de una red de estaciones que permite realizar un seguimiento de los niveles de los contaminantes atmosféricos más importantes de las principales áreas urbanas e industriales, y este control se extiende a la totalidad de la Comunidad Valenciana. Este conjunto de datos muestra tanto las estaciones activas como las históricas que han formado parte de la RVVCCA.",
+        "fields": [
+          {
+            "name": "cd_estacion",
+            "datatype": "number"
+          },
+          {
+            "name": "ds_estacion",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_provincia",
+            "datatype": "number"
+          },
+          {
+            "name": "provincia",
+            "datatype": "string"
+          },
+          {
+            "name": "cod_municipio",
+            "datatype": "number"
+          },
+          {
+            "name": "municipio",
+            "datatype": "string"
+          },
+          {
+            "name": "activa",
+            "datatype": "string"
+          },
+          {
+            "name": "latitud",
+            "datatype": "number"
+          },
+          {
+            "name": "longitud",
+            "datatype": "number"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "atv-oficines-liquidadores-centres-gestors",
+      "theme": "administracion-publica",
+      "label": "Puntos de atención al contribuyente ATV",
+      "csv_path": "eval/corpora/dcat_downloads/atv-oficines-liquidadores-centres-gestors/data.csv",
+      "expected": {
+        "title": "Puntos de atención al contribuyente ATV (Agencia Tributaria Valenciana)",
+        "description": "Información sobre puntos de atención al contribuyente y centros gestores de la Agencia Tributaria Valenciana y su ámbito territorial de actuación.",
+        "fields": [
+          {
+            "name": "PROVIN_CODPAISE",
+            "datatype": "number"
+          },
+          {
+            "name": "PROVIN_CODPROVI",
+            "datatype": "number"
+          },
+          {
+            "name": "CODMUNIC",
+            "datatype": "number"
+          },
+          {
+            "name": "DESMUNIC",
+            "datatype": "string"
+          },
+          {
+            "name": "DESMUNIC_V",
+            "datatype": "string"
+          },
+          {
+            "name": "NOMTERRI",
+            "datatype": "string"
+          },
+          {
+            "name": "NOMBRE_V",
+            "datatype": "string"
+          },
+          {
+            "name": "NOMBRE_C",
+            "datatype": "string"
+          },
+          {
+            "name": "CODTER_CODTERRI",
+            "datatype": "string"
+          },
+          {
+            "name": "TELEFONO",
+            "datatype": "number"
+          },
+          {
+            "name": "E_MAIL",
+            "datatype": "string"
+          },
+          {
+            "name": "DIRECCIÓN",
+            "datatype": "string"
+          },
+          {
+            "name": "FAX",
+            "datatype": "string"
+          },
+          {
+            "name": "HORARIO",
+            "datatype": "string"
+          },
+          {
+            "name": "HORARIO_V",
+            "datatype": "string"
+          },
+          {
+            "name": "LINK",
+            "datatype": "string"
+          },
+          {
+            "name": "CP",
+            "datatype": "number"
+          },
+          {
+            "name": "TRIBUTOS_GESTIONADOS",
+            "datatype": "string"
+          },
+          {
+            "name": "TRIBUTOS_GESTIONADOS_V",
+            "datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "package_id": "viv-evha-adjudicadas",
+      "theme": "vivienda",
+      "label": "Viviendas adjudicadas EVHA",
+      "csv_path": "eval/corpora/dcat_downloads/viv-evha-adjudicadas/data.csv",
+      "expected": {
+        "title": "Información de las viviendas del patrimonio público de la Generalitat: ofertadas y adjudicadas",
+        "description": "Por un lado, se proporcionan los datos de las adjudicaciones de viviendas del patrimonio público de vivienda de la Generalitat en régimen de alquiler a unidades de convivencia inscritas en el registro de vivienda. Por otro lado, se facilitan los datos de los procesos de oferta de viviendas del patrimonio público de la Generalitat en régimen de alquiler a unidades de convivencia.",
+        "fields": [
+          {
+            "name": "provincia_cod",
+            "datatype": "number"
+          },
+          {
+            "name": "municipio_cod",
+            "datatype": "number"
+          },
+          {
+            "name": "municipio_nombre",
+            "datatype": "string"
+          },
+          {
+            "name": "comarca_nombre",
+            "datatype": "string"
+          },
+          {
+            "name": "num_adjudicaciones",
+            "datatype": "number"
+          },
+          {
+            "name": "mes_adjudicadas",
+            "datatype": "string"
+          },
+          {
+            "name": "anyo_adjudicadas",
+            "datatype": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

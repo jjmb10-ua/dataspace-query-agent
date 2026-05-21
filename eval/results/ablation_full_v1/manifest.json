@@ -1,0 +1,165 @@
+{
+  "run_id": "ablation_full_v1",
+  "timestamp": "2026-05-20T14:01:38+00:00",
+  "benchmarks": [
+    "extraction",
+    "sql_from_gold",
+    "sql_direct"
+  ],
+  "models": [
+    "llama3.1",
+    "llama3.2",
+    "gemma4",
+    "qwen3"
+  ],
+  "statuses": [
+    {
+      "benchmark": "extraction",
+      "section": "8.4",
+      "model_id": "llama3.1",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.1\\extraction.json",
+      "ok": true,
+      "elapsed_s": 4355.76,
+      "summary": {
+        "total": 53,
+        "macro_f1": 0.4583
+      }
+    },
+    {
+      "benchmark": "extraction",
+      "section": "8.4",
+      "model_id": "llama3.2",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.2\\extraction.json",
+      "ok": true,
+      "elapsed_s": 1468.14,
+      "summary": {
+        "total": 53,
+        "macro_f1": 0.4671
+      }
+    },
+    {
+      "benchmark": "extraction",
+      "section": "8.4",
+      "model_id": "gemma4",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\gemma4\\extraction.json",
+      "ok": true,
+      "elapsed_s": 4286.48,
+      "summary": {
+        "total": 53,
+        "macro_f1": 0.5078
+      }
+    },
+    {
+      "benchmark": "extraction",
+      "section": "8.4",
+      "model_id": "qwen3",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\qwen3\\extraction.json",
+      "ok": true,
+      "elapsed_s": 19793.12,
+      "summary": {
+        "total": 53,
+        "macro_f1": 0.6182
+      }
+    },
+    {
+      "benchmark": "sql_from_gold",
+      "section": "8.4b",
+      "model_id": "llama3.1",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.1\\sql_from_gold.json",
+      "ok": true,
+      "elapsed_s": 632.74,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_from_gold",
+      "section": "8.4b",
+      "model_id": "llama3.2",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.2\\sql_from_gold.json",
+      "ok": true,
+      "elapsed_s": 193.04,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_from_gold",
+      "section": "8.4b",
+      "model_id": "gemma4",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\gemma4\\sql_from_gold.json",
+      "ok": true,
+      "elapsed_s": 1191.84,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_from_gold",
+      "section": "8.4b",
+      "model_id": "qwen3",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\qwen3\\sql_from_gold.json",
+      "ok": true,
+      "elapsed_s": 8200.12,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_direct",
+      "section": "8.5",
+      "model_id": "llama3.1",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.1\\sql_direct.json",
+      "ok": true,
+      "elapsed_s": 816.74,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_direct",
+      "section": "8.5",
+      "model_id": "llama3.2",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\llama3.2\\sql_direct.json",
+      "ok": true,
+      "elapsed_s": 153.7,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_direct",
+      "section": "8.5",
+      "model_id": "gemma4",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\gemma4\\sql_direct.json",
+      "ok": true,
+      "elapsed_s": 1645.87,
+      "summary": {
+        "total": 34
+      }
+    },
+    {
+      "benchmark": "sql_direct",
+      "section": "8.5",
+      "model_id": "qwen3",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\ablation_full_v1\\qwen3\\sql_direct.json",
+      "ok": true,
+      "elapsed_s": 8031.58,
+      "summary": {
+        "total": 34
+      }
+    }
+  ]
+}

@@ -1,0 +1,2323 @@
+{
+  "meta": {
+    "benchmark": "sql_from_gold",
+    "model_agnostic": false,
+    "model_id": "qwen3",
+    "model_metadata": {
+      "id": "qwen3",
+      "backend": "ollama",
+      "model": "qwen3:8b",
+      "temperature": 0.2,
+      "structured_output": "tool_calling",
+      "notes": "Alibaba Qwen 3, 8B dense (April 2025). Same tier as Llama 3.1 but from a different vendor and a more recent generation; used to measure generational gains at equal parameter count. Strong multilingual coverage. ~5.2 GB on disk at Q4; partial CPU offload on 4 GB VRAM.\n",
+      "registered": true
+    },
+    "case_count": 34,
+    "timestamp": "2026-05-20T11:04:10+00:00",
+    "corpus_path": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\corpora\\queries_bench.json",
+    "notes": "Gold ADaS -> SQL planner ceiling. Same corpus subset as bench 8.5 (queries with expected_sql_canonical != null) and same AST judge. The intent step is skipped: the gold intent is passed straight to the planner. Comparing against 8.4 reveals how much the predicted-intent quality bounds the end-to-end."
+  },
+  "aggregate": {
+    "total": 34,
+    "parse_ok": 28,
+    "sql_macro_score_mean": 0.7091,
+    "sql_tables_f1_mean": 0.8137,
+    "sql_select_cols_f1_mean": 0.6471,
+    "sql_aggregations_f1_mean": 0.6176,
+    "sql_group_by_f1_mean": 0.7353,
+    "join_match_rate": 0.6765,
+    "where_match_rate": 0.7647,
+    "latency_s_mean": 241.16,
+    "latency_s_max": 593.816,
+    "per_category": {
+      "simple": {
+        "total": 8,
+        "macro_mean": 0.9167
+      },
+      "temporal": {
+        "total": 10,
+        "macro_mean": 0.8
+      },
+      "multi-catalog": {
+        "total": 10,
+        "macro_mean": 0.5611
+      },
+      "summarizability": {
+        "total": 1,
+        "macro_mean": 0.8333
+      },
+      "complex": {
+        "total": 5,
+        "macro_mean": 0.4667
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "simple-01-kiosks-by-district",
+      "category": "simple",
+      "query": "¿Cuántos kioscos hay por distrito en Madrid?",
+      "latency_s": 75.166,
+      "predicted_sql": "SELECT Distrito, COUNT(*) AS total FROM kiosks GROUP BY Distrito",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-02-sewage-volume-per-district",
+      "category": "simple",
+      "query": "Suma del volumen de las plantas de tratamiento de aguas por distrito",
+      "latency_s": 45.837,
+      "predicted_sql": "SELECT Distrito, SUM(\"Volumen (m3)\") AS volumen_total FROM sewage GROUP BY Distrito",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "volumen"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-03-employees-by-area",
+      "category": "simple",
+      "query": "Número de empleados públicos por área de gobierno",
+      "latency_s": 183.887,
+      "predicted_sql": "SELECT \"Área de gobierno/JM distrito/Org.aut.\", COUNT(*) AS total FROM employees GROUP BY \"Área de gobierno/JM distrito/Org.aut.\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            ""
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            ""
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-05-kiosks-avg-surface-by-state",
+      "category": "simple",
+      "query": "Superficie media de los kioscos según su estado",
+      "latency_s": 56.362,
+      "predicted_sql": "SELECT \"Estado del quiosco\", AVG(\"Superficie (m2)\") AS superficie_media FROM kiosks GROUP BY \"Estado del quiosco\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "estado del quiosco"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "estado del quiosco"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-06-taxi-incidents-by-state",
+      "category": "simple",
+      "query": "Número de incidencias de taxi por estado",
+      "latency_s": 45.855,
+      "predicted_sql": "SELECT \"Estado\", COUNT(\"N° incidencia\") AS total FROM taxi GROUP BY \"Estado\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-07-elderly-centers-by-neighborhood",
+      "category": "simple",
+      "query": "Número de centros para mayores por barrio",
+      "latency_s": 61.801,
+      "predicted_sql": "SELECT BARRIO, COUNT(*) AS centros FROM elderly GROUP BY BARRIO",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "elderly"
+          ],
+          "select_cols": [
+            "barrio"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "barrio"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly"
+          ],
+          "select_cols": [
+            "barrio"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "barrio"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-08-practices-by-category",
+      "category": "simple",
+      "query": "¿Cuántas buenas prácticas hay registradas por categoría?",
+      "latency_s": 93.198,
+      "predicted_sql": "SELECT categoria, COUNT(*) AS total FROM practices GROUP BY categoria",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "categoria"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "categoria"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "categoria"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "categoria"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "simple-10-survey-rating-by-district",
+      "category": "simple",
+      "query": "Valoración global media del servicio por distrito",
+      "latency_s": 56.938,
+      "predicted_sql": "SELECT \"Distrito\", AVG(\"Valoración global del servicio recibido\") AS promedio FROM encuesta GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "valoracion global del servicio recibido"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "valoracion global del servicio recibido"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-01-kiosks-active-2024",
+      "category": "temporal",
+      "query": "Kioscos abiertos durante 2024",
+      "latency_s": 215.882,
+      "predicted_sql": "SELECT \"Estado del quiosco\", \"Fecha inicio\" FROM kiosks WHERE YEAR(\"Fecha inicio\") = 2024",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco",
+            "fecha inicio"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-02-survey-by-month",
+      "category": "temporal",
+      "query": "Edad media de los participantes de la encuesta agrupada por mes",
+      "latency_s": 59.439,
+      "predicted_sql": "SELECT \"MES\", AVG(\"Edad\") AS edad_media FROM encuesta GROUP BY \"MES\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "mes"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "edad"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "mes"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "edad"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-03-taxi-2023",
+      "category": "temporal",
+      "query": "Incidencias de taxi anotadas en 2023",
+      "latency_s": 140.139,
+      "predicted_sql": "SELECT \"Fecha anotación incidencia\" FROM taxi WHERE EXTRACT(YEAR FROM \"Fecha anotación incidencia\") = 2023",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "fecha anotacion incidencia"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-04-practices-recent",
+      "category": "temporal",
+      "query": "Buenas prácticas actualizadas durante el último año",
+      "latency_s": 255.8,
+      "predicted_sql": "SELECT * FROM practices WHERE fecha_actualizacion >= CURRENT_DATE - INTERVAL '1 year'",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-05-sewage-old",
+      "category": "temporal",
+      "query": "Plantas de tratamiento construidas antes del año 2000",
+      "latency_s": 59.694,
+      "predicted_sql": "SELECT * FROM sewage WHERE \"Año construcción\" < 2000",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-06-kiosks-closed-2022",
+      "category": "temporal",
+      "query": "Kioscos cuya fecha de cierre fue en 2022",
+      "latency_s": 80.584,
+      "predicted_sql": "SELECT \"Fecha fin\" FROM kiosks WHERE YEAR(\"Fecha fin\") = 2022",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "fecha fin"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-07-survey-by-quarter",
+      "category": "temporal",
+      "query": "Número de encuestas por trimestre",
+      "latency_s": 115.612,
+      "predicted_sql": "SELECT MES, COUNT(*) AS encuestas FROM encuesta GROUP BY MES",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "mes"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "trimestre"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-08-taxi-monthly-2024",
+      "category": "temporal",
+      "query": "Incidencias de taxi mes a mes durante 2024",
+      "latency_s": 586.022,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-09-employees-snapshot",
+      "category": "temporal",
+      "query": "Empleados públicos por fecha de los datos",
+      "latency_s": 54.534,
+      "predicted_sql": "SELECT \"Fecha de los datos\", COUNT(*) AS total FROM employees GROUP BY \"Fecha de los datos\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "fecha de los datos"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "fecha de los datos"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "fecha de los datos"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "fecha de los datos"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "temporal-10-taxi-resolution-time",
+      "category": "temporal",
+      "query": "Tiempo medio de resolución de las incidencias de taxi en días",
+      "latency_s": 148.73,
+      "predicted_sql": "SELECT AVG(DATEDIFF(\"Fecha cierre incidencia\", \"Fecha anotación incidencia\")) AS \"tiempo de resolución\" FROM taxi",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "datediff(\"fecha cierre incidencia\", \"fecha anotacion incidencia\")"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "julianday(\"fecha cierre incidencia\") - julianday(\"fecha anotacion incidencia\")"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-01-districts-kiosks-and-elderly",
+      "category": "multi-catalog",
+      "query": "¿En qué distritos hay tanto kioscos como centros para mayores?",
+      "latency_s": 233.18,
+      "predicted_sql": "SELECT Distrito FROM kiosks WHERE Distrito IN (SELECT Distrito FROM elderly)",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-02-taxi-incidents-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Incidencias de taxi por área de gobierno donde trabajan empleados públicos",
+      "latency_s": 577.91,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "\"n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-03-sewage-and-elderly-by-district",
+      "category": "multi-catalog",
+      "query": "Distritos con plantas de tratamiento y centros para mayores",
+      "latency_s": 165.247,
+      "predicted_sql": "SELECT \"Distrito\" FROM sewage INTERSECT SELECT \"Distrito\" FROM elderly",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "elderly",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-04-survey-and-kiosks-by-district",
+      "category": "multi-catalog",
+      "query": "Distritos con encuestas registradas y kioscos activos",
+      "latency_s": 201.522,
+      "predicted_sql": "SELECT \"Distrito\" FROM encuesta INTERSECT SELECT \"Distrito\" FROM kiosks",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-05-elderly-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Número de centros para mayores en cada área de gobierno municipal",
+      "latency_s": 593.816,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "employees"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "pk"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-06-taxi-employees-by-district",
+      "category": "multi-catalog",
+      "query": "Incidencias de taxi por distrito y plantilla de empleados públicos en el mismo distrito",
+      "latency_s": 584.544,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "\"nombre y apellidos"
+            ],
+            [
+              "COUNT",
+              "\"n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-07-practices-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Buenas prácticas registradas por área de gobierno de los empleados públicos",
+      "latency_s": 286.396,
+      "predicted_sql": "SELECT \"Área de gobierno\", COUNT(*) AS total FROM employees GROUP BY \"Área de gobierno\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.6111,
+        "pred_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "practices"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "codigo_identificativo"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-08-elderly-without-kiosks",
+      "category": "multi-catalog",
+      "query": "Distritos donde hay centros para mayores pero no kioscos",
+      "latency_s": 252.34,
+      "predicted_sql": "SELECT DISTRITO FROM elderly WHERE DISTRITO NOT IN (SELECT Distrito FROM kiosks)",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-09-kiosks-surface-in-survey-districts",
+      "category": "multi-catalog",
+      "query": "Superficie media de los kioscos en los distritos con encuestas registradas",
+      "latency_s": 447.07,
+      "predicted_sql": "SELECT kiosks.\"Distrito\", AVG(kiosks.\"Superficie (m2)\") AS superficie_media FROM kiosks JOIN encuesta ON kiosks.\"Distrito\" = encuesta.\"Distrito\" GROUP BY kiosks.\"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "\"superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "\"superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "multi-10-survey-near-elderly",
+      "category": "multi-catalog",
+      "query": "Encuestas registradas en barrios con centros para mayores",
+      "latency_s": 425.332,
+      "predicted_sql": "SELECT * FROM encuesta WHERE \"Distrito\" IN (SELECT \"Distrito\" FROM elderly)",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "elderly",
+            "encuesta"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "encuesta"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "summarizability-01-sum-of-counts",
+      "category": "summarizability",
+      "query": "Suma del número de incidencias de taxi por estado",
+      "latency_s": 54.488,
+      "predicted_sql": "SELECT \"Estado\", COUNT(\"N° incidencia\") AS total FROM taxi GROUP BY \"Estado\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "complex-01-kiosks-top10-active-by-district",
+      "category": "complex",
+      "query": "Media de la superficie de los 10 kioscos mas grandes inaugurados entre 2018 y 2022 que sigan en estado activo, agrupado por distrito.",
+      "latency_s": 270.641,
+      "predicted_sql": "SELECT \"Distrito\", AVG(\"Superficie (m2)\") AS media_superficie FROM kiosks WHERE \"Estado del quiosco\" = 'Activo' AND \"Fecha inicio\" BETWEEN '2018-01-01' AND '2022-12-31' GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "complex-02-sewage-top5-pre2000-by-district",
+      "category": "complex",
+      "query": "Volumen total y promedio de las 5 plantas de tratamiento con mayor volumen construidas antes del anyo 2000, agrupado por distrito.",
+      "latency_s": 572.228,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "volumen (m3)"
+            ],
+            [
+              "SUM",
+              "volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "complex-03-taxi-top3-months-2024",
+      "category": "complex",
+      "query": "Top 3 meses de 2024 con mas incidencias resueltas, mostrando ademas el tiempo medio en dias entre anotacion y cierre.",
+      "latency_s": 540.733,
+      "predicted_sql": "SELECT \"Fecha anotación incidencia\", COUNT(\"Nº incidencia\") AS total_incidentes, AVG(\"Fecha cierre incidencia\") AS tiempo_medio_cierre FROM taxi WHERE \"Fecha anotación incidencia\" >= '2024-01-01' AND \"Fecha anotación incidencia\" < '2025-01-01' GROUP BY \"Fecha anotación incidencia\" ORDER BY total_incidentes DESC LIMIT 3",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.5,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "fecha anotacion incidencia"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "fecha cierre incidencia"
+            ],
+            [
+              "COUNT",
+              "no incidencia"
+            ]
+          ],
+          "group_by": [
+            "fecha anotacion incidencia"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "julianday(\"fecha cierre incidencia\") - julianday(\"fecha anotacion incidencia\")"
+            ],
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "complex-04-encuesta-top5-distritos-edad-valoracion",
+      "category": "complex",
+      "query": "Top 5 distritos con mas participantes cuya edad este entre 25 y 65 y cuya valoracion global del servicio sea mayor o igual a 4, mostrando ademas la edad media de cada uno.",
+      "latency_s": 78.637,
+      "predicted_sql": "SELECT \"Distrito\", COUNT(\"idParticipacion\") AS participantes, AVG(\"Edad\") AS edad_media FROM encuesta WHERE \"Edad\" BETWEEN 25 AND 65 AND \"Valoración global del servicio recibido.\" >= 4 GROUP BY \"Distrito\" ORDER BY participantes DESC LIMIT 5",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "edad"
+            ],
+            [
+              "COUNT",
+              "idparticipacion"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "cast(edad as decimal)"
+            ],
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      },
+      "scored": true
+    },
+    {
+      "id": "complex-05-kiosks-sewage-by-district",
+      "category": "complex",
+      "query": "Por distrito, suma de la superficie total de kioscos y suma del volumen total de plantas de tratamiento, considerando solo los distritos con al menos 5 kioscos.",
+      "latency_s": 579.86,
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "kiosks",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "\"superficie (m2)\" as decimal)"
+            ],
+            [
+              "SUM",
+              "\"volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      },
+      "scored": true
+    }
+  ]
+}

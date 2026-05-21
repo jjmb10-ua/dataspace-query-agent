@@ -1,0 +1,245 @@
+{
+  "@id": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "policy:0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+    "@type": "odrl:Offer",
+    "odrl:permission": {},
+    "odrl:prohibition": [],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Codigo_identificativo",
+            "dct:description": "Identification code for each good practice",
+            "dct:title": "Codigo_identificativo",
+            "cbm:sampleValue": "2/2023",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "denominacion_buena_practica",
+            "dct:description": "Description of the good practice implemented by the city of Madrid",
+            "dct:title": "denominacion_buena_practica",
+            "cbm:sampleValue": "Mediación administrativa en el Ayuntamiento de Madrid",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "fecha_actualizacion",
+            "dct:description": "Date when the information was last updated, in DD/MM/YYYY format",
+            "dct:title": "fecha_actualizacion",
+            "cbm:sampleValue": "25/04/2024",
+            "cbm:datatype": "string",
+            "dimension_type": "temporal",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "url",
+            "dct:description": "URL where more information about each good practice can be found",
+            "dct:title": "url",
+            "cbm:sampleValue": "https://sede.madrid.es/portal/site/tramites/menuitem.1f3361415fda829be152e15284f1a5a0/?vgnextoid=e2b7453770e76810VgnVCM1000001d4a900aRCRD&vgnextchannel=ba71071be68d1810VgnVCM2000001f4a900aRCRD&vgnextfmt=default",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "categoria",
+            "dct:description": "Category of the good practice (e.g. Liderazgo y estrategia)",
+            "dct:title": "categoria",
+            "cbm:sampleValue": "Liderazgo y estrategia",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "subcategoria",
+            "dct:description": "Subcategory of the good practice (e.g. Planificación y estrategias)",
+            "dct:title": "subcategoria",
+            "cbm:sampleValue": "Planificación y estrategias",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "entidad_responsable",
+            "dct:description": "Entity responsible for implementing each good practice",
+            "dct:title": "entidad_responsable",
+            "cbm:sampleValue": "Coordinación General de la Alcaldia",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "centro_directivo",
+            "dct:description": "Directorate or department responsible for implementing each good practice",
+            "dct:title": "centro_directivo",
+            "cbm:sampleValue": "Dirección General de Relaciones Institucionales y Proyectos Estrategicos",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "area_distrito_organismo_empresa_de_adscripcion",
+            "dct:description": "Area of district, organization, or company to which the entity responsible is affiliated",
+            "dct:title": "area_distrito_organismo_empresa_de_adscripcion",
+            "cbm:sampleValue": "Coordinacion General de la Alcaldia",
+            "cbm:datatype": "string",
+            "dimension_type": "spatial",
+            "measure_type": "tally"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Codigo_identificativo",
+            "dct:description": "Identification code for each good practice",
+            "dct:title": "Codigo_identificativo",
+            "cbm:sampleValue": "2/2023",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "denominacion_buena_practica",
+            "dct:description": "Description of the good practice implemented by the city of Madrid",
+            "dct:title": "denominacion_buena_practica",
+            "cbm:sampleValue": "Mediación administrativa en el Ayuntamiento de Madrid",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "fecha_actualizacion",
+            "dct:description": "Date when the information was last updated, in DD/MM/YYYY format",
+            "dct:title": "fecha_actualizacion",
+            "cbm:sampleValue": "25/04/2024",
+            "cbm:datatype": "string",
+            "dimension_type": "temporal",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "url",
+            "dct:description": "URL where more information about each good practice can be found",
+            "dct:title": "url",
+            "cbm:sampleValue": "https://sede.madrid.es/portal/site/tramites/menuitem.1f3361415fda829be152e15284f1a5a0/?vgnextoid=e2b7453770e76810VgnVCM1000001d4a900aRCRD&vgnextchannel=ba71071be68d1810VgnVCM2000001f4a900aRCRD&vgnextfmt=default",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "categoria",
+            "dct:description": "Category of the good practice (e.g. Liderazgo y estrategia)",
+            "dct:title": "categoria",
+            "cbm:sampleValue": "Liderazgo y estrategia",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "subcategoria",
+            "dct:description": "Subcategory of the good practice (e.g. Planificación y estrategias)",
+            "dct:title": "subcategoria",
+            "cbm:sampleValue": "Planificación y estrategias",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "entidad_responsable",
+            "dct:description": "Entity responsible for implementing each good practice",
+            "dct:title": "entidad_responsable",
+            "cbm:sampleValue": "Coordinación General de la Alcaldia",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "centro_directivo",
+            "dct:description": "Directorate or department responsible for implementing each good practice",
+            "dct:title": "centro_directivo",
+            "cbm:sampleValue": "Dirección General de Relaciones Institucionales y Proyectos Estrategicos",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "tally"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "area_distrito_organismo_empresa_de_adscripcion",
+            "dct:description": "Area of district, organization, or company to which the entity responsible is affiliated",
+            "dct:title": "area_distrito_organismo_empresa_de_adscripcion",
+            "cbm:sampleValue": "Coordinacion General de la Alcaldia",
+            "cbm:datatype": "string",
+            "dimension_type": "spatial",
+            "measure_type": "tally"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "",
+  "dct:accessRights": "",
+  "dct:description": "This dataset contains information on good practices implemented by the city of Madrid. It includes details such as the identification code, description, update date, URL, category, subcategory, responsible entity, directorate, and area of district or organization.",
+  "dspace:participantId": "",
+  "dct:issued": "2026-03-26T22:07:17.721587+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-26T22:07:17.721587+00:00",
+  "dct:title": "Good Practices in the City of Madrid",
+  "id": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "dspace:slug": "practices"
+}

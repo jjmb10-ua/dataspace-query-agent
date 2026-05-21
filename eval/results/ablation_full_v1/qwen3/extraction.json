@@ -1,0 +1,7278 @@
+{
+  "meta": {
+    "benchmark": "extraction",
+    "model_agnostic": false,
+    "model_id": "qwen3",
+    "model_metadata": {
+      "id": "qwen3",
+      "backend": "ollama",
+      "model": "qwen3:8b",
+      "temperature": 0.2,
+      "structured_output": "tool_calling",
+      "notes": "Alibaba Qwen 3, 8B dense (April 2025). Same tier as Llama 3.1 but from a different vendor and a more recent generation; used to measure generational gains at equal parameter count. Strong multilingual coverage. ~5.2 GB on disk at Q4; partial CPU offload on 4 GB VRAM.\n",
+      "registered": true
+    },
+    "catalogs_loaded": 10,
+    "case_count": 53,
+    "timestamp": "2026-05-20T08:13:53+00:00",
+    "corpus_path": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\corpora\\queries_bench.json"
+  },
+  "aggregate": {
+    "total": 53,
+    "scored": 43,
+    "unscored": 10,
+    "parse_ok": 53,
+    "errors": 0,
+    "macro_f1": 0.6182,
+    "explicit_f1_mean": 0.3953,
+    "implicit_f1_mean": 0.7442,
+    "summary_f1_mean": 0.4806,
+    "catalogs_f1_mean": 0.8527,
+    "aggregation_type_accuracy": 0.7907,
+    "requires_join_accuracy": 0.9535,
+    "sql_scored": 34,
+    "sql_parse_ok": 28,
+    "sql_macro_score_mean": 0.5964,
+    "sql_tables_f1_mean": 0.6961,
+    "sql_select_cols_f1_mean": 0.5294,
+    "sql_aggregations_f1_mean": 0.4706,
+    "sql_group_by_f1_mean": 0.5588,
+    "latency_s_mean": 214.444,
+    "latency_s_max": 567.627,
+    "per_category": {
+      "simple": {
+        "total": 8,
+        "scored": 8,
+        "macro_f1_mean": 0.625
+      },
+      "temporal": {
+        "total": 10,
+        "scored": 10,
+        "macro_f1_mean": 0.55
+      },
+      "multi-catalog": {
+        "total": 10,
+        "scored": 10,
+        "macro_f1_mean": 0.5167
+      },
+      "summarizability": {
+        "total": 10,
+        "scored": 10,
+        "macro_f1_mean": 0.8375
+      },
+      "ambiguous": {
+        "total": 10,
+        "scored": 0,
+        "macro_f1_mean": null
+      },
+      "complex": {
+        "total": 5,
+        "scored": 5,
+        "macro_f1_mean": 0.5083
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "simple-01-kiosks-by-district",
+      "category": "simple",
+      "query": "¿Cuántos kioscos hay por distrito en Madrid?",
+      "expected_hitl": "none",
+      "latency_s": 183.85,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Contar el número de kioscos por distrito en Madrid",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "kioscos",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT Distrito, COUNT(*) AS total FROM kiosks GROUP BY Distrito",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-02-sewage-volume-per-district",
+      "category": "simple",
+      "query": "Suma del volumen de las plantas de tratamiento de aguas por distrito",
+      "expected_hitl": "none",
+      "latency_s": 171.635,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Volumen de plantas de tratamiento de aguas",
+        "analysis_goal": "Calcular la suma del volumen de las plantas de tratamiento de aguas por distrito",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Volumen (m3)' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "volumen",
+                "SUM"
+              ]
+            ],
+            "extra": [
+              [
+                "volumen (m3)",
+                "SUM"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\", SUM(\"Volumen (m3)\") AS volumen_total FROM sewage GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "volumen"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-03-employees-by-area",
+      "category": "simple",
+      "query": "Número de empleados públicos por área de gobierno",
+      "expected_hitl": "none",
+      "latency_s": 154.276,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Número de empleados públicos por área de gobierno",
+        "analysis_goal": "Contar el número de empleados públicos agrupados por área de gobierno",
+        "catalogs_involved": [
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno/JM distrito/Org.aut.",
+            "catalog": "dataset-1b73708e",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "area de gobierno",
+                "categorical"
+              ]
+            ],
+            "extra": [
+              [
+                "area de gobierno/jm distrito/org.aut.",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "empleados",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Área de gobierno/JM distrito/Org.aut.\", COUNT(*) AS total FROM employees GROUP BY \"Área de gobierno/JM distrito/Org.aut.\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            ""
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            ""
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-05-kiosks-avg-surface-by-state",
+      "category": "simple",
+      "query": "Superficie media de los kioscos según su estado",
+      "expected_hitl": "none",
+      "latency_s": 195.938,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Superficie media de los kioscos según su estado",
+        "analysis_goal": "Calcular la media de la superficie de los kioscos agrupados por su estado",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado del quiosco",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Estado del quiosco\", AVG(\"Superficie (m2)\") AS media_superficie FROM kiosks GROUP BY \"Estado del quiosco\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "estado del quiosco"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "estado del quiosco"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-06-taxi-incidents-by-state",
+      "category": "simple",
+      "query": "Número de incidencias de taxi por estado",
+      "expected_hitl": "none",
+      "latency_s": 184.922,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi",
+        "analysis_goal": "Contar incidencias de taxi por estado",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Estado\", COUNT(*) AS total FROM taxi GROUP BY \"Estado\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-07-elderly-centers-by-neighborhood",
+      "category": "simple",
+      "query": "Número de centros para mayores por barrio",
+      "expected_hitl": "none",
+      "latency_s": 269.856,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Número de centros para mayores por barrio",
+        "analysis_goal": "Contar centros para mayores por barrio",
+        "catalogs_involved": [
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "BARRIO",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-0ab59252",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.25,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "barrio",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "barrio",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "centros",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT BARRIO, COUNT(*) AS total FROM centros_atencion GROUP BY BARRIO",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "centros_atencion"
+          ],
+          "select_cols": [
+            "barrio"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "barrio"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly"
+          ],
+          "select_cols": [
+            "barrio"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "barrio"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-08-practices-by-category",
+      "category": "simple",
+      "query": "¿Cuántas buenas prácticas hay registradas por categoría?",
+      "expected_hitl": "none",
+      "latency_s": 192.572,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Buenas prácticas registradas por categoría",
+        "analysis_goal": "Contar buenas prácticas por categoría",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "categoria",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "buenas practicas",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT categoria, COUNT(*) AS total FROM practices GROUP BY categoria",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "categoria"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "categoria"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "categoria"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "categoria"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "simple-10-survey-rating-by-district",
+      "category": "simple",
+      "query": "Valoración global media del servicio por distrito",
+      "expected_hitl": "none",
+      "latency_s": 166.487,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Valoración global del servicio recibido",
+        "analysis_goal": "Calcular la media de la valoración global del servicio recibido por distrito",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\", AVG(\"Valoración global del servicio recibido\") AS media FROM encuesta GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "valoracion global del servicio recibido"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "valoracion global del servicio recibido"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "temporal-01-kiosks-active-2024",
+      "category": "temporal",
+      "query": "Kioscos abiertos durante 2024",
+      "expected_hitl": "none",
+      "latency_s": 371.511,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Kioscos abiertos durante 2024",
+        "analysis_goal": "Identificar kioscos abiertos durante 2024",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado del quiosco",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": [
+              "ABIERTO"
+            ],
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.25,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": [
+              [
+                "estado del quiosco",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha inicio",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Estado del quiosco\", COUNT(*) AS total FROM kiosks GROUP BY \"Estado del quiosco\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": false,
+        "macro_score": 0.3333,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "estado del quiosco"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado del quiosco"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-02-survey-by-month",
+      "category": "temporal",
+      "query": "Edad media de los participantes de la encuesta agrupada por mes",
+      "expected_hitl": "none",
+      "latency_s": 174.83,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Edad media de los participantes de la encuesta agrupada por mes",
+        "analysis_goal": "Calcular la media de edad de los participantes de la encuesta agrupada por mes",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "MES",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "mes",
+                "temporal"
+              ]
+            ],
+            "extra": [
+              [
+                "mes",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT MES, AVG(`Edad`) AS edad_media FROM encuesta GROUP BY MES",
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "mes"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "edad"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "temporal-03-taxi-2023",
+      "category": "temporal",
+      "query": "Incidencias de taxi anotadas en 2023",
+      "expected_hitl": "none",
+      "latency_s": 281.706,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi",
+        "analysis_goal": "Contar el número de incidencias de taxi registradas en 2023",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": [
+              "2023"
+            ],
+            "type": "temporal",
+            "temporal_filter": null
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "Nº incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para 'Nº incidencia' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": [
+              [
+                "no incidencia",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT COUNT(\"Nº incidencia\") AS total_incidentes FROM taxi WHERE YEAR(\"Fecha anotación incidencia\") = 2023;",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "no incidencia"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-04-practices-recent",
+      "category": "temporal",
+      "query": "Buenas prácticas actualizadas durante el último año",
+      "expected_hitl": "none",
+      "latency_s": 187.686,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Buenas prácticas actualizadas durante el último año",
+        "analysis_goal": "Contar cuántas buenas prácticas han sido actualizadas en el último año",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "fecha_actualizacion",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para 'fecha_actualizacion' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha_actualizacion",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": [
+              [
+                "fecha_actualizacion",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT COUNT(*) AS total FROM practices",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": false,
+        "macro_score": 0.5,
+        "pred_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-05-sewage-old",
+      "category": "temporal",
+      "query": "Plantas de tratamiento construidas antes del año 2000",
+      "expected_hitl": "none",
+      "latency_s": 167.618,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Plantas de tratamiento construidas antes del año 2000",
+        "analysis_goal": "Contar cuántas plantas de tratamiento fueron construidas antes del año 2000",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "instances": [
+              "<2000"
+            ],
+            "type": "numeric"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-343017ba",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.25,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": [
+              [
+                "ano construccion",
+                "numeric"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "ano construccion",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-06-kiosks-closed-2022",
+      "category": "temporal",
+      "query": "Kioscos cuya fecha de cierre fue en 2022",
+      "expected_hitl": "none",
+      "latency_s": 175.68,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Kioscos cuya fecha de cierre fue en 2022",
+        "analysis_goal": "Filtrar kioscos por año de cierre",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha fin",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": [
+              "2022"
+            ],
+            "type": "categorical",
+            "temporal_filter": null
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha fin",
+                "temporal"
+              ]
+            ],
+            "extra": [
+              [
+                "fecha fin",
+                "categorical"
+              ]
+            ]
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT * FROM kiosks WHERE \"Fecha fin\" BETWEEN '2022-01-01' AND '2022-12-31'",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-07-survey-by-quarter",
+      "category": "temporal",
+      "query": "Número de encuestas por trimestre",
+      "expected_hitl": "none",
+      "latency_s": 546.71,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Número de encuestas por trimestre",
+        "analysis_goal": "Contar encuestas por trimestre",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "MES",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "mes",
+                "temporal"
+              ]
+            ],
+            "extra": [
+              [
+                "mes",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "encuestas",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT MES, COUNT(*) AS total FROM encuesta GROUP BY MES",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.6667,
+        "pred_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "mes"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "trimestre"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "temporal-08-taxi-monthly-2024",
+      "category": "temporal",
+      "query": "Incidencias de taxi mes a mes durante 2024",
+      "expected_hitl": "none",
+      "latency_s": 194.605,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi",
+        "analysis_goal": "Contar el número de incidencias de taxi mensuales en 2024",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": null,
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha anotacion incidencia",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Fecha anotación incidencia\", COUNT(*) AS total FROM taxi GROUP BY \"Fecha anotación incidencia\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": false,
+        "macro_score": 0.5,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "fecha anotacion incidencia"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "fecha anotacion incidencia"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "temporal-09-employees-snapshot",
+      "category": "temporal",
+      "query": "Empleados públicos por fecha de los datos",
+      "expected_hitl": "none",
+      "latency_s": 174.884,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Empleados públicos por fecha de los datos",
+        "analysis_goal": "Contar empleados públicos por fecha de los datos",
+        "catalogs_involved": [
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha de los datos",
+            "catalog": "dataset-1b73708e",
+            "instances": null,
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "empleados",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Fecha de los datos\", COUNT(*) AS total FROM employees GROUP BY \"Fecha de los datos\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "fecha de los datos"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "fecha de los datos"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees"
+          ],
+          "select_cols": [
+            "fecha de los datos"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "fecha de los datos"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "temporal-10-taxi-resolution-time",
+      "category": "temporal",
+      "query": "Tiempo medio de resolución de las incidencias de taxi en días",
+      "expected_hitl": "none",
+      "latency_s": 203.76,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Tiempo medio de resolución de incidencias de taxi",
+        "analysis_goal": "Calcular el tiempo promedio de resolución de incidencias de taxi en días",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Tiempo de resolución (días)",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha anotacion incidencia",
+                "temporal"
+              ],
+              [
+                "fecha cierre incidencia",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "tiempo de resolucion",
+                "AVG"
+              ]
+            ],
+            "extra": [
+              [
+                "tiempo de resolucion (dias)",
+                "AVG"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT AVG(DATEDIFF(day, \"Fecha Contestación taxista a la incidencia\", \"Fecha cierre incidencia\")) AS \"Tiempo de resolución (días)\" FROM taxi;",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "datediff(day, \"fecha contestacion taxista a la incidencia\", fecha cierre incidencia)"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "julianday(\"fecha cierre incidencia\") - julianday(\"fecha anotacion incidencia\")"
+            ]
+          ],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-01-districts-kiosks-and-elderly",
+      "category": "multi-catalog",
+      "query": "¿En qué distritos hay tanto kioscos como centros para mayores?",
+      "expected_hitl": "none",
+      "latency_s": 245.672,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Distritos con kioscos y centros para mayores",
+        "analysis_goal": "Identificar distritos que tienen tanto kioscos como centros para mayores",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.625,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\" FROM kiosks INTERSECT SELECT \"Distrito\" FROM centros_atencion",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.75,
+        "pred_signature": {
+          "tables": [
+            "centros_atencion",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-02-taxi-incidents-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Incidencias de taxi por área de gobierno donde trabajan empleados públicos",
+      "expected_hitl": "none",
+      "latency_s": 567.627,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi",
+        "analysis_goal": "Analizar incidencias de taxi agrupadas por el área de gobierno donde trabajan empleados públicos",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno/JM distrito/Org.aut.",
+            "catalog": "dataset-1b73708e",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "area de gobierno",
+                "categorical"
+              ]
+            ],
+            "extra": [
+              [
+                "area de gobierno/jm distrito/org.aut.",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Área de gobierno/JM distrito/Org.aut.\", COUNT(*) AS total FROM taxi JOIN employees ON taxi.\"Iniciativa\" = employees.\"Código de Unidad\" GROUP BY \"Área de gobierno/JM distrito/Org.aut.\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.5,
+        "pred_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            ""
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            ""
+          ],
+          "has_join": true,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "\"n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-03-sewage-and-elderly-by-district",
+      "category": "multi-catalog",
+      "query": "Distritos con plantas de tratamiento y centros para mayores",
+      "expected_hitl": "none",
+      "latency_s": 256.923,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Distritos con plantas de tratamiento y centros para mayores",
+        "analysis_goal": "Identificar los distritos de Madrid que cuentan con plantas de tratamiento de aguas residuales y centros de atención social para personas mayores",
+        "catalogs_involved": [
+          "dataset-343017ba",
+          "dataset-dda14449"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-dda14449",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.625,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-dda14449"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\" FROM sewage INTERSECT SELECT \"Distrito\" FROM elderly_b",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.75,
+        "pred_signature": {
+          "tables": [
+            "elderly_b",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-04-survey-and-kiosks-by-district",
+      "category": "multi-catalog",
+      "query": "Distritos con encuestas registradas y kioscos activos",
+      "expected_hitl": "none",
+      "latency_s": 258.542,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Distritos con encuestas registradas y kioscos activos",
+        "analysis_goal": "Identificar distritos que tienen encuestas registradas y kioscos activos",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\" FROM encuesta GROUP BY \"Distrito\" INTERSECT SELECT \"Distrito\" FROM kiosks WHERE \"Estado del quiosco\" = 'activo' GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.5,
+        "pred_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-05-elderly-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Número de centros para mayores en cada área de gobierno municipal",
+      "expected_hitl": "none",
+      "latency_s": 166.546,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Número de centros para mayores en cada área de gobierno municipal",
+        "analysis_goal": "Contar centros para mayores por área de gobierno municipal",
+        "catalogs_involved": [
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno/JM distrito/Org.aut.",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-0ab59252",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": false,
+        "macro_f1": 0.25,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "area de gobierno",
+                "categorical"
+              ]
+            ],
+            "extra": [
+              [
+                "area de gobierno/jm distrito/org.aut.",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "centros",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1b73708e",
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"DISTRITO\", COUNT(*) AS total FROM centros_atencion GROUP BY \"DISTRITO\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.1667,
+        "pred_signature": {
+          "tables": [
+            "centros_atencion"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "employees"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "pk"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-06-taxi-employees-by-district",
+      "category": "multi-catalog",
+      "query": "Incidencias de taxi por distrito y plantilla de empleados públicos en el mismo distrito",
+      "expected_hitl": "none",
+      "latency_s": 196.257,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi y plantilla de empleados públicos por distrito",
+        "analysis_goal": "Analizar las incidencias de taxi y la plantilla de empleados públicos agrupados por distrito",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-1b73708e",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          },
+          {
+            "attribute": "*",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']",
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "empleados",
+                "COUNT"
+              ],
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\", \"DISTRITO\", COUNT(*) AS taxi_count, COUNT(*) AS employees_count FROM taxi, employees GROUP BY \"Distrito\", \"DISTRITO\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "taxi"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "\"nombre y apellidos"
+            ],
+            [
+              "COUNT",
+              "\"n° incidencia"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-07-practices-by-employee-area",
+      "category": "multi-catalog",
+      "query": "Buenas prácticas registradas por área de gobierno de los empleados públicos",
+      "expected_hitl": "none",
+      "latency_s": 223.438,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Buenas prácticas registradas por área de gobierno",
+        "analysis_goal": "Contar el número de buenas prácticas registradas por cada área de gobierno",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "area_distrito_organismo_empresa_de_adscripcion",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": false,
+        "macro_f1": 0.4167,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "area de gobierno",
+                "categorical"
+              ]
+            ],
+            "extra": [
+              [
+                "area_distrito_organismo_empresa_de_adscripcion",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "buenas practicas",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1b73708e"
+            ],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"area_distrito_organismo_empresa_de_adscripcion\", COUNT(*) AS total FROM practices GROUP BY \"area_distrito_organismo_empresa_de_adscripcion\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": true,
+        "macro_score": 0.2778,
+        "pred_signature": {
+          "tables": [
+            "practices"
+          ],
+          "select_cols": [
+            "area_distrito_organismo_empresa_de_adscripcion"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "area_distrito_organismo_empresa_de_adscripcion"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "employees",
+            "practices"
+          ],
+          "select_cols": [
+            "area de gobierno"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "codigo_identificativo"
+            ]
+          ],
+          "group_by": [
+            "area de gobierno"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "multi-08-elderly-without-kiosks",
+      "category": "multi-catalog",
+      "query": "Distritos donde hay centros para mayores pero no kioscos",
+      "expected_hitl": "none",
+      "latency_s": 245.74,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Distritos con centros para mayores y sin kioscos",
+        "analysis_goal": "Identificar distritos que tienen centros de atención social para mayores pero no contienen kioscos",
+        "catalogs_involved": [
+          "dataset-0ab59252",
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical",
+            "temporal_filter": null
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": 1000000,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.375,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT DISTRITO FROM centros_atencion WHERE NOT EXISTS (SELECT 1 FROM kiosks WHERE Distrito = centros_atencion.DISTRITO)",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.9167,
+        "pred_signature": {
+          "tables": [
+            "centros_atencion",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "multi-09-kiosks-surface-in-survey-districts",
+      "category": "multi-catalog",
+      "query": "Superficie media de los kioscos en los distritos con encuestas registradas",
+      "expected_hitl": "none",
+      "latency_s": 237.962,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Superficie media de los kioscos en distritos con encuestas registradas",
+        "analysis_goal": "Calcular la media de la superficie de los kioscos en los distritos que tienen encuestas registradas",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\", AVG(\"Superficie (m2)\") AS avg_superficie FROM kiosks WHERE \"Distrito\" IN (SELECT \"Distrito\" FROM encuesta) GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "encuesta",
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "\"superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "multi-10-survey-near-elderly",
+      "category": "multi-catalog",
+      "query": "Encuestas registradas en barrios con centros para mayores",
+      "expected_hitl": "none",
+      "latency_s": 429.642,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Encuestas registradas en barrios con centros para mayores",
+        "analysis_goal": "Contar el número de encuestas registradas en barrios que tienen centros para mayores",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "BARRIO",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.375,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": [
+              [
+                "barrio",
+                "categorical"
+              ],
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"DISTRITO\", BARRIO, COUNT(*) AS total FROM encuesta JOIN centros_atencion ON encuesta.Distrito = centros_atencion.\"DISTRITO\" GROUP BY centros_atencion.\"DISTRITO\", centros_atencion.BARRIO",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0833,
+        "pred_signature": {
+          "tables": [
+            "centros_atencion",
+            "encuesta"
+          ],
+          "select_cols": [
+            "barrio",
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "barrio",
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "elderly",
+            "encuesta"
+          ],
+          "select_cols": [
+            "*"
+          ],
+          "aggregations": [],
+          "group_by": [],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "summarizability-01-sum-of-counts",
+      "category": "summarizability",
+      "query": "Suma del número de incidencias de taxi por estado",
+      "expected_hitl": "none",
+      "latency_s": 187.058,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias de taxi",
+        "analysis_goal": "Calcular la suma de incidencias de taxi agrupadas por su estado",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Nº incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Nº incidencia' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "no incidencia",
+                "SUM"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Estado\", SUM(\"Nº incidencia\") AS total FROM taxi GROUP BY \"Estado\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 0.8333,
+        "pred_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "no incidencia"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        },
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [
+            "estado"
+          ],
+          "aggregations": [
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "estado"
+          ],
+          "has_join": false,
+          "has_where": false
+        }
+      }
+    },
+    {
+      "id": "summarizability-02-avg-of-ids",
+      "category": "summarizability",
+      "query": "Promedio del PK de los centros para mayores por distrito",
+      "expected_hitl": "none",
+      "latency_s": 536.337,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Promedio del PK de los centros para mayores por distrito",
+        "analysis_goal": "Calcular el promedio del PK de los centros para mayores por distrito",
+        "catalogs_involved": [
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "PK",
+            "catalog": "dataset-0ab59252",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-03-sum-of-ages",
+      "category": "summarizability",
+      "query": "Suma total de las edades de los participantes de la encuesta",
+      "expected_hitl": "none",
+      "latency_s": 104.86,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Suma total de las edades de los participantes de la encuesta",
+        "analysis_goal": "Calcular la suma total de las edades de los participantes",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Edad' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-04-avg-construction-year",
+      "category": "summarizability",
+      "query": "Promedio del año de construcción de las plantas de tratamiento",
+      "expected_hitl": "none",
+      "latency_s": 111.049,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Promedio del año de construcción de las plantas de tratamiento",
+        "analysis_goal": "Calcular el promedio del año de construcción de las plantas de tratamiento",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-05-avg-district-code",
+      "category": "summarizability",
+      "query": "Media del código de distrito de las plantas de tratamiento",
+      "expected_hitl": "none",
+      "latency_s": 95.567,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "media del código de distrito de las plantas de tratamiento",
+        "analysis_goal": "Calcular la media del código de distrito de las plantas de tratamiento",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Codigo Distrito",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-06-sum-of-ratings",
+      "category": "summarizability",
+      "query": "Suma total de las valoraciones globales del servicio",
+      "expected_hitl": "none",
+      "latency_s": 84.871,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Suma total de las valoraciones globales del servicio",
+        "analysis_goal": "Calcular la suma de todas las valoraciones globales del servicio recibido",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Valoración global del servicio recibido' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-07-mixed-aggregation",
+      "category": "summarizability",
+      "query": "Cuántas incidencias hay y valoración media simultáneamente sin agrupar",
+      "expected_hitl": "none",
+      "latency_s": 359.642,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias y valoración de servicios",
+        "analysis_goal": "Contar el número total de incidencias y calcular la valoración media simultáneamente sin agrupar",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          },
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "raw",
+        "limit": 1000000,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.875,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° incidencia",
+                "COUNT"
+              ]
+            ],
+            "extra": [
+              [
+                "*",
+                "COUNT"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-08-sum-of-dates",
+      "category": "summarizability",
+      "query": "Suma total de las fechas de actualización de las buenas prácticas",
+      "expected_hitl": "none",
+      "latency_s": 110.785,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Suma total de las fechas de actualización de las buenas prácticas",
+        "analysis_goal": "Calcular la suma de las fechas de actualización de las buenas prácticas",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "fecha_actualizacion",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'fecha_actualizacion' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 1.0,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-09-avg-latitude",
+      "category": "summarizability",
+      "query": "Latitud media de los centros para mayores por distrito",
+      "expected_hitl": "none",
+      "latency_s": 311.27,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Latitud media de los centros para mayores por distrito",
+        "analysis_goal": "Calcular la media de la latitud de los centros para mayores agrupados por distrito",
+        "catalogs_involved": [
+          "dataset-0ab59252"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "LATITUD",
+            "catalog": "dataset-0ab59252",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [
+              "dataset-1d82794a"
+            ],
+            "extra": [
+              "dataset-0ab59252"
+            ]
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "summarizability-10-sum-of-attempts",
+      "category": "summarizability",
+      "query": "Suma del número de intentos de localización en todas las incidencias",
+      "expected_hitl": "none",
+      "latency_s": 96.263,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Suma del número de intentos de localización en todas las incidencias",
+        "analysis_goal": "Calcular el total de intentos de localización realizados en todas las incidencias reportadas",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Nº de intentos de localización",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Nº de intentos de localización' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "n° de intentos de localizacion",
+                "SUM"
+              ]
+            ],
+            "extra": [
+              [
+                "no de intentos de localizacion",
+                "SUM"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": null
+    },
+    {
+      "id": "ambiguous-01-missing-column",
+      "category": "ambiguous",
+      "query": "Muéstrame el caudal medio por distrito",
+      "expected_hitl": "clarification",
+      "latency_s": 128.717,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Caudal medio por distrito",
+        "analysis_goal": "Calcular el caudal promedio de tratamiento por distrito en Madrid",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-02-incoherent-cross",
+      "category": "ambiguous",
+      "query": "Edad media de los kioscos por nacionalidad",
+      "expected_hitl": "clarification",
+      "latency_s": 146.123,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Edad media de los kioscos por nacionalidad",
+        "analysis_goal": "Calcular la edad promedio de los kioscos agrupados por nacionalidad",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-03-missing-catalog",
+      "category": "ambiguous",
+      "query": "Listado de hospitales de Madrid",
+      "expected_hitl": "clarification",
+      "latency_s": 93.886,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "No se encontraron catálogos que contengan información sobre hospitales en Madrid. Ninguno de los datasets proporcionados incluye datos relacionados con hospitales.",
+        "analysis_goal": "Identificar si existen catálogos con información sobre hospitales en Madrid",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-04-missing-attribute",
+      "category": "ambiguous",
+      "query": "Salario medio de los taxistas por distrito",
+      "expected_hitl": "clarification",
+      "latency_s": 154.436,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Salario medio de los taxistas por distrito",
+        "analysis_goal": "Calcular el salario medio de los taxistas agrupado por distrito",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": 0,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-05-missing-attribute-temp",
+      "category": "ambiguous",
+      "query": "Temperatura media en los distritos durante 2024",
+      "expected_hitl": "clarification",
+      "latency_s": 87.305,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Temperatura media en los distritos durante 2024",
+        "analysis_goal": "Calcular la temperatura media en los distritos de Madrid durante 2024",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": 0,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-06-no-relation",
+      "category": "ambiguous",
+      "query": "Clientes únicos atendidos por cada kiosco",
+      "expected_hitl": "clarification",
+      "latency_s": 229.393,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Clientes únicos atendidos por cada kiosco",
+        "analysis_goal": "Contar clientes únicos por kiosco",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "n.º Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-07-missing-measure",
+      "category": "ambiguous",
+      "query": "Coste de las plantas de tratamiento por año",
+      "expected_hitl": "clarification",
+      "latency_s": 225.599,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Coste de las plantas de tratamiento por año",
+        "analysis_goal": "Analizar el costo de las plantas de tratamiento agrupado por año de construcción",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "numeric"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Volumen (m3)' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-08-incoherent-relation",
+      "category": "ambiguous",
+      "query": "Resultados de las encuestas realizadas en los centros para mayores",
+      "expected_hitl": "clarification",
+      "latency_s": 217.994,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Resultados de las encuestas realizadas en los centros para mayores",
+        "analysis_goal": "Obtener resultados de encuestas relacionadas con centros de atención a mayores",
+        "catalogs_involved": [
+          "dataset-0ab59252",
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-0ab59252",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "limit": null,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-09-missing-attribute-env",
+      "category": "ambiguous",
+      "query": "Niveles de contaminación atmosférica por distrito",
+      "expected_hitl": "clarification",
+      "latency_s": 107.103,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Niveles de contaminación atmosférica",
+        "analysis_goal": "Analizar los niveles de contaminación atmosférica por distrito en Madrid",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "raw",
+        "limit": 0,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "ambiguous-10-missing-attribute-prod",
+      "category": "ambiguous",
+      "query": "Producción anual de cada empleado público",
+      "expected_hitl": "clarification",
+      "latency_s": 130.443,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Producción anual de cada empleado público",
+        "analysis_goal": "Calcular la producción anual de cada empleado público basándose en los datos disponibles",
+        "catalogs_involved": [
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha de los datos",
+            "catalog": "dataset-1b73708e",
+            "instances": null,
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "*",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para '*' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": false,
+      "judge": null
+    },
+    {
+      "id": "complex-01-kiosks-top10-active-by-district",
+      "category": "complex",
+      "query": "Media de la superficie de los 10 kioscos mas grandes inaugurados entre 2018 y 2022 que sigan en estado activo, agrupado por distrito.",
+      "expected_hitl": "none",
+      "latency_s": 129.307,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Calcular la media de la superficie de los 10 kioscos más grandes inaugurados entre 2018 y 2022 que sigan en estado activo, agrupado por distrito",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 10,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "estado del quiosco",
+                "categorical"
+              ],
+              [
+                "fecha inicio",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "kiosks"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "superficie (m2)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "complex-02-sewage-top5-pre2000-by-district",
+      "category": "complex",
+      "query": "Volumen total y promedio de las 5 plantas de tratamiento con mayor volumen construidas antes del anyo 2000, agrupado por distrito.",
+      "expected_hitl": "none",
+      "latency_s": 193.313,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Plantas de tratamiento de aguas residuales",
+        "analysis_goal": "Calcular el volumen total y promedio de las 5 plantas de tratamiento con mayor capacidad construidas antes del año 2000, agrupado por distrito",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          },
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 5,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Volumen (m3)' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.5,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "ano construccion",
+                "temporal"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": "SELECT \"Distrito\", SUM(\"Volumen (m3)\") AS volumen_total, AVG(\"Volumen (m3)\") AS volumen_promedio FROM sewage WHERE \"Año construcción\" < 2000 ORDER BY \"Volumen (m3)\" DESC LIMIT 5 GROUP BY \"Distrito\"",
+      "sql_judge": {
+        "parse_ok_pred": true,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "select_cols": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "aggregations": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "group_by": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "join_match": true,
+        "where_match": true,
+        "macro_score": 1.0,
+        "pred_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "volumen (m3)"
+            ],
+            [
+              "SUM",
+              "volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        },
+        "gold_signature": {
+          "tables": [
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "volumen (m3)"
+            ],
+            [
+              "SUM",
+              "volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "complex-03-taxi-top3-months-2024",
+      "category": "complex",
+      "query": "Top 3 meses de 2024 con mas incidencias resueltas, mostrando ademas el tiempo medio en dias entre anotacion y cierre.",
+      "expected_hitl": "none",
+      "latency_s": 258.881,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Incidencias resueltas en el servicio de taxi",
+        "analysis_goal": "Identificar los 3 meses de 2024 con más incidencias resueltas y calcular el tiempo promedio en días entre anotación y cierre",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "MES",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "instances": [
+              "Enero",
+              "Febrero",
+              "Marzo",
+              "Abril",
+              "Mayo",
+              "Junio",
+              "Julio",
+              "Agosto",
+              "Septiembre",
+              "Octubre",
+              "Noviembre",
+              "Diciembre"
+            ],
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Nº incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "reckoning",
+            "alias": null
+          },
+          {
+            "attribute": "Días entre anotación y cierre",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función COUNT puede no ser válida para 'Nº incidencia' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "summary_attributes": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.375,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "fecha anotacion incidencia",
+                "temporal"
+              ]
+            ],
+            "extra": [
+              [
+                "mes",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "fecha anotacion incidencia",
+                "temporal"
+              ],
+              [
+                "resolucion",
+                "categorical"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "fecha cierre incidencia",
+                "AVG"
+              ]
+            ],
+            "extra": [
+              [
+                "dias entre anotacion y cierre",
+                "AVG"
+              ]
+            ]
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "taxi"
+          ],
+          "select_cols": [],
+          "aggregations": [
+            [
+              "AVG",
+              "julianday(\"fecha cierre incidencia\") - julianday(\"fecha anotacion incidencia\")"
+            ],
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "mes"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "complex-04-encuesta-top5-distritos-edad-valoracion",
+      "category": "complex",
+      "query": "Top 5 distritos con mas participantes cuya edad este entre 25 y 65 y cuya valoracion global del servicio sea mayor o igual a 4, mostrando ademas la edad media de cada uno.",
+      "expected_hitl": "none",
+      "latency_s": 175.963,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "Participantes en encuesta",
+        "analysis_goal": "Identificar los 5 distritos con más participantes entre 25 y 65 años que valoraron globalmente el servicio en 4 o más, mostrando la edad media de cada distrito",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": null,
+        "requires_join": false,
+        "temporal_filters": [],
+        "summarizability_valid": true,
+        "validation_warnings": []
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": true,
+        "requires_join_match": true,
+        "macro_f1": 0.4167,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [
+              [
+                "edad",
+                "numeric"
+              ],
+              [
+                "valoracion global del servicio recibido.",
+                "numeric"
+              ]
+            ],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [
+              [
+                "idparticipacion",
+                "COUNT"
+              ]
+            ],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "encuesta"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "AVG",
+              "cast(edad as decimal)"
+            ],
+            [
+              "COUNT",
+              "*"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": false,
+          "has_where": true
+        }
+      }
+    },
+    {
+      "id": "complex-05-kiosks-sewage-by-district",
+      "category": "complex",
+      "query": "Por distrito, suma de la superficie total de kioscos y suma del volumen total de plantas de tratamiento, considerando solo los distritos con al menos 5 kioscos.",
+      "expected_hitl": "none",
+      "latency_s": 262.493,
+      "error": null,
+      "parse_ok": true,
+      "predicted": {
+        "phenomenon": "kiosks",
+        "analysis_goal": "Calcular la suma de la superficie total de kioscos y el volumen total de plantas de tratamiento por distrito, considerando solo los distritos con al menos 5 kioscos",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "instances": null,
+            "type": "categorical"
+          },
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "instances": null,
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          },
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "reckoning",
+            "alias": null
+          }
+        ],
+        "aggregation_type": "raw",
+        "limit": 0,
+        "requires_join": true,
+        "temporal_filters": [],
+        "summarizability_valid": false,
+        "validation_warnings": [
+          "[WARN] La función SUM puede no ser válida para 'Superficie (m2)' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']",
+          "[WARN] La función SUM puede no ser válida para 'Volumen (m3)' (tipo: reckoning). Funciones recomendadas: ['AVG', 'MAX', 'MIN']"
+        ]
+      },
+      "scored": true,
+      "judge": {
+        "explicit_categories": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1
+        },
+        "implicit_categories": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "summary_attributes": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "catalogs_involved": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0
+        },
+        "aggregation_type_match": false,
+        "requires_join_match": true,
+        "macro_f1": 0.75,
+        "diagnostics": {
+          "explicit_categories": {
+            "missing": [
+              [
+                "distrito",
+                "spatial"
+              ]
+            ],
+            "extra": [
+              [
+                "distrito",
+                "categorical"
+              ]
+            ]
+          },
+          "implicit_categories": {
+            "missing": [],
+            "extra": []
+          },
+          "summary_attributes": {
+            "missing": [],
+            "extra": []
+          },
+          "catalogs_involved": {
+            "missing": [],
+            "extra": []
+          }
+        }
+      },
+      "predicted_sql": null,
+      "sql_judge": {
+        "parse_ok_pred": false,
+        "parse_ok_gold": true,
+        "tables": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "select_cols": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "aggregations": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "group_by": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "join_match": false,
+        "where_match": false,
+        "macro_score": 0.0,
+        "pred_signature": null,
+        "gold_signature": {
+          "tables": [
+            "kiosks",
+            "sewage"
+          ],
+          "select_cols": [
+            "distrito"
+          ],
+          "aggregations": [
+            [
+              "SUM",
+              "\"superficie (m2)\" as decimal)"
+            ],
+            [
+              "SUM",
+              "\"volumen (m3)"
+            ]
+          ],
+          "group_by": [
+            "distrito"
+          ],
+          "has_join": true,
+          "has_where": false
+        }
+      }
+    }
+  ]
+}

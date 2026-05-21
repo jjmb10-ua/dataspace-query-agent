@@ -1,0 +1,401 @@
+{
+  "@id": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "policy:00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+    "@type": "odrl:Offer",
+    "odrl:permission": {},
+    "odrl:prohibition": [],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Actividad",
+            "dct:description": "Type of activity performed by the kiosk (e.g., PRENSA, TABACO Y LOTERIAS, HOSTELERIA)",
+            "dct:title": "Actividad",
+            "cbm:sampleValue": "PRENSA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "n.º Distrito",
+            "dct:description": "District number where the kiosk is located",
+            "dct:title": "n.º Distrito",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Name of the district where the kiosk is located (e.g., CENTRO, ARGANZUELA, RETIRO)",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Direccion",
+            "dct:description": "Address of the kiosk",
+            "dct:title": "Direccion",
+            "cbm:sampleValue": "ALCALÁ, 42",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Superficie (m2)",
+            "dct:description": "Surface area of the kiosk in square meters",
+            "dct:title": "Superficie (m2)",
+            "cbm:sampleValue": "8,00",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha inicio",
+            "dct:description": "Start date of the kiosk's operation",
+            "dct:title": "Fecha inicio",
+            "cbm:sampleValue": "15/03/2000",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha fin",
+            "dct:description": "End date of the kiosk's operation",
+            "dct:title": "Fecha fin",
+            "cbm:sampleValue": "15/09/2029",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Estado del quiosco",
+            "dct:description": "Status of the kiosk (e.g., ABIERTO, RETIRADO, VACANTE)",
+            "dct:title": "Estado del quiosco",
+            "cbm:sampleValue": "ABIERTO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LATITUD",
+            "dct:description": "Latitude coordinate of the kiosk's location",
+            "dct:title": "LATITUD",
+            "cbm:sampleValue": "40.418601",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LONGITUD",
+            "dct:description": "Longitude coordinate of the kiosk's location",
+            "dct:title": "LONGITUD",
+            "cbm:sampleValue": "-3.696697",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 10",
+            "dct:description": "",
+            "dct:title": "Unnamed: 10",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 11",
+            "dct:description": "",
+            "dct:title": "Unnamed: 11",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 12",
+            "dct:description": "",
+            "dct:title": "Unnamed: 12",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 13",
+            "dct:description": "",
+            "dct:title": "Unnamed: 13",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 14",
+            "dct:description": "",
+            "dct:title": "Unnamed: 14",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 15",
+            "dct:description": "",
+            "dct:title": "Unnamed: 15",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 16",
+            "dct:description": "",
+            "dct:title": "Unnamed: 16",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 17",
+            "dct:description": "",
+            "dct:title": "Unnamed: 17",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 18",
+            "dct:description": "",
+            "dct:title": "Unnamed: 18",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 19",
+            "dct:description": "",
+            "dct:title": "Unnamed: 19",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 20",
+            "dct:description": "",
+            "dct:title": "Unnamed: 20",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Actividad",
+            "dct:description": "Type of activity performed by the kiosk (e.g., PRENSA, TABACO Y LOTERIAS, HOSTELERIA)",
+            "dct:title": "Actividad",
+            "cbm:sampleValue": "PRENSA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "n.º Distrito",
+            "dct:description": "District number where the kiosk is located",
+            "dct:title": "n.º Distrito",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Name of the district where the kiosk is located (e.g., CENTRO, ARGANZUELA, RETIRO)",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Direccion",
+            "dct:description": "Address of the kiosk",
+            "dct:title": "Direccion",
+            "cbm:sampleValue": "ALCALÁ, 42",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Superficie (m2)",
+            "dct:description": "Surface area of the kiosk in square meters",
+            "dct:title": "Superficie (m2)",
+            "cbm:sampleValue": "8,00",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha inicio",
+            "dct:description": "Start date of the kiosk's operation",
+            "dct:title": "Fecha inicio",
+            "cbm:sampleValue": "15/03/2000",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha fin",
+            "dct:description": "End date of the kiosk's operation",
+            "dct:title": "Fecha fin",
+            "cbm:sampleValue": "15/09/2029",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Estado del quiosco",
+            "dct:description": "Status of the kiosk (e.g., ABIERTO, RETIRADO, VACANTE)",
+            "dct:title": "Estado del quiosco",
+            "cbm:sampleValue": "ABIERTO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LATITUD",
+            "dct:description": "Latitude coordinate of the kiosk's location",
+            "dct:title": "LATITUD",
+            "cbm:sampleValue": "40.418601",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LONGITUD",
+            "dct:description": "Longitude coordinate of the kiosk's location",
+            "dct:title": "LONGITUD",
+            "cbm:sampleValue": "-3.696697",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 10",
+            "dct:description": "",
+            "dct:title": "Unnamed: 10",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 11",
+            "dct:description": "",
+            "dct:title": "Unnamed: 11",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 12",
+            "dct:description": "",
+            "dct:title": "Unnamed: 12",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 13",
+            "dct:description": "",
+            "dct:title": "Unnamed: 13",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 14",
+            "dct:description": "",
+            "dct:title": "Unnamed: 14",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 15",
+            "dct:description": "",
+            "dct:title": "Unnamed: 15",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 16",
+            "dct:description": "",
+            "dct:title": "Unnamed: 16",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 17",
+            "dct:description": "",
+            "dct:title": "Unnamed: 17",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 18",
+            "dct:description": "",
+            "dct:title": "Unnamed: 18",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 19",
+            "dct:description": "",
+            "dct:title": "Unnamed: 19",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Unnamed: 20",
+            "dct:description": "",
+            "dct:title": "Unnamed: 20",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "",
+  "dct:accessRights": "",
+  "dct:description": "Dataset containing information about kiosks in Madrid, including their location, activity type, and status. This dataset can be used for urban planning, transportation optimization, or market research.",
+  "dspace:participantId": "",
+  "dct:issued": "2026-03-26T22:06:05.141964+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-26T22:06:05.141964+00:00",
+  "dct:title": "Madrid Kiosks Dataset",
+  "id": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "dspace:slug": "kiosks"
+}

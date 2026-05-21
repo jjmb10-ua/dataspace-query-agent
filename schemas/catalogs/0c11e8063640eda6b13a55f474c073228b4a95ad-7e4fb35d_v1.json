@@ -1,0 +1,257 @@
+{
+  "@id": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "policy:0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+    "@type": "odrl:Offer",
+    "odrl:permission": {},
+    "odrl:prohibition": [],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nº incidencia",
+            "dct:description": "Incident number",
+            "dct:title": "Nº incidencia",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Iniciativa",
+            "dct:description": "Initiative or platform through which the incident was reported (e.g. Viajero app, Viajero portal web)",
+            "dct:title": "Iniciativa",
+            "cbm:sampleValue": "Viajero app",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Tipo objeto",
+            "dct:description": "Type of object lost or stolen during the incident",
+            "dct:title": "Tipo objeto",
+            "cbm:sampleValue": "Cartera / monedero",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha anotación incidencia",
+            "dct:description": "Date and time when the incident was reported",
+            "dct:title": "Fecha anotación incidencia",
+            "cbm:sampleValue": "01/06/2018 13:07",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha cierre incidencia",
+            "dct:description": "Date and time when the incident was resolved",
+            "dct:title": "Fecha cierre incidencia",
+            "cbm:sampleValue": "16/06/2022 15:05",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Taxista dado de alta en la app",
+            "dct:description": "Whether the taxi driver is registered in the app (yes/no)",
+            "dct:title": "Taxista dado de alta en la app",
+            "cbm:sampleValue": "N",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Contestación taxista a la incidencia",
+            "dct:description": "Whether the taxi driver responded to the incident (yes/no)",
+            "dct:title": "Contestación taxista a la incidencia",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha Contestación taxista a la incidencia",
+            "dct:description": "Date and time when the taxi driver responded to the incident",
+            "dct:title": "Fecha Contestación taxista a la incidencia",
+            "cbm:sampleValue": "01/06/2018 14:18",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Taxista localizado telefónicamente",
+            "dct:description": "Whether the taxi driver was located through phone (yes/no)",
+            "dct:title": "Taxista localizado telefónicamente",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nº de  intentos de localización",
+            "dct:description": "Number of attempts made to locate the taxi driver",
+            "dct:title": "Nº de  intentos de localización",
+            "cbm:sampleValue": "1.0",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Estado",
+            "dct:description": "Status of the incident (e.g. Cerrada, Abierta)",
+            "dct:title": "Estado",
+            "cbm:sampleValue": "Cerrada",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Resolución",
+            "dct:description": "Resolution status of the incident (e.g. Favorable, Desfavorable)",
+            "dct:title": "Resolución",
+            "cbm:sampleValue": "Desfavorable",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nº incidencia",
+            "dct:description": "Incident number",
+            "dct:title": "Nº incidencia",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Iniciativa",
+            "dct:description": "Initiative or platform through which the incident was reported (e.g. Viajero app, Viajero portal web)",
+            "dct:title": "Iniciativa",
+            "cbm:sampleValue": "Viajero app",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Tipo objeto",
+            "dct:description": "Type of object lost or stolen during the incident",
+            "dct:title": "Tipo objeto",
+            "cbm:sampleValue": "Cartera / monedero",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha anotación incidencia",
+            "dct:description": "Date and time when the incident was reported",
+            "dct:title": "Fecha anotación incidencia",
+            "cbm:sampleValue": "01/06/2018 13:07",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha cierre incidencia",
+            "dct:description": "Date and time when the incident was resolved",
+            "dct:title": "Fecha cierre incidencia",
+            "cbm:sampleValue": "16/06/2022 15:05",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Taxista dado de alta en la app",
+            "dct:description": "Whether the taxi driver is registered in the app (yes/no)",
+            "dct:title": "Taxista dado de alta en la app",
+            "cbm:sampleValue": "N",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Contestación taxista a la incidencia",
+            "dct:description": "Whether the taxi driver responded to the incident (yes/no)",
+            "dct:title": "Contestación taxista a la incidencia",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha Contestación taxista a la incidencia",
+            "dct:description": "Date and time when the taxi driver responded to the incident",
+            "dct:title": "Fecha Contestación taxista a la incidencia",
+            "cbm:sampleValue": "01/06/2018 14:18",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Taxista localizado telefónicamente",
+            "dct:description": "Whether the taxi driver was located through phone (yes/no)",
+            "dct:title": "Taxista localizado telefónicamente",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nº de  intentos de localización",
+            "dct:description": "Number of attempts made to locate the taxi driver",
+            "dct:title": "Nº de  intentos de localización",
+            "cbm:sampleValue": "1.0",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Estado",
+            "dct:description": "Status of the incident (e.g. Cerrada, Abierta)",
+            "dct:title": "Estado",
+            "cbm:sampleValue": "Cerrada",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Resolución",
+            "dct:description": "Resolution status of the incident (e.g. Favorable, Desfavorable)",
+            "dct:title": "Resolución",
+            "cbm:sampleValue": "Desfavorable",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "",
+  "dct:accessRights": "",
+  "dct:description": "This dataset contains information about incidents reported by taxi service users, including the type of incident, date and time of occurrence, and resolution status. The data is likely used for quality control and improvement purposes.",
+  "dspace:participantId": "",
+  "dct:issued": "2026-03-26T22:10:53.109981+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-26T22:10:53.109981+00:00",
+  "dct:title": "Taxi Service Incidents Dataset",
+  "id": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "dspace:slug": "taxi"
+}

@@ -1,0 +1,68 @@
+# Model registry for the DataSpace Query Agent evaluation framework.
+#
+# Each entry declares how to build a langchain BaseChatModel for a given
+# model identifier. Consumed by utils/llm_factory.py.
+#
+# Required fields:
+#   id      : unique identifier referenced by the --model CLI flag
+#   backend : currently only "ollama" is supported
+#   model   : tag passed to the backend (e.g., the Ollama model tag)
+#
+# Optional fields:
+#   base_url          : default http://127.0.0.1:11434
+#   temperature       : default 0.2
+#   structured_output : hint for benchmark reporting
+#                       (tool_calling | json_mode | prompting)
+#   notes             : free-form description for the memoria
+#
+# Hardware target for the evaluation: NVIDIA GTX 1650 (4 GB VRAM) + 16 GB RAM.
+# All four models below either fit fully in VRAM at Q4 (the smaller ones) or
+# run with a manageable CPU offload comparable to that of llama3.1:8b. The
+# selection covers four different vendors (Meta, Google, Alibaba) and a
+# mix of dense and edge-optimised architectures.
+
+models:
+  - id: llama3.1
+    backend: ollama
+    model: llama3.1
+    temperature: 0.2
+    structured_output: tool_calling
+    notes: >
+      Historical baseline. Meta Llama 3.1, 8B dense parameters (July 2024).
+      Used during the entire system development. ~4.7 GB on disk at Q4;
+      runs with partial CPU offload on a 4 GB GPU. The tag is the
+      unsuffixed alias (resolves to :latest, which Meta points at the 8B
+      build), so it works with the historical local pull.
+
+  - id: llama3.2
+    backend: ollama
+    model: llama3.2:3b
+    temperature: 0.2
+    structured_output: tool_calling
+    notes: >
+      Meta Llama 3.2 3B dense (September 2024). Same family as the baseline
+      but with ~37 % of the parameters; included to measure how much quality
+      is lost when scaling down within the same architecture. ~2 GB on
+      disk at Q4; fits fully in 4 GB VRAM.
+
+  - id: gemma4
+    backend: ollama
+    model: gemma4:e2b
+    temperature: 0.0
+    structured_output: json_mode
+    notes: >
+      Google Gemma 4 Edge E2B. Effective 2.3 B parameters (5.1 B counting
+      embeddings); designed for laptops and mobile devices. Multimodal
+      capable (text / image / audio) although only the text path is used
+      here. ~2 GB on disk; fits fully in 4 GB VRAM.
+
+  - id: qwen3
+    backend: ollama
+    model: qwen3:8b
+    temperature: 0.2
+    structured_output: tool_calling
+    notes: >
+      Alibaba Qwen 3, 8B dense (April 2025). Same tier as Llama 3.1 but from
+      a different vendor and a more recent generation; used to measure
+      generational gains at equal parameter count. Strong multilingual
+      coverage. ~5.2 GB on disk at Q4; partial CPU offload on 4 GB VRAM.

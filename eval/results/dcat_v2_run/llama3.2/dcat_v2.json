@@ -1,0 +1,4398 @@
+{
+  "meta": {
+    "benchmark": "dcat_v2",
+    "model_agnostic": false,
+    "model_id": "llama3.2",
+    "model_metadata": {
+      "id": "llama3.2",
+      "backend": "ollama",
+      "model": "llama3.2:3b",
+      "temperature": 0.2,
+      "structured_output": "tool_calling",
+      "notes": "Meta Llama 3.2 3B dense (September 2024). Same family as the baseline but with ~37 % of the parameters; included to measure how much quality is lost when scaling down within the same architecture. ~2 GB on disk at Q4; fits fully in 4 GB VRAM.\n",
+      "registered": true
+    },
+    "case_count": 10,
+    "timestamp": "2026-05-20T17:29:45+00:00",
+    "corpus_path": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\corpora\\dcat_corpus.json",
+    "judge_backend": "bertscore:xlm-roberta-large",
+    "notes": "DCAT v2: semantic similarity via BERTScore (xlm-roberta-large) replaces token-set Jaccard. Subjective dimensions (correct / concise) are evaluated separately by the LLM-judge (see prompt_dcat_judge.md) and the human annotator; Cohen's kappa between the two is computed by eval/judges/compute_kappa.py."
+  },
+  "aggregate": {
+    "total": 10,
+    "scored": 9,
+    "errors": 1,
+    "title_bertscore_f1_mean": 0.8807,
+    "description_bertscore_f1_mean": 0.8621,
+    "field_recall_mean": 1.0,
+    "field_f1_mean": 1.0,
+    "type_accuracy_mean": 1.0,
+    "macro_score_mean": 0.9357,
+    "latency_s_mean": 30.524
+  },
+  "records": [
+    {
+      "package_id": "mer-soc-agr-transformacio",
+      "theme": "agricultura",
+      "label": "Sociedades Agrarias de Transformación",
+      "latency_s": 59.696,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.9204,
+          "recall": 0.8778,
+          "f1": 0.8986
+        },
+        "description_bertscore": {
+          "precision": 0.8318,
+          "recall": 0.8394,
+          "f1": 0.8356
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9335,
+        "diagnostics": {
+          "expected_title": "Sociedades Agrarias de Transformación cuyo ámbito sea la Comunidad Valenciana",
+          "predicted_title": "Registros de Sociedades Agrarias en Castellón",
+          "expected_description": "En este conjunto de datos se presentan las Sociedades Agrarias de Transformación (SAT) cuyo ámbito sea la Comunidad Valenciana inscritas tanto en el entonces Registro General de Sociedades Agrarias de",
+          "predicted_description": "Este conjunto de datos contiene información sobre sociedades agrarias registradas en la provincia de Castellón (España), incluyendo detalles sobre sus registros, denominación social, fecha alta y baja",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "mer-soc-agr-transformacio",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:mer-soc-agr-transformacio",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Nº REGISTRO",
+                  "dct:description": "",
+                  "dct:title": "Nº REGISTRO",
+                  "cbm:sampleValue": "9",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DENOMINACIÓN",
+                  "dct:description": "Nombre completo del socio",
+                  "dct:title": "DENOMINACIÓN",
+                  "cbm:sampleValue": "SAN RAFAEL 81",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA ALTA",
+                  "dct:description": "Fecha en que se registra el sociedad",
+                  "dct:title": "FECHA ALTA",
+                  "cbm:sampleValue": "02/12/1981",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "SITUACIÓN",
+                  "dct:description": "",
+                  "dct:title": "SITUACIÓN",
+                  "cbm:sampleValue": "ALTA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA BAJA PROVISIONAL",
+                  "dct:description": "Fecha hasta cuando es posible obtener una copia certificada de los libros sociales.",
+                  "dct:title": "FECHA BAJA PROVISIONAL",
+                  "cbm:sampleValue": "15/11/2005",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA DISOLUCIÓN",
+                  "dct:description": "Fecha desde la cual no puede ser considerada como sociedades agrarias registradas por las autoridades competentes,",
+                  "dct:title": "FECHA DISOLUCIÓN",
+                  "cbm:sampleValue": "22/01/2022",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DURACIÓN",
+                  "dct:description": "Duración prevista para su existencia (indefinida o temporal).",
+                  "dct:title": "DURACIÓN",
+                  "cbm:sampleValue": "INDEFINIDA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "RESPONSABILIDAD",
+                  "dct:description": "Responsabilidad limitada ilimitada. ",
+                  "dct:title": "RESPONSABILIDAD",
+                  "cbm:sampleValue": "ILIMITADA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DOMICILIO SOCIAL",
+                  "dct:description": "Dirección donde tiene lugar sus actividades principales, según lo establecido en el artículo 13 de la Ley 3/2018 del Registro Mercantil Digital y otras disposiciones transitorias relacionadas con él.",
+                  "dct:title": "DOMICILIO SOCIAL",
+                  "cbm:sampleValue": "VINAROZ, S.N.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "MUNICIPIO",
+                  "dct:description": "",
+                  "dct:title": "MUNICIPIO",
+                  "cbm:sampleValue": "SAN RAFAEL DEL RÍO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVÍNCIA",
+                  "dct:description": "",
+                  "dct:title": "PROVÍNCIA",
+                  "cbm:sampleValue": "CASTELLÓN",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "C.P.",
+                  "dct:description": "Código postal correspondiente a cada municipio.",
+                  "dct:title": "C.P.",
+                  "cbm:sampleValue": "12510",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Nº SOCIOS",
+                  "dct:description": "Número total de socios que componen esta sociedad agraria.",
+                  "dct:title": "Nº SOCIOS",
+                  "cbm:sampleValue": "24.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": " CAPITAL EUROS ",
+                  "dct:description": "Capital social expresado en euros.",
+                  "dct:title": " CAPITAL EUROS ",
+                  "cbm:sampleValue": "2103,54",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "VOLUMEN NEGOCIOS",
+                  "dct:description": "Importe económico representativo de las operaciones realizadas por este socio durante un año calendario.",
+                  "dct:title": "VOLUMEN NEGOCIOS",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "OBJETO SOCIAL",
+                  "dct:description": "Objeto principal o finalidad para cuyo fin se constituye la sociedad",
+                  "dct:title": "OBJETO SOCIAL",
+                  "cbm:sampleValue": "PRODUCCION GANADERA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVO PRINCIPAL",
+                  "dct:description": "",
+                  "dct:title": "CULTIVO PRINCIPAL",
+                  "cbm:sampleValue": "CITRICOS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVOA",
+                  "dct:description": "",
+                  "dct:title": "CULTIVOA",
+                  "cbm:sampleValue": "GRANADA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVOB",
+                  "dct:description": "",
+                  "dct:title": "CULTIVOB",
+                  "cbm:sampleValue": "OLIVO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "GANADERIAP",
+                  "dct:description": "",
+                  "dct:title": "GANADERIAP",
+                  "cbm:sampleValue": "CAPRINO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "GANADERIAS",
+                  "dct:description": "",
+                  "dct:title": "GANADERIAS",
+                  "cbm:sampleValue": "",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HASBENEFIC",
+                  "dct:description": "Beneficio obtenido con el capital invertido, expresada como valor monetario (€) y/o número total de cabezas benéficas. ",
+                  "dct:title": "HASBENEFIC",
+                  "cbm:sampleValue": "5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CABEZASBEN",
+                  "dct:description": "Número total de cabezas benéficas que componen esta sociedad agraria.",
+                  "dct:title": "CABEZASBEN",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "SECANO",
+                  "dct:description": "Importe económico representativo del volumen negociado en secano durante un año calendario.",
+                  "dct:title": "SECANO",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "REGADIO",
+                  "dct:description": "Importe económico representativo del volumen negociado en regadio durante un año calendario",
+                  "dct:title": "REGADIO",
+                  "cbm:sampleValue": "5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Unnamed: 25",
+                  "dct:description": "",
+                  "dct:title": "Unnamed: 25",
+                  "cbm:sampleValue": "",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Nº REGISTRO",
+                  "dct:description": "",
+                  "dct:title": "Nº REGISTRO",
+                  "cbm:sampleValue": "9",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DENOMINACIÓN",
+                  "dct:description": "Nombre completo del socio",
+                  "dct:title": "DENOMINACIÓN",
+                  "cbm:sampleValue": "SAN RAFAEL 81",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA ALTA",
+                  "dct:description": "Fecha en que se registra el sociedad",
+                  "dct:title": "FECHA ALTA",
+                  "cbm:sampleValue": "02/12/1981",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "SITUACIÓN",
+                  "dct:description": "",
+                  "dct:title": "SITUACIÓN",
+                  "cbm:sampleValue": "ALTA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA BAJA PROVISIONAL",
+                  "dct:description": "Fecha hasta cuando es posible obtener una copia certificada de los libros sociales.",
+                  "dct:title": "FECHA BAJA PROVISIONAL",
+                  "cbm:sampleValue": "15/11/2005",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FECHA DISOLUCIÓN",
+                  "dct:description": "Fecha desde la cual no puede ser considerada como sociedades agrarias registradas por las autoridades competentes,",
+                  "dct:title": "FECHA DISOLUCIÓN",
+                  "cbm:sampleValue": "22/01/2022",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DURACIÓN",
+                  "dct:description": "Duración prevista para su existencia (indefinida o temporal).",
+                  "dct:title": "DURACIÓN",
+                  "cbm:sampleValue": "INDEFINIDA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "RESPONSABILIDAD",
+                  "dct:description": "Responsabilidad limitada ilimitada. ",
+                  "dct:title": "RESPONSABILIDAD",
+                  "cbm:sampleValue": "ILIMITADA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DOMICILIO SOCIAL",
+                  "dct:description": "Dirección donde tiene lugar sus actividades principales, según lo establecido en el artículo 13 de la Ley 3/2018 del Registro Mercantil Digital y otras disposiciones transitorias relacionadas con él.",
+                  "dct:title": "DOMICILIO SOCIAL",
+                  "cbm:sampleValue": "VINAROZ, S.N.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "MUNICIPIO",
+                  "dct:description": "",
+                  "dct:title": "MUNICIPIO",
+                  "cbm:sampleValue": "SAN RAFAEL DEL RÍO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVÍNCIA",
+                  "dct:description": "",
+                  "dct:title": "PROVÍNCIA",
+                  "cbm:sampleValue": "CASTELLÓN",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "C.P.",
+                  "dct:description": "Código postal correspondiente a cada municipio.",
+                  "dct:title": "C.P.",
+                  "cbm:sampleValue": "12510",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Nº SOCIOS",
+                  "dct:description": "Número total de socios que componen esta sociedad agraria.",
+                  "dct:title": "Nº SOCIOS",
+                  "cbm:sampleValue": "24.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": " CAPITAL EUROS ",
+                  "dct:description": "Capital social expresado en euros.",
+                  "dct:title": " CAPITAL EUROS ",
+                  "cbm:sampleValue": "2103,54",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "VOLUMEN NEGOCIOS",
+                  "dct:description": "Importe económico representativo de las operaciones realizadas por este socio durante un año calendario.",
+                  "dct:title": "VOLUMEN NEGOCIOS",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "OBJETO SOCIAL",
+                  "dct:description": "Objeto principal o finalidad para cuyo fin se constituye la sociedad",
+                  "dct:title": "OBJETO SOCIAL",
+                  "cbm:sampleValue": "PRODUCCION GANADERA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVO PRINCIPAL",
+                  "dct:description": "",
+                  "dct:title": "CULTIVO PRINCIPAL",
+                  "cbm:sampleValue": "CITRICOS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVOA",
+                  "dct:description": "",
+                  "dct:title": "CULTIVOA",
+                  "cbm:sampleValue": "GRANADA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CULTIVOB",
+                  "dct:description": "",
+                  "dct:title": "CULTIVOB",
+                  "cbm:sampleValue": "OLIVO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "GANADERIAP",
+                  "dct:description": "",
+                  "dct:title": "GANADERIAP",
+                  "cbm:sampleValue": "CAPRINO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "GANADERIAS",
+                  "dct:description": "",
+                  "dct:title": "GANADERIAS",
+                  "cbm:sampleValue": "",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HASBENEFIC",
+                  "dct:description": "Beneficio obtenido con el capital invertido, expresada como valor monetario (€) y/o número total de cabezas benéficas. ",
+                  "dct:title": "HASBENEFIC",
+                  "cbm:sampleValue": "5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CABEZASBEN",
+                  "dct:description": "Número total de cabezas benéficas que componen esta sociedad agraria.",
+                  "dct:title": "CABEZASBEN",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "SECANO",
+                  "dct:description": "Importe económico representativo del volumen negociado en secano durante un año calendario.",
+                  "dct:title": "SECANO",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "REGADIO",
+                  "dct:description": "Importe económico representativo del volumen negociado en regadio durante un año calendario",
+                  "dct:title": "REGADIO",
+                  "cbm:sampleValue": "5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "Unnamed: 25",
+                  "dct:description": "",
+                  "dct:title": "Unnamed: 25",
+                  "cbm:sampleValue": "",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Este conjunto de datos contiene información sobre sociedades agrarias registradas en la provincia de Castellón (España), incluyendo detalles sobre sus registros, denominación social, fecha alta y baja provisional, duración, responsabilidad, domicilio social, municipio, província, código postal, número de socios, capital euros, volumen negociado, objeto social, cultivo principal, cultivoa, cultivob, ganaderiap, ganaderias, hasbenefic, cabezasben, secano, regadio e identificador único.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:25:39.275576+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:25:39.275576+00:00",
+        "dct:title": "Registros de Sociedades Agrarias en Castellón",
+        "id": "mer-soc-agr-transformacio",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Registros de Sociedades Agrarias en Castellón",
+      "predicted_description": "Este conjunto de datos contiene información sobre sociedades agrarias registradas en la provincia de Castellón (España), incluyendo detalles sobre sus registros, denominación social, fecha alta y baja provisional, duración, responsabilidad, domicilio social, municipio, província, código postal, número de socios, capital euros, volumen negociado, objeto social, cultivo principal, cultivoa, cultivob, ganaderiap, ganaderias, hasbenefic, cabezasben, secano, regadio e identificador único."
+    },
+    {
+      "package_id": "san-pub-ev-esperanza-vida",
+      "theme": "salud",
+      "label": "Esperanza de vida",
+      "latency_s": 36.496,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.9218,
+          "recall": 0.9428,
+          "f1": 0.9322
+        },
+        "description_bertscore": {
+          "precision": 0.8659,
+          "recall": 0.8363,
+          "f1": 0.8508
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9457,
+        "diagnostics": {
+          "expected_title": "Esperanza de vida en la Comunitat Valenciana",
+          "predicted_title": "Indicadores de Esperanza Vida en Comunitats Valencianes",
+          "expected_description": "Número medio de años que espera vivir una persona con una edad determinada (0 o 65 años), siempre que se mantengan las actuales tasas de mortalidad observadas. Para el cálculo de las tasas específicas",
+          "predicted_description": "Aquest dataset conté les dades sobre la esperança vida a nivell comunitari i provincial, per províncies del País Valencià, des de l'any 2010 fins al 2012.",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "san-pub-ev-esperanza-vida",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:san-pub-ev-esperanza-vida",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "periodo",
+                  "dct:description": "Anys",
+                  "dct:title": "periodo",
+                  "cbm:sampleValue": "2010",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "sexo",
+                  "dct:description": "",
+                  "dct:title": "sexo",
+                  "cbm:sampleValue": "Ambos sexos",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comunitat_valenciana",
+                  "dct:description": "% població amb una esperança vital superior als 80 anys",
+                  "dct:title": "comunitat_valenciana",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_alicante",
+                  "dct:description": "% població amb una esperança vital superior als 85 anys",
+                  "dct:title": "prov_alicante",
+                  "cbm:sampleValue": "83.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_castellon",
+                  "dct:description": "% població amb una esperança vital superior als 83 anys",
+                  "dct:title": "prov_castellon",
+                  "cbm:sampleValue": "82.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_valencia",
+                  "dct:description": "% població amb una esperança vital superior als 82 anys",
+                  "dct:title": "prov_valencia",
+                  "cbm:sampleValue": "81.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vinaros",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_vinaros",
+                  "cbm:sampleValue": "82.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_castello",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_castello",
+                  "cbm:sampleValue": "82.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_laplana",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_laplana",
+                  "cbm:sampleValue": "81.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sagunt",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_sagunt",
+                  "cbm:sampleValue": "82.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_clinic_malvarrosa",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_clinic_malvarrosa",
+                  "cbm:sampleValue": "82.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vilanova_lliria",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_vilanova_lliria",
+                  "cbm:sampleValue": "81.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_lafe",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_valencia_lafe",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_requena",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_requena",
+                  "cbm:sampleValue": "80.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_valencia_hospital_general",
+                  "cbm:sampleValue": "81.7",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_doctor_peset",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_doctor_peset",
+                  "cbm:sampleValue": "82.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_ribera",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_ribera",
+                  "cbm:sampleValue": "81.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_gandia",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_gandia",
+                  "cbm:sampleValue": "81.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_denia",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_denia",
+                  "cbm:sampleValue": "82.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_xativa_ontinyent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_xativa_ontinyent",
+                  "cbm:sampleValue": "80.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alcoi",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alcoi",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_marina_baixa",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_marina_baixa",
+                  "cbm:sampleValue": "83.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sant_joan_alacant",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_sant_joan_alacant",
+                  "cbm:sampleValue": "83.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elda",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elda",
+                  "cbm:sampleValue": "82.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alacant_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alacant_hospital_general",
+                  "cbm:sampleValue": "82.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_hospital_general",
+                  "cbm:sampleValue": "84.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_orihuela",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_orihuela",
+                  "cbm:sampleValue": "81.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_torrevieja",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_torrevieja",
+                  "cbm:sampleValue": "86.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_manises",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_manises",
+                  "cbm:sampleValue": "81.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_crevillent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_crevillent",
+                  "cbm:sampleValue": "80.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "periodo",
+                  "dct:description": "Anys",
+                  "dct:title": "periodo",
+                  "cbm:sampleValue": "2010",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "sexo",
+                  "dct:description": "",
+                  "dct:title": "sexo",
+                  "cbm:sampleValue": "Ambos sexos",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comunitat_valenciana",
+                  "dct:description": "% població amb una esperança vital superior als 80 anys",
+                  "dct:title": "comunitat_valenciana",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_alicante",
+                  "dct:description": "% població amb una esperança vital superior als 85 anys",
+                  "dct:title": "prov_alicante",
+                  "cbm:sampleValue": "83.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_castellon",
+                  "dct:description": "% població amb una esperança vital superior als 83 anys",
+                  "dct:title": "prov_castellon",
+                  "cbm:sampleValue": "82.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_valencia",
+                  "dct:description": "% població amb una esperança vital superior als 82 anys",
+                  "dct:title": "prov_valencia",
+                  "cbm:sampleValue": "81.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vinaros",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_vinaros",
+                  "cbm:sampleValue": "82.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_castello",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_castello",
+                  "cbm:sampleValue": "82.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_laplana",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_laplana",
+                  "cbm:sampleValue": "81.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sagunt",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_sagunt",
+                  "cbm:sampleValue": "82.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_clinic_malvarrosa",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_clinic_malvarrosa",
+                  "cbm:sampleValue": "82.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vilanova_lliria",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_vilanova_lliria",
+                  "cbm:sampleValue": "81.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_lafe",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_valencia_lafe",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_requena",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_requena",
+                  "cbm:sampleValue": "80.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_valencia_hospital_general",
+                  "cbm:sampleValue": "81.7",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_doctor_peset",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_doctor_peset",
+                  "cbm:sampleValue": "82.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_ribera",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_ribera",
+                  "cbm:sampleValue": "81.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_gandia",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_gandia",
+                  "cbm:sampleValue": "81.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_denia",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_denia",
+                  "cbm:sampleValue": "82.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_xativa_ontinyent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_xativa_ontinyent",
+                  "cbm:sampleValue": "80.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alcoi",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alcoi",
+                  "cbm:sampleValue": "82.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_marina_baixa",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_marina_baixa",
+                  "cbm:sampleValue": "83.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sant_joan_alacant",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_sant_joan_alacant",
+                  "cbm:sampleValue": "83.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elda",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elda",
+                  "cbm:sampleValue": "82.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alacant_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alacant_hospital_general",
+                  "cbm:sampleValue": "82.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_hospital_general",
+                  "cbm:sampleValue": "84.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_orihuela",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_orihuela",
+                  "cbm:sampleValue": "81.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_torrevieja",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_torrevieja",
+                  "cbm:sampleValue": "86.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_manises",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_manises",
+                  "cbm:sampleValue": "81.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_crevillent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_crevillent",
+                  "cbm:sampleValue": "80.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Aquest dataset conté les dades sobre la esperança vida a nivell comunitari i provincial, per províncies del País Valencià, des de l'any 2010 fins al 2012.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:26:15.927800+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:26:15.927800+00:00",
+        "dct:title": "Indicadores de Esperanza Vida en Comunitats Valencianes",
+        "id": "san-pub-ev-esperanza-vida",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Indicadores de Esperanza Vida en Comunitats Valencianes",
+      "predicted_description": "Aquest dataset conté les dades sobre la esperança vida a nivell comunitari i provincial, per províncies del País Valencià, des de l'any 2010 fins al 2012."
+    },
+    {
+      "package_id": "sal-int-ve",
+      "theme": "salud-publica",
+      "label": "Interrupciones voluntarias del embarazo",
+      "latency_s": 37.609,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.917,
+          "recall": 0.8982,
+          "f1": 0.9075
+        },
+        "description_bertscore": {
+          "precision": 0.8889,
+          "recall": 0.8456,
+          "f1": 0.8667
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9435,
+        "diagnostics": {
+          "expected_title": "Interrupciones voluntarias del embarazo en la Comunitat Valenciana",
+          "predicted_title": "Indicadores de salud en la Comunidad Valenciana",
+          "expected_description": "Indicador sobre interrupciones voluntarias del embarazo elaborado por el Registro de Interrupciones Voluntarias del Embarazo de la Comunitat Valenciana. Para el cálculo de las tasas, se han utilizado ",
+          "predicted_description": "Este conjunto de datos contiene indicadores sanitarios para cada provincia y comunitat valenciana, así como departamentos del sistema sanitari de Valencia.",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "sal-int-ve",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:sal-int-ve",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "periodo",
+                  "dct:description": "Año en el que se registró el dato",
+                  "dct:title": "periodo",
+                  "cbm:sampleValue": "2011",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comunitat_valenciana",
+                  "dct:description": "Índice de población total de la comunidad valenciana por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "comunitat_valenciana",
+                  "cbm:sampleValue": "9.7",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_alicante",
+                  "dct:description": "Población total de Alicante por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_alicante",
+                  "cbm:sampleValue": "10.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_castellon",
+                  "dct:description": "Población total de Castellón por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_castellon",
+                  "cbm:sampleValue": "7.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_valencia",
+                  "dct:description": "Población total de Valencia por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_valencia",
+                  "cbm:sampleValue": "9.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vinaros",
+                  "dct:description": "Datos sobre salud en Vinaròs",
+                  "dct:title": "dpto_salud_vinaros",
+                  "cbm:sampleValue": "6.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_castello",
+                  "dct:description": "Datos sobre salud en Castellón",
+                  "dct:title": "dpto_salud_castello",
+                  "cbm:sampleValue": "7.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_laplana",
+                  "dct:description": "Datos sobre salud en La Plana del Llevant",
+                  "dct:title": "dpto_salud_laplana",
+                  "cbm:sampleValue": "7.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sagunt",
+                  "dct:description": "Datos sobre salud en Sagunto",
+                  "dct:title": "dpto_salud_sagunt",
+                  "cbm:sampleValue": "8.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_clinic_malvarrosa",
+                  "dct:description": "Datos sobre salud en el Clínica Malvarrosa",
+                  "dct:title": "dpto_salud_clinic_malvarrosa",
+                  "cbm:sampleValue": "12.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vilanova_lliria",
+                  "dct:description": "Datos sobre salud en Vilanova-Llardena",
+                  "dct:title": "dpto_salud_vilanova_lliria",
+                  "cbm:sampleValue": "9.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_lafe",
+                  "dct:description": "Datos sobre salud en la Laguna de Utiel-Consuegra",
+                  "dct:title": "dpto_salud_valencia_lafe",
+                  "cbm:sampleValue": "12.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_requena",
+                  "dct:description": "Datos sobre salud en Requena",
+                  "dct:title": "dpto_salud_requena",
+                  "cbm:sampleValue": "7.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_hospital_general",
+                  "dct:description": "Datos sobre salud en Hospital General Universitario Valenciano",
+                  "dct:title": "dpto_salud_valencia_hospital_general",
+                  "cbm:sampleValue": "11.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_doctor_peset",
+                  "dct:description": "Datos sobre salud en Doctor Peset",
+                  "dct:title": "dpto_salud_doctor_peset",
+                  "cbm:sampleValue": "10.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_ribera",
+                  "dct:description": "Datos sobre salud en Riberà del Xúquer",
+                  "dct:title": "dpto_salud_ribera",
+                  "cbm:sampleValue": "6.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_gandia",
+                  "dct:description": "Datos sobre salud en Gandía",
+                  "dct:title": "dpto_salud_gandia",
+                  "cbm:sampleValue": "5.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_denia",
+                  "dct:description": "Datos sobre salud en Denia",
+                  "dct:title": "dpto_salud_denia",
+                  "cbm:sampleValue": "11.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_xativa_ontinyent",
+                  "dct:description": "Datos sobre salud en Xàtiva y Ontinyent",
+                  "dct:title": "dpto_salud_xativa_ontinyent",
+                  "cbm:sampleValue": "3.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alcoi",
+                  "dct:description": "Datos sobre salud en Alcázer-Xemxunt xementera",
+                  "dct:title": "dpto_salud_alcoi",
+                  "cbm:sampleValue": "9.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_marina_baixa",
+                  "dct:description": "Datos sobre salud en Marina Baixa",
+                  "dct:title": "dpto_salud_marina_baixa",
+                  "cbm:sampleValue": "11.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sant_joan_alacant",
+                  "dct:description": "Datos sobre salud en Sant Joan d'Alcanar",
+                  "dct:title": "dpto_salud_sant_joan_alacant",
+                  "cbm:sampleValue": "11.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elda",
+                  "dct:description": "Datos sobre salud en Elda",
+                  "dct:title": "dpto_salud_elda",
+                  "cbm:sampleValue": "9.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alacant_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alacant_hospital_general",
+                  "cbm:sampleValue": "13.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_hospital_general",
+                  "cbm:sampleValue": "10.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_orihuela",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_orihuela",
+                  "cbm:sampleValue": "8.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_torrevieja",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_torrevieja",
+                  "cbm:sampleValue": "8.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_manises",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_manises",
+                  "cbm:sampleValue": "10.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_crevillent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_crevillent",
+                  "cbm:sampleValue": "10.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "periodo",
+                  "dct:description": "Año en el que se registró el dato",
+                  "dct:title": "periodo",
+                  "cbm:sampleValue": "2011",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comunitat_valenciana",
+                  "dct:description": "Índice de población total de la comunidad valenciana por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "comunitat_valenciana",
+                  "cbm:sampleValue": "9.7",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_alicante",
+                  "dct:description": "Población total de Alicante por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_alicante",
+                  "cbm:sampleValue": "10.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_castellon",
+                  "dct:description": "Población total de Castellón por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_castellon",
+                  "cbm:sampleValue": "7.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "prov_valencia",
+                  "dct:description": "Población total de Valencia por hectárea cultivada con aceite de oliva (porcentaje)",
+                  "dct:title": "prov_valencia",
+                  "cbm:sampleValue": "9.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vinaros",
+                  "dct:description": "Datos sobre salud en Vinaròs",
+                  "dct:title": "dpto_salud_vinaros",
+                  "cbm:sampleValue": "6.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_castello",
+                  "dct:description": "Datos sobre salud en Castellón",
+                  "dct:title": "dpto_salud_castello",
+                  "cbm:sampleValue": "7.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_laplana",
+                  "dct:description": "Datos sobre salud en La Plana del Llevant",
+                  "dct:title": "dpto_salud_laplana",
+                  "cbm:sampleValue": "7.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sagunt",
+                  "dct:description": "Datos sobre salud en Sagunto",
+                  "dct:title": "dpto_salud_sagunt",
+                  "cbm:sampleValue": "8.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_clinic_malvarrosa",
+                  "dct:description": "Datos sobre salud en el Clínica Malvarrosa",
+                  "dct:title": "dpto_salud_clinic_malvarrosa",
+                  "cbm:sampleValue": "12.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_vilanova_lliria",
+                  "dct:description": "Datos sobre salud en Vilanova-Llardena",
+                  "dct:title": "dpto_salud_vilanova_lliria",
+                  "cbm:sampleValue": "9.8",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_lafe",
+                  "dct:description": "Datos sobre salud en la Laguna de Utiel-Consuegra",
+                  "dct:title": "dpto_salud_valencia_lafe",
+                  "cbm:sampleValue": "12.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_requena",
+                  "dct:description": "Datos sobre salud en Requena",
+                  "dct:title": "dpto_salud_requena",
+                  "cbm:sampleValue": "7.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_valencia_hospital_general",
+                  "dct:description": "Datos sobre salud en Hospital General Universitario Valenciano",
+                  "dct:title": "dpto_salud_valencia_hospital_general",
+                  "cbm:sampleValue": "11.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_doctor_peset",
+                  "dct:description": "Datos sobre salud en Doctor Peset",
+                  "dct:title": "dpto_salud_doctor_peset",
+                  "cbm:sampleValue": "10.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_ribera",
+                  "dct:description": "Datos sobre salud en Riberà del Xúquer",
+                  "dct:title": "dpto_salud_ribera",
+                  "cbm:sampleValue": "6.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_gandia",
+                  "dct:description": "Datos sobre salud en Gandía",
+                  "dct:title": "dpto_salud_gandia",
+                  "cbm:sampleValue": "5.3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_denia",
+                  "dct:description": "Datos sobre salud en Denia",
+                  "dct:title": "dpto_salud_denia",
+                  "cbm:sampleValue": "11.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_xativa_ontinyent",
+                  "dct:description": "Datos sobre salud en Xàtiva y Ontinyent",
+                  "dct:title": "dpto_salud_xativa_ontinyent",
+                  "cbm:sampleValue": "3.6",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alcoi",
+                  "dct:description": "Datos sobre salud en Alcázer-Xemxunt xementera",
+                  "dct:title": "dpto_salud_alcoi",
+                  "cbm:sampleValue": "9.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_marina_baixa",
+                  "dct:description": "Datos sobre salud en Marina Baixa",
+                  "dct:title": "dpto_salud_marina_baixa",
+                  "cbm:sampleValue": "11.9",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_sant_joan_alacant",
+                  "dct:description": "Datos sobre salud en Sant Joan d'Alcanar",
+                  "dct:title": "dpto_salud_sant_joan_alacant",
+                  "cbm:sampleValue": "11.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elda",
+                  "dct:description": "Datos sobre salud en Elda",
+                  "dct:title": "dpto_salud_elda",
+                  "cbm:sampleValue": "9.1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_alacant_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_alacant_hospital_general",
+                  "cbm:sampleValue": "13.2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_hospital_general",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_hospital_general",
+                  "cbm:sampleValue": "10.4",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_orihuela",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_orihuela",
+                  "cbm:sampleValue": "8.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_torrevieja",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_torrevieja",
+                  "cbm:sampleValue": "8.5",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_manises",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_manises",
+                  "cbm:sampleValue": "10.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "dpto_salud_elx_crevillent",
+                  "dct:description": "",
+                  "dct:title": "dpto_salud_elx_crevillent",
+                  "cbm:sampleValue": "10.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Este conjunto de datos contiene indicadores sanitarios para cada provincia y comunitat valenciana, así como departamentos del sistema sanitari de Valencia.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:26:53.637982+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:26:53.637982+00:00",
+        "dct:title": "Indicadores de salud en la Comunidad Valenciana",
+        "id": "sal-int-ve",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Indicadores de salud en la Comunidad Valenciana",
+      "predicted_description": "Este conjunto de datos contiene indicadores sanitarios para cada provincia y comunitat valenciana, así como departamentos del sistema sanitari de Valencia."
+    },
+    {
+      "package_id": "edu-alu-danza-2025",
+      "theme": "educacion",
+      "label": "Alumnado de Conservatorios de Danza 2025",
+      "latency_s": 34.506,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8799,
+          "recall": 0.8987,
+          "f1": 0.8892
+        },
+        "description_bertscore": {
+          "precision": 0.8599,
+          "recall": 0.8873,
+          "f1": 0.8734
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9406,
+        "diagnostics": {
+          "expected_title": "Alumnado matriculado en Conservatorios Profesionales de Danza 2025",
+          "predicted_title": "Matrículas de estudiantes en danza, academia 2025-2026",
+          "expected_description": "Detalle de alumnado matriculado en los Conservatorios Profesionales de Danza desglosado por especialidad.",
+          "predicted_description": "Este conjunto de datos contiene información sobre las matrículas de estudiantes en diferentes centros y provincias durante la academia del año académico 2025-2026. Los datos incluyen el código provinc",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "edu-alu-danza-2025",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:edu-alu-danza-2025",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ANYO_ACADEMICO",
+                  "dct:description": "",
+                  "dct:title": "ANYO_ACADEMICO",
+                  "cbm:sampleValue": "2025-2026",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_PROV",
+                  "dct:description": "Código postal o administrativo de la provincia",
+                  "dct:title": "COD_PROV",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_PROV",
+                  "dct:description": "Nombre completo de la provincia (provincia/provinsi)",
+                  "dct:title": "NOM_PROV",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_MUN",
+                  "dct:description": "Código postal o administrativo del municipio/ciutat",
+                  "dct:title": "COD_MUN",
+                  "cbm:sampleValue": "3009",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_MUN",
+                  "dct:description": "Nombre completo del municipio/municipi",
+                  "dct:title": "NOM_MUN",
+                  "cbm:sampleValue": "ALCOI/ALCOY",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_CONSER",
+                  "dct:description": "Código identificador del centro conservatorio/consorci d'artària",
+                  "dct:title": "COD_CONSER",
+                  "cbm:sampleValue": "3013042",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_CONSER",
+                  "dct:description": "Nombre completo del centro conservador/conseratori artics",
+                  "dct:title": "NOM_CONSER",
+                  "cbm:sampleValue": "CENTRE ELEMENTAL DE DANSA INMA CORTÉS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_GRADO",
+                  "dct:description": "",
+                  "dct:title": "COD_GRADO",
+                  "cbm:sampleValue": "E",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESC_GRADO",
+                  "dct:description": "",
+                  "dct:title": "DESC_GRADO",
+                  "cbm:sampleValue": "ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ESPECIALIDAD",
+                  "dct:description": "",
+                  "dct:title": "ESPECIALIDAD",
+                  "cbm:sampleValue": "ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CURSO",
+                  "dct:description": "",
+                  "dct:title": "CURSO",
+                  "cbm:sampleValue": "1º ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "MUJERES",
+                  "dct:description": "Número de matrículas para mujeres (femmes)",
+                  "dct:title": "MUJERES",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HOMBRES",
+                  "dct:description": "Número de matrículas para hombres homes",
+                  "dct:title": "HOMBRES",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "OTROS",
+                  "dct:description": "Número de matrículas adicionales o no clasificadas (altres)",
+                  "dct:title": "OTROS",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TOTAL_MATRICULACIONES",
+                  "dct:description": "Total número total de estudiantes inscritos en cada curso",
+                  "dct:title": "TOTAL_MATRICULACIONES",
+                  "cbm:sampleValue": "2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ANYO_ACADEMICO",
+                  "dct:description": "",
+                  "dct:title": "ANYO_ACADEMICO",
+                  "cbm:sampleValue": "2025-2026",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_PROV",
+                  "dct:description": "Código postal o administrativo de la provincia",
+                  "dct:title": "COD_PROV",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_PROV",
+                  "dct:description": "Nombre completo de la provincia (provincia/provinsi)",
+                  "dct:title": "NOM_PROV",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_MUN",
+                  "dct:description": "Código postal o administrativo del municipio/ciutat",
+                  "dct:title": "COD_MUN",
+                  "cbm:sampleValue": "3009",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_MUN",
+                  "dct:description": "Nombre completo del municipio/municipi",
+                  "dct:title": "NOM_MUN",
+                  "cbm:sampleValue": "ALCOI/ALCOY",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_CONSER",
+                  "dct:description": "Código identificador del centro conservatorio/consorci d'artària",
+                  "dct:title": "COD_CONSER",
+                  "cbm:sampleValue": "3013042",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOM_CONSER",
+                  "dct:description": "Nombre completo del centro conservador/conseratori artics",
+                  "dct:title": "NOM_CONSER",
+                  "cbm:sampleValue": "CENTRE ELEMENTAL DE DANSA INMA CORTÉS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "COD_GRADO",
+                  "dct:description": "",
+                  "dct:title": "COD_GRADO",
+                  "cbm:sampleValue": "E",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESC_GRADO",
+                  "dct:description": "",
+                  "dct:title": "DESC_GRADO",
+                  "cbm:sampleValue": "ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ESPECIALIDAD",
+                  "dct:description": "",
+                  "dct:title": "ESPECIALIDAD",
+                  "cbm:sampleValue": "ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CURSO",
+                  "dct:description": "",
+                  "dct:title": "CURSO",
+                  "cbm:sampleValue": "1º ENSEÑANZA ELEMENTAL DANZA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "MUJERES",
+                  "dct:description": "Número de matrículas para mujeres (femmes)",
+                  "dct:title": "MUJERES",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HOMBRES",
+                  "dct:description": "Número de matrículas para hombres homes",
+                  "dct:title": "HOMBRES",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "OTROS",
+                  "dct:description": "Número de matrículas adicionales o no clasificadas (altres)",
+                  "dct:title": "OTROS",
+                  "cbm:sampleValue": "0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TOTAL_MATRICULACIONES",
+                  "dct:description": "Total número total de estudiantes inscritos en cada curso",
+                  "dct:title": "TOTAL_MATRICULACIONES",
+                  "cbm:sampleValue": "2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Este conjunto de datos contiene información sobre las matrículas de estudiantes en diferentes centros y provincias durante la academia del año académico 2025-2026. Los datos incluyen el código provincial, municipal, conservador e incluso grado y especialidad.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:27:28.356091+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:27:28.356091+00:00",
+        "dct:title": "Matrículas de estudiantes en danza, academia 2025-2026",
+        "id": "edu-alu-danza-2025",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Matrículas de estudiantes en danza, academia 2025-2026",
+      "predicted_description": "Este conjunto de datos contiene información sobre las matrículas de estudiantes en diferentes centros y provincias durante la academia del año académico 2025-2026. Los datos incluyen el código provincial, municipal, conservador e incluso grado y especialidad."
+    },
+    {
+      "package_id": "tra-hyr-atmv-horaris-i-rutes",
+      "theme": "transporte",
+      "label": "Horarios y rutas transporte ATMV",
+      "latency_s": 19.952,
+      "error": "agent did not produce a catalog",
+      "diff": null,
+      "predicted_catalog": null,
+      "predicted_title": "",
+      "predicted_description": ""
+    },
+    {
+      "package_id": "emp-erte-dana-pob",
+      "theme": "empleo",
+      "label": "ERTE DANA por población",
+      "latency_s": 34.146,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8672,
+          "recall": 0.8533,
+          "f1": 0.8602
+        },
+        "description_bertscore": {
+          "precision": 0.8646,
+          "recall": 0.8673,
+          "f1": 0.8659
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9315,
+        "diagnostics": {
+          "expected_title": "Expedientes de regulación temporal de empleo ERTE - DANA, por poblaciones desde el 29 de octubre de 2024",
+          "predicted_title": "Resoluciones de Trabajo Empresarial (RTE) - Alicante, España",
+          "expected_description": "Consulta detallada de los centros de trabajo afectados por expedientes de regulación temporal de empleo (ERTE) de la Comunitat Valenciana por fuerza mayor, DANA, desde el 29 de octubre del 2024",
+          "predicted_description": "Este conjunto de datos contiene información sobre resoluciones de trabajo empresarial (RTE), incluyendo la autorización laboral, fecha de solicitud y resolución final. La data se refiere a las regione",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "emp-erte-dana-pob",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:emp-erte-dana-pob",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "autoridad_laboral",
+                  "dct:description": "",
+                  "dct:title": "autoridad_laboral",
+                  "cbm:sampleValue": "S.T. ALICANTE",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_solicitud",
+                  "dct:description": "Fecha en que fue solicitada la resolución",
+                  "dct:title": "fecha_solicitud",
+                  "cbm:sampleValue": "2024/11/22 13:35:03.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_res_fm",
+                  "dct:description": "Fecha del último acuerdo firmado por el trabajador o empresa.",
+                  "dct:title": "fecha_res_fm",
+                  "cbm:sampleValue": "2024/12/27 00:00:00.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_spee",
+                  "dct:description": "Fecha prevista para resolver el conflicto entre el trabajador y la empresa.",
+                  "dct:title": "fecha_spee",
+                  "cbm:sampleValue": "2024/11/29 00:00:00.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "tipo_resolucion",
+                  "dct:description": "Tipo de resolución: Desistimiento, Estimatoria en todo u Otro",
+                  "dct:title": "tipo_resolucion",
+                  "cbm:sampleValue": "Desistimiento",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_cnae",
+                  "dct:description": "Código CNAE correspondiente al sector económico donde opera la actividad principal relacionada con esta resolución.",
+                  "dct:title": "cod_cnae",
+                  "cbm:sampleValue": "4941",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "desc_cnae",
+                  "dct:description": "Descripción detallada del código CNAE mencionado anteriormente.",
+                  "dct:title": "desc_cnae",
+                  "cbm:sampleValue": "Transporte de mercancías por carretera",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "sector",
+                  "dct:description": "Sector a quien pertenece la actividad laboral según su relación con las actividades principales indicadas en este campo.",
+                  "dct:title": "sector",
+                  "cbm:sampleValue": "SERVICIOS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_municipio",
+                  "dct:description": "",
+                  "dct:title": "cod_municipio",
+                  "cbm:sampleValue": "14",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "empresa_municipio",
+                  "dct:description": "",
+                  "dct:title": "empresa_municipio",
+                  "cbm:sampleValue": "ALACANT/ALICANTE",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_provincia",
+                  "dct:description": "",
+                  "dct:title": "cod_provincia",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "empresa_provincia",
+                  "dct:description": "",
+                  "dct:title": "empresa_provincia",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_localidad_centro_trab",
+                  "dct:description": "",
+                  "dct:title": "cod_localidad_centro_trab",
+                  "cbm:sampleValue": "14",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "localidad_centro_trab",
+                  "dct:description": "",
+                  "dct:title": "localidad_centro_trab",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab",
+                  "dct:description": "Total de horas trabajadas por el trabajador",
+                  "dct:title": "total_trab",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_hombres",
+                  "dct:description": "Horas totales que han realizado los hombres (trabajadores masculinos)",
+                  "dct:title": "total_trab_hombres",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_mujeres",
+                  "dct:description": "Horas totales realizadas por mujeres (trabajadoras femeninas) ",
+                  "dct:title": "total_trab_mujeres",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_sindet",
+                  "dct:description": "",
+                  "dct:title": "total_trab_sindet",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "autoridad_laboral",
+                  "dct:description": "",
+                  "dct:title": "autoridad_laboral",
+                  "cbm:sampleValue": "S.T. ALICANTE",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_solicitud",
+                  "dct:description": "Fecha en que fue solicitada la resolución",
+                  "dct:title": "fecha_solicitud",
+                  "cbm:sampleValue": "2024/11/22 13:35:03.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_res_fm",
+                  "dct:description": "Fecha del último acuerdo firmado por el trabajador o empresa.",
+                  "dct:title": "fecha_res_fm",
+                  "cbm:sampleValue": "2024/12/27 00:00:00.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_spee",
+                  "dct:description": "Fecha prevista para resolver el conflicto entre el trabajador y la empresa.",
+                  "dct:title": "fecha_spee",
+                  "cbm:sampleValue": "2024/11/29 00:00:00.000000000",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "tipo_resolucion",
+                  "dct:description": "Tipo de resolución: Desistimiento, Estimatoria en todo u Otro",
+                  "dct:title": "tipo_resolucion",
+                  "cbm:sampleValue": "Desistimiento",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_cnae",
+                  "dct:description": "Código CNAE correspondiente al sector económico donde opera la actividad principal relacionada con esta resolución.",
+                  "dct:title": "cod_cnae",
+                  "cbm:sampleValue": "4941",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "desc_cnae",
+                  "dct:description": "Descripción detallada del código CNAE mencionado anteriormente.",
+                  "dct:title": "desc_cnae",
+                  "cbm:sampleValue": "Transporte de mercancías por carretera",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "sector",
+                  "dct:description": "Sector a quien pertenece la actividad laboral según su relación con las actividades principales indicadas en este campo.",
+                  "dct:title": "sector",
+                  "cbm:sampleValue": "SERVICIOS",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_municipio",
+                  "dct:description": "",
+                  "dct:title": "cod_municipio",
+                  "cbm:sampleValue": "14",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "empresa_municipio",
+                  "dct:description": "",
+                  "dct:title": "empresa_municipio",
+                  "cbm:sampleValue": "ALACANT/ALICANTE",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_provincia",
+                  "dct:description": "",
+                  "dct:title": "cod_provincia",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "empresa_provincia",
+                  "dct:description": "",
+                  "dct:title": "empresa_provincia",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_localidad_centro_trab",
+                  "dct:description": "",
+                  "dct:title": "cod_localidad_centro_trab",
+                  "cbm:sampleValue": "14",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "localidad_centro_trab",
+                  "dct:description": "",
+                  "dct:title": "localidad_centro_trab",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab",
+                  "dct:description": "Total de horas trabajadas por el trabajador",
+                  "dct:title": "total_trab",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_hombres",
+                  "dct:description": "Horas totales que han realizado los hombres (trabajadores masculinos)",
+                  "dct:title": "total_trab_hombres",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_mujeres",
+                  "dct:description": "Horas totales realizadas por mujeres (trabajadoras femeninas) ",
+                  "dct:title": "total_trab_mujeres",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "total_trab_sindet",
+                  "dct:description": "",
+                  "dct:title": "total_trab_sindet",
+                  "cbm:sampleValue": "0.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Este conjunto de datos contiene información sobre resoluciones de trabajo empresarial (RTE), incluyendo la autorización laboral, fecha de solicitud y resolución final. La data se refiere a las regiones autónomas de Valencia, Murcia e Islas Baleares.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:28:22.357099+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:28:22.357099+00:00",
+        "dct:title": "Resoluciones de Trabajo Empresarial (RTE) - Alicante, España",
+        "id": "emp-erte-dana-pob",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Resoluciones de Trabajo Empresarial (RTE) - Alicante, España",
+      "predicted_description": "Este conjunto de datos contiene información sobre resoluciones de trabajo empresarial (RTE), incluyendo la autorización laboral, fecha de solicitud y resolución final. La data se refiere a las regiones autónomas de Valencia, Murcia e Islas Baleares."
+    },
+    {
+      "package_id": "cul-agc-ivc",
+      "theme": "cultura",
+      "label": "Agenda cultural IVC",
+      "latency_s": 24.446,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8939,
+          "recall": 0.8484,
+          "f1": 0.8706
+        },
+        "description_bertscore": {
+          "precision": 0.8895,
+          "recall": 0.8576,
+          "f1": 0.8733
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.936,
+        "diagnostics": {
+          "expected_title": "Agenda cultural del Institut Valencià de Cultura (IVC)",
+          "predicted_title": "Programacions teatrals a la Comunitat Valenciana",
+          "expected_description": "Información sobre la agenda cultural del Institut Valencià de Cultura. Incluye todos los espectáculos, sesiones y actividades programadas en los espacios del IVC en Alicante, València, Castellón y Peñ",
+          "predicted_description": "Aquesta base de dades conté informació sobre programacions teatrals que es fan al llarg del territori valencià, inclosant els detalls de cada programa i les seves dates, horaris i ubicacions.",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "cul-agc-ivc",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:cul-agc-ivc",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "titulo_evento",
+                  "dct:description": "",
+                  "dct:title": "titulo_evento",
+                  "cbm:sampleValue": "'¡SE ACABÓ! MI ÚLTIMA FUNCIÓN' DE MONTXO BORRAJO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "tipo_evento",
+                  "dct:description": "Tipus de programs teatrales (artes escéniques, música y cultura popular valenciana, etc.)",
+                  "dct:title": "tipo_evento",
+                  "cbm:sampleValue": "Artes escénicas",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_inicio",
+                  "dct:description": "Data en què comença el programa",
+                  "dct:title": "fecha_inicio",
+                  "cbm:sampleValue": "12/01/2025",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_fin",
+                  "dct:description": "Data fins quan continua el programa",
+                  "dct:title": "fecha_fin",
+                  "cbm:sampleValue": "12/01/2025",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "hora",
+                  "dct:description": "Horari en què s'hau realitzat o tindrà lloc el programa. Això inclou les sigues: D - diumenge, V - divendres, J - dissabte, S - dimarts.",
+                  "dct:title": "hora",
+                  "cbm:sampleValue": ", D - 18 h",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "duracion",
+                  "dct:description": "",
+                  "dct:title": "duracion",
+                  "cbm:sampleValue": " ",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia",
+                  "dct:description": "Provincies on han-se celebrats aquests esdeveniments",
+                  "dct:title": "provincia",
+                  "cbm:sampleValue": "València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio",
+                  "dct:description": "Municipis que han-si relacionat amb els esdeveniments",
+                  "dct:title": "municipio",
+                  "cbm:sampleValue": "Valencia",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "lugar_evento",
+                  "dct:description": "",
+                  "dct:title": "lugar_evento",
+                  "cbm:sampleValue": "Teatre Principal de València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "direccion",
+                  "dct:description": "",
+                  "dct:title": "direccion",
+                  "cbm:sampleValue": "C/ de les Barques, 15. 46002 València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cp",
+                  "dct:description": "Codi postal del municipi de referència per cada programació",
+                  "dct:title": "cp",
+                  "cbm:sampleValue": "46002.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "precio",
+                  "dct:description": "Preus associats als programs (si hi ha)",
+                  "dct:title": "precio",
+                  "cbm:sampleValue": "12 €",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "latitud",
+                  "dct:description": "",
+                  "dct:title": "latitud",
+                  "cbm:sampleValue": "39.470498",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "longitud",
+                  "dct:description": "",
+                  "dct:title": "longitud",
+                  "cbm:sampleValue": "-0.37451",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "web",
+                  "dct:description": "",
+                  "dct:title": "web",
+                  "cbm:sampleValue": "https://ivc.gva.es/val/escena-val/programacio-escena/teatre-principal-de-valencia-escena/se-acabo-mi-ultima-funcion-de-montxo-borrajo-v",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "idioma",
+                  "dct:description": "Idiomes en quals s'han realitzat o tindran lloc les actuacions.",
+                  "dct:title": "idioma",
+                  "cbm:sampleValue": " ",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "titulo_evento",
+                  "dct:description": "",
+                  "dct:title": "titulo_evento",
+                  "cbm:sampleValue": "'¡SE ACABÓ! MI ÚLTIMA FUNCIÓN' DE MONTXO BORRAJO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "tipo_evento",
+                  "dct:description": "Tipus de programs teatrales (artes escéniques, música y cultura popular valenciana, etc.)",
+                  "dct:title": "tipo_evento",
+                  "cbm:sampleValue": "Artes escénicas",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_inicio",
+                  "dct:description": "Data en què comença el programa",
+                  "dct:title": "fecha_inicio",
+                  "cbm:sampleValue": "12/01/2025",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "fecha_fin",
+                  "dct:description": "Data fins quan continua el programa",
+                  "dct:title": "fecha_fin",
+                  "cbm:sampleValue": "12/01/2025",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "hora",
+                  "dct:description": "Horari en què s'hau realitzat o tindrà lloc el programa. Això inclou les sigues: D - diumenge, V - divendres, J - dissabte, S - dimarts.",
+                  "dct:title": "hora",
+                  "cbm:sampleValue": ", D - 18 h",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "duracion",
+                  "dct:description": "",
+                  "dct:title": "duracion",
+                  "cbm:sampleValue": " ",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia",
+                  "dct:description": "Provincies on han-se celebrats aquests esdeveniments",
+                  "dct:title": "provincia",
+                  "cbm:sampleValue": "València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio",
+                  "dct:description": "Municipis que han-si relacionat amb els esdeveniments",
+                  "dct:title": "municipio",
+                  "cbm:sampleValue": "Valencia",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "lugar_evento",
+                  "dct:description": "",
+                  "dct:title": "lugar_evento",
+                  "cbm:sampleValue": "Teatre Principal de València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "direccion",
+                  "dct:description": "",
+                  "dct:title": "direccion",
+                  "cbm:sampleValue": "C/ de les Barques, 15. 46002 València",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cp",
+                  "dct:description": "Codi postal del municipi de referència per cada programació",
+                  "dct:title": "cp",
+                  "cbm:sampleValue": "46002.0",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "precio",
+                  "dct:description": "Preus associats als programs (si hi ha)",
+                  "dct:title": "precio",
+                  "cbm:sampleValue": "12 €",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "latitud",
+                  "dct:description": "",
+                  "dct:title": "latitud",
+                  "cbm:sampleValue": "39.470498",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "longitud",
+                  "dct:description": "",
+                  "dct:title": "longitud",
+                  "cbm:sampleValue": "-0.37451",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "web",
+                  "dct:description": "",
+                  "dct:title": "web",
+                  "cbm:sampleValue": "https://ivc.gva.es/val/escena-val/programacio-escena/teatre-principal-de-valencia-escena/se-acabo-mi-ultima-funcion-de-montxo-borrajo-v",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "idioma",
+                  "dct:description": "Idiomes en quals s'han realitzat o tindran lloc les actuacions.",
+                  "dct:title": "idioma",
+                  "cbm:sampleValue": " ",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Aquesta base de dades conté informació sobre programacions teatrals que es fan al llarg del territori valencià, inclosant els detalls de cada programa i les seves dates, horaris i ubicacions.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:28:46.806359+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:28:46.806359+00:00",
+        "dct:title": "Programacions teatrals a la Comunitat Valenciana",
+        "id": "cul-agc-ivc",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Programacions teatrals a la Comunitat Valenciana",
+      "predicted_description": "Aquesta base de dades conté informació sobre programacions teatrals que es fan al llarg del territori valencià, inclosant els detalls de cada programa i les seves dates, horaris i ubicacions."
+    },
+    {
+      "package_id": "med-est-cont-atmos",
+      "theme": "medio-ambiente",
+      "label": "Estaciones de Vigilancia Atmosférica",
+      "latency_s": 13.267,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8878,
+          "recall": 0.8623,
+          "f1": 0.8748
+        },
+        "description_bertscore": {
+          "precision": 0.8614,
+          "recall": 0.8672,
+          "f1": 0.8643
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9348,
+        "diagnostics": {
+          "expected_title": "Estaciones de la Red Valenciana de Vigilancia y Control de la Contaminación Atmosférica",
+          "predicted_title": "Estaciones de Medición del Clima en España por Provincia y Municipio",
+          "expected_description": "La Comunidad Valenciana dispone de una red de estaciones que permite realizar un seguimiento de los niveles de los contaminantes atmosféricos más importantes de las principales áreas urbanas e industr",
+          "predicted_description": "Este dataset contiene información sobre las estaciones climáticas ubicadas en diferentes provincias y municipios españoles, incluyendo datos geográficos (latitude y longitud), la actividad de cada est",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "med-est-cont-atmos",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:med-est-cont-atmos",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cd_estacion",
+                  "dct:description": "Código único identificativo para cada estación",
+                  "dct:title": "cd_estacion",
+                  "cbm:sampleValue": "3002001",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ds_estacion",
+                  "dct:description": "Nombre completo de la estación climática",
+                  "dct:title": "ds_estacion",
+                  "cbm:sampleValue": "AGOST_M",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_provincia",
+                  "dct:description": "Código numérico que corresponde a una provincia específica",
+                  "dct:title": "cod_provincia",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia",
+                  "dct:description": "Nombre completo de la provincia donde se encuentra la estación",
+                  "dct:title": "provincia",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_municipio",
+                  "dct:description": "Código numérico que corresponde a un municipio específico dentro de esa provincia",
+                  "dct:title": "cod_municipio",
+                  "cbm:sampleValue": "2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio",
+                  "dct:description": "Nombre completo del municipio donde se encuentra la estación",
+                  "dct:title": "municipio",
+                  "cbm:sampleValue": "AGOST",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "activa",
+                  "dct:description": "Indicador de si la estación está activa o no ('S' por sí o 'N' por no)",
+                  "dct:title": "activa",
+                  "cbm:sampleValue": "N",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "latitud",
+                  "dct:description": "Latitude geográfica exacta en grados decimales (float)",
+                  "dct:title": "latitud",
+                  "cbm:sampleValue": "38.79521458",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "longitud",
+                  "dct:description": "Longitud geográfica exacta en grados decimales con signo correspondiente al hemisferio (- para el sur, + para el norte) y float",
+                  "dct:title": "longitud",
+                  "cbm:sampleValue": "-0.6827819",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cd_estacion",
+                  "dct:description": "Código único identificativo para cada estación",
+                  "dct:title": "cd_estacion",
+                  "cbm:sampleValue": "3002001",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "ds_estacion",
+                  "dct:description": "Nombre completo de la estación climática",
+                  "dct:title": "ds_estacion",
+                  "cbm:sampleValue": "AGOST_M",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_provincia",
+                  "dct:description": "Código numérico que corresponde a una provincia específica",
+                  "dct:title": "cod_provincia",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia",
+                  "dct:description": "Nombre completo de la provincia donde se encuentra la estación",
+                  "dct:title": "provincia",
+                  "cbm:sampleValue": "ALICANTE/ALACANT",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "cod_municipio",
+                  "dct:description": "Código numérico que corresponde a un municipio específico dentro de esa provincia",
+                  "dct:title": "cod_municipio",
+                  "cbm:sampleValue": "2",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio",
+                  "dct:description": "Nombre completo del municipio donde se encuentra la estación",
+                  "dct:title": "municipio",
+                  "cbm:sampleValue": "AGOST",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "activa",
+                  "dct:description": "Indicador de si la estación está activa o no ('S' por sí o 'N' por no)",
+                  "dct:title": "activa",
+                  "cbm:sampleValue": "N",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "latitud",
+                  "dct:description": "Latitude geográfica exacta en grados decimales (float)",
+                  "dct:title": "latitud",
+                  "cbm:sampleValue": "38.79521458",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "longitud",
+                  "dct:description": "Longitud geográfica exacta en grados decimales con signo correspondiente al hemisferio (- para el sur, + para el norte) y float",
+                  "dct:title": "longitud",
+                  "cbm:sampleValue": "-0.6827819",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Este dataset contiene información sobre las estaciones climáticas ubicadas en diferentes provincias y municipios españoles, incluyendo datos geográficos (latitude y longitud), la actividad de cada estación y el nombre completo de la provincia y municipío.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:28:59.979187+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:28:59.979187+00:00",
+        "dct:title": "Estaciones de Medición del Clima en España por Provincia y Municipio",
+        "id": "med-est-cont-atmos",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Estaciones de Medición del Clima en España por Provincia y Municipio",
+      "predicted_description": "Este dataset contiene información sobre las estaciones climáticas ubicadas en diferentes provincias y municipios españoles, incluyendo datos geográficos (latitude y longitud), la actividad de cada estación y el nombre completo de la provincia y municipío."
+    },
+    {
+      "package_id": "atv-oficines-liquidadores-centres-gestors",
+      "theme": "administracion-publica",
+      "label": "Puntos de atención al contribuyente ATV",
+      "latency_s": 34.351,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8633,
+          "recall": 0.8486,
+          "f1": 0.8559
+        },
+        "description_bertscore": {
+          "precision": 0.8646,
+          "recall": 0.9024,
+          "f1": 0.8831
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9347,
+        "diagnostics": {
+          "expected_title": "Puntos de atención al contribuyente ATV (Agencia Tributaria Valenciana)",
+          "predicted_title": "Centros Gestores Liquidadores Oficinas Provinciales",
+          "expected_description": "Información sobre puntos de atención al contribuyente y centros gestores de la Agencia Tributaria Valenciana y su ámbito territorial de actuación.",
+          "predicted_description": "Esta base de datos contiene información detallada sobre los centros gestor liquidadores oficinas provinciales, incluyendo sus códigos administrativos, nombres territoriales, direcciones completas, ent",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "atv-oficines-liquidadores-centres-gestors",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:atv-oficines-liquidadores-centres-gestors",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVIN_CODPAISE",
+                  "dct:description": "Código Provincial",
+                  "dct:title": "PROVIN_CODPAISE",
+                  "cbm:sampleValue": "11",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVIN_CODPROVI",
+                  "dct:description": "",
+                  "dct:title": "PROVIN_CODPROVI",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CODMUNIC",
+                  "dct:description": "Código Municipal",
+                  "dct:title": "CODMUNIC",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESMUNIC",
+                  "dct:description": "Nombre del Municipio",
+                  "dct:title": "DESMUNIC",
+                  "cbm:sampleValue": "ADSUBIA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESMUNIC_V",
+                  "dct:description": "Nombre del Municipio Variante",
+                  "dct:title": "DESMUNIC_V",
+                  "cbm:sampleValue": "ADSUBIA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMTERRI",
+                  "dct:description": "Nombre Territorial del Municipio",
+                  "dct:title": "NOMTERRI",
+                  "cbm:sampleValue": "O.L. PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMBRE_V",
+                  "dct:description": "Nombre Variante del Territorio",
+                  "dct:title": "NOMBRE_V",
+                  "cbm:sampleValue": "PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMBRE_C",
+                  "dct:description": "Nombre Común del Territorio",
+                  "dct:title": "NOMBRE_C",
+                  "cbm:sampleValue": "PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CODTER_CODTERRI",
+                  "dct:description": "Código de la Entidad Territoria",
+                  "dct:title": "CODTER_CODTERRI",
+                  "cbm:sampleValue": "EH0316",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TELEFONO",
+                  "dct:description": "",
+                  "dct:title": "TELEFONO",
+                  "cbm:sampleValue": "965571231",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "E_MAIL",
+                  "dct:description": "Correo Electrónico Oficial",
+                  "dct:title": "E_MAIL",
+                  "cbm:sampleValue": "olpego_516@gva.es",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DIRECCIÓN",
+                  "dct:description": "Dirección Completa del Centro Gestor Liquidador Provincial",
+                  "dct:title": "DIRECCIÓN",
+                  "cbm:sampleValue": "C/ SAN RAFAEL, 42 BAJO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FAX",
+                  "dct:description": "Teléfono Fijo para Atención Ciudadana",
+                  "dct:title": "FAX",
+                  "cbm:sampleValue": "965572711",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HORARIO",
+                  "dct:description": "Horario de Apertura y Cierre del Servicio al Público en el Cento Gestor Liquidarof Provincia.",
+                  "dct:title": "HORARIO",
+                  "cbm:sampleValue": "De lunes a jueves de 9 a 15 h. Viernes de 9 a 14:30 h.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HORARIO_V",
+                  "dct:description": "Horario de apertura y cierre del servicio a ciudadano variante",
+                  "dct:title": "HORARIO_V",
+                  "cbm:sampleValue": "De dilluns a dijous de 9 a 15 h. Divendres de 9 a 14:30 h.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "LINK",
+                  "dct:description": "Enlace Web oficial con información adicional sobre los centros gestores liquidadores oficinas provinciales.\n\nEste es un ejemplo: http://www.gva.es/portal/page/portal/inicio/atencion_ciudadano/buscadores/buscador_mapa?lng=-0.112031&lat=38.841202&inmueble=3750",
+                  "dct:title": "LINK",
+                  "cbm:sampleValue": "http://www.gva.es/portal/page/portal/inicio/atencion_ciudadano/buscadores/buscador_mapa?lng=-0.112031&lat=38.841202&inmueble=3750",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CP",
+                  "dct:description": "",
+                  "dct:title": "CP",
+                  "cbm:sampleValue": "3780",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TRIBUTOS_GESTIONADOS",
+                  "dct:description": "Descripción detallada de las obligaciones tributarias que se gestionan por este centro, incluyendo su naturaleza (impuestos) e indicación de la normativa aplicable.",
+                  "dct:title": "TRIBUTOS_GESTIONADOS",
+                  "cbm:sampleValue": "Impuesto sobre Sucesiones y Donaciones. Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TRIBUTOS_GESTIONADOS_V",
+                  "dct:description": "Versión Variante de Tributos Gestionados en catalán",
+                  "dct:title": "TRIBUTOS_GESTIONADOS_V",
+                  "cbm:sampleValue": "Impost sobre Successions i Donacions. Impost sobre Transmissions Patrimonials i Actes Jurídics Documentats.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVIN_CODPAISE",
+                  "dct:description": "Código Provincial",
+                  "dct:title": "PROVIN_CODPAISE",
+                  "cbm:sampleValue": "11",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "PROVIN_CODPROVI",
+                  "dct:description": "",
+                  "dct:title": "PROVIN_CODPROVI",
+                  "cbm:sampleValue": "3",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CODMUNIC",
+                  "dct:description": "Código Municipal",
+                  "dct:title": "CODMUNIC",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESMUNIC",
+                  "dct:description": "Nombre del Municipio",
+                  "dct:title": "DESMUNIC",
+                  "cbm:sampleValue": "ADSUBIA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DESMUNIC_V",
+                  "dct:description": "Nombre del Municipio Variante",
+                  "dct:title": "DESMUNIC_V",
+                  "cbm:sampleValue": "ADSUBIA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMTERRI",
+                  "dct:description": "Nombre Territorial del Municipio",
+                  "dct:title": "NOMTERRI",
+                  "cbm:sampleValue": "O.L. PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMBRE_V",
+                  "dct:description": "Nombre Variante del Territorio",
+                  "dct:title": "NOMBRE_V",
+                  "cbm:sampleValue": "PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "NOMBRE_C",
+                  "dct:description": "Nombre Común del Territorio",
+                  "dct:title": "NOMBRE_C",
+                  "cbm:sampleValue": "PEGO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CODTER_CODTERRI",
+                  "dct:description": "Código de la Entidad Territoria",
+                  "dct:title": "CODTER_CODTERRI",
+                  "cbm:sampleValue": "EH0316",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TELEFONO",
+                  "dct:description": "",
+                  "dct:title": "TELEFONO",
+                  "cbm:sampleValue": "965571231",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "E_MAIL",
+                  "dct:description": "Correo Electrónico Oficial",
+                  "dct:title": "E_MAIL",
+                  "cbm:sampleValue": "olpego_516@gva.es",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "DIRECCIÓN",
+                  "dct:description": "Dirección Completa del Centro Gestor Liquidador Provincial",
+                  "dct:title": "DIRECCIÓN",
+                  "cbm:sampleValue": "C/ SAN RAFAEL, 42 BAJO",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "FAX",
+                  "dct:description": "Teléfono Fijo para Atención Ciudadana",
+                  "dct:title": "FAX",
+                  "cbm:sampleValue": "965572711",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HORARIO",
+                  "dct:description": "Horario de Apertura y Cierre del Servicio al Público en el Cento Gestor Liquidarof Provincia.",
+                  "dct:title": "HORARIO",
+                  "cbm:sampleValue": "De lunes a jueves de 9 a 15 h. Viernes de 9 a 14:30 h.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "HORARIO_V",
+                  "dct:description": "Horario de apertura y cierre del servicio a ciudadano variante",
+                  "dct:title": "HORARIO_V",
+                  "cbm:sampleValue": "De dilluns a dijous de 9 a 15 h. Divendres de 9 a 14:30 h.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "LINK",
+                  "dct:description": "Enlace Web oficial con información adicional sobre los centros gestores liquidadores oficinas provinciales.\n\nEste es un ejemplo: http://www.gva.es/portal/page/portal/inicio/atencion_ciudadano/buscadores/buscador_mapa?lng=-0.112031&lat=38.841202&inmueble=3750",
+                  "dct:title": "LINK",
+                  "cbm:sampleValue": "http://www.gva.es/portal/page/portal/inicio/atencion_ciudadano/buscadores/buscador_mapa?lng=-0.112031&lat=38.841202&inmueble=3750",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "CP",
+                  "dct:description": "",
+                  "dct:title": "CP",
+                  "cbm:sampleValue": "3780",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TRIBUTOS_GESTIONADOS",
+                  "dct:description": "Descripción detallada de las obligaciones tributarias que se gestionan por este centro, incluyendo su naturaleza (impuestos) e indicación de la normativa aplicable.",
+                  "dct:title": "TRIBUTOS_GESTIONADOS",
+                  "cbm:sampleValue": "Impuesto sobre Sucesiones y Donaciones. Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "TRIBUTOS_GESTIONADOS_V",
+                  "dct:description": "Versión Variante de Tributos Gestionados en catalán",
+                  "dct:title": "TRIBUTOS_GESTIONADOS_V",
+                  "cbm:sampleValue": "Impost sobre Successions i Donacions. Impost sobre Transmissions Patrimonials i Actes Jurídics Documentats.",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "Esta base de datos contiene información detallada sobre los centros gestor liquidadores oficinas provinciales, incluyendo sus códigos administrativos, nombres territoriales, direcciones completas, entre otros parámetros relevantes para la atención ciudadana en el ámbito provincial.\n\nSe trata de una herramienta útil tanto para las entidades locales como para cualquier persona interesado en acceder a esta información con fines informativos o operacionales.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:29:34.362333+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:29:34.362333+00:00",
+        "dct:title": "Centros Gestores Liquidadores Oficinas Provinciales",
+        "id": "atv-oficines-liquidadores-centres-gestors",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Centros Gestores Liquidadores Oficinas Provinciales",
+      "predicted_description": "Esta base de datos contiene información detallada sobre los centros gestor liquidadores oficinas provinciales, incluyendo sus códigos administrativos, nombres territoriales, direcciones completas, entre otros parámetros relevantes para la atención ciudadana en el ámbito provincial.\n\nSe trata de una herramienta útil tanto para las entidades locales como para cualquier persona interesado en acceder a esta información con fines informativos o operacionales."
+    },
+    {
+      "package_id": "viv-evha-adjudicadas",
+      "theme": "vivienda",
+      "label": "Viviendas adjudicadas EVHA",
+      "latency_s": 10.77,
+      "error": null,
+      "diff": {
+        "title_bertscore": {
+          "precision": 0.8221,
+          "recall": 0.8524,
+          "f1": 0.837
+        },
+        "description_bertscore": {
+          "precision": 0.8456,
+          "recall": 0.8465,
+          "f1": 0.846
+        },
+        "field_match": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "type_accuracy": 1.0,
+        "macro_score": 0.9207,
+        "diagnostics": {
+          "expected_title": "Información de las viviendas del patrimonio público de la Generalitat: ofertadas y adjudicadas",
+          "predicted_title": "Adjudications by Municipality and Province in the Valencian Community, Spain (2020-2023)",
+          "expected_description": "Por un lado, se proporcionan los datos de las adjudicaciones de viviendas del patrimonio público de vivienda de la Generalitat en régimen de alquiler a unidades de convivencia inscritas en el registro",
+          "predicted_description": "This dataset contains information on adjudication data for municipalities across different provinces in the autonomous community of Valencia, Spain. The scope includes periods from January to December",
+          "fields_missing": [],
+          "fields_extra": [],
+          "type_mismatches": []
+        },
+        "coverage": {
+          "license_filled": false,
+          "publisher_filled": false,
+          "format_filled": true,
+          "issued_filled": true,
+          "modified_filled": true
+        }
+      },
+      "predicted_catalog": {
+        "@id": "viv-evha-adjudicadas",
+        "@type": "dct:Dataset",
+        "odrl:hasPolicy": {
+          "@id": "policy:viv-evha-adjudicadas",
+          "@type": "odrl:Offer",
+          "odrl:permission": {},
+          "odrl:prohibition": [],
+          "odrl:obligation": []
+        },
+        "dcat:distribution": [
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PULL"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia_cod",
+                  "dct:description": "Integer code representing province",
+                  "dct:title": "provincia_cod",
+                  "cbm:sampleValue": "12",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio_cod",
+                  "dct:description": "Integer code identifying municipality within a province",
+                  "dct:title": "municipio_cod",
+                  "cbm:sampleValue": "135",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio_nombre",
+                  "dct:description": "Name of municipal entity as per official records",
+                  "dct:title": "municipio_nombre",
+                  "cbm:sampleValue": "Vila-real",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comarca_nombre",
+                  "dct:description": "Comarcas or sub-regions where the municipality is located",
+                  "dct:title": "comarca_nombre",
+                  "cbm:sampleValue": "LA PLANA BAIXA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "num_adjudicaciones",
+                  "dct:description": "",
+                  "dct:title": "num_adjudicaciones",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "mes_adjudicadas",
+                  "dct:description": "Month when adjudications took place during that year",
+                  "dct:title": "mes_adjudicadas",
+                  "cbm:sampleValue": "11",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "anyo_adjudicadas",
+                  "dct:description": "Year when adjudications occurred",
+                  "dct:title": "anyo_adjudicadas",
+                  "cbm:sampleValue": "2022",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "dcat:Distribution",
+            "dct:format": {
+              "@id": "HttpData-PUSH"
+            },
+            "dcat:accessService": {
+              "@id": "",
+              "@type": "dcat:DataService"
+            },
+            "cbm:hasDataDictionary": {
+              "@type": "cbm:DataDictionary",
+              "cbm:hasField": [
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "provincia_cod",
+                  "dct:description": "Integer code representing province",
+                  "dct:title": "provincia_cod",
+                  "cbm:sampleValue": "12",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio_cod",
+                  "dct:description": "Integer code identifying municipality within a province",
+                  "dct:title": "municipio_cod",
+                  "cbm:sampleValue": "135",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "municipio_nombre",
+                  "dct:description": "Name of municipal entity as per official records",
+                  "dct:title": "municipio_nombre",
+                  "cbm:sampleValue": "Vila-real",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "comarca_nombre",
+                  "dct:description": "Comarcas or sub-regions where the municipality is located",
+                  "dct:title": "comarca_nombre",
+                  "cbm:sampleValue": "LA PLANA BAIXA",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "num_adjudicaciones",
+                  "dct:description": "",
+                  "dct:title": "num_adjudicaciones",
+                  "cbm:sampleValue": "1",
+                  "cbm:datatype": "number",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "mes_adjudicadas",
+                  "dct:description": "Month when adjudications took place during that year",
+                  "dct:title": "mes_adjudicadas",
+                  "cbm:sampleValue": "11",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                },
+                {
+                  "@type": "cbm:Field",
+                  "schema:name": "anyo_adjudicadas",
+                  "dct:description": "Year when adjudications occurred",
+                  "dct:title": "anyo_adjudicadas",
+                  "cbm:sampleValue": "2022",
+                  "cbm:datatype": "string",
+                  "dimension_type": "categorical",
+                  "measure_type": "reckoning"
+                }
+              ]
+            }
+          }
+        ],
+        "dct:license": "",
+        "dct:accessRights": "",
+        "dct:description": "This dataset contains information on adjudication data for municipalities across different provinces in the autonomous community of Valencia, Spain. The scope includes periods from January to December between 2020 and 2023.",
+        "dspace:participantId": "",
+        "dct:issued": "2026-05-20T17:29:45.124092+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-05-20T17:29:45.124092+00:00",
+        "dct:title": "Adjudications by Municipality and Province in the Valencian Community, Spain (2020-2023)",
+        "id": "viv-evha-adjudicadas",
+        "contenttype": "application/json",
+        "@context": {
+          "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+          "edc": "https://w3id.org/edc/v0.0.1/ns/",
+          "odrl": "http://www.w3.org/ns/odrl/2/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dct": "http://purl.org/dc/terms/",
+          "dspace": "https://w3id.org/dspace/v0.8/",
+          "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+          "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+          "schema": "https://schema.org/"
+        }
+      },
+      "predicted_title": "Adjudications by Municipality and Province in the Valencian Community, Spain (2020-2023)",
+      "predicted_description": "This dataset contains information on adjudication data for municipalities across different provinces in the autonomous community of Valencia, Spain. The scope includes periods from January to December between 2020 and 2023."
+    }
+  ]
+}

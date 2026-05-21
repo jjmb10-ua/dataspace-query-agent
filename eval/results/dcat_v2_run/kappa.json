@@ -1,0 +1,64 @@
+{
+  "overall_kappa": 0.1536,
+  "n_pairs_compared": 40,
+  "n_missing_in_llm": 0,
+  "n_missing_in_human": 0,
+  "missing_in_llm": [],
+  "missing_in_human": [],
+  "per_criterion": {
+    "title.correct": {
+      "kappa": 0.2324,
+      "raw_agreement": 0.55,
+      "n": 40,
+      "transitions": {
+        "yes->no": 5,
+        "yes->yes": 14,
+        "?->yes": 4,
+        "no->no": 8,
+        "yes->?": 1,
+        "no->?": 1,
+        "?->no": 3,
+        "no->yes": 4
+      }
+    },
+    "title.concise": {
+      "kappa": -0.0277,
+      "raw_agreement": 0.675,
+      "n": 40,
+      "transitions": {
+        "yes->yes": 27,
+        "no->yes": 9,
+        "yes->no": 2,
+        "?->yes": 1,
+        "no->?": 1
+      }
+    },
+    "description.correct": {
+      "kappa": 0.2335,
+      "raw_agreement": 0.6,
+      "n": 40,
+      "transitions": {
+        "yes->no": 8,
+        "yes->yes": 15,
+        "no->yes": 5,
+        "no->no": 9,
+        "yes->?": 2,
+        "?->yes": 1
+      }
+    },
+    "description.concise": {
+      "kappa": -0.0169,
+      "raw_agreement": 0.55,
+      "n": 40,
+      "transitions": {
+        "yes->yes": 21,
+        "no->yes": 13,
+        "yes->no": 3,
+        "?->no": 1,
+        "no->no": 1,
+        "no->?": 1
+      }
+    }
+  },
+  "interpretation": ">0.80 almost perfect; 0.61-0.80 substantial; 0.41-0.60 moderate; 0.21-0.40 fair; <=0.20 slight (Landis & Koch 1977)."
+}

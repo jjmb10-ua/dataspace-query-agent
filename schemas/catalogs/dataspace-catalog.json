@@ -1,0 +1,214 @@
+{
+        "@id": "sample-asset-hotspots-in-bizkaia",
+        "@type": "cbm:Sample",
+        "odrl:hasPolicy": {
+            "@id": "b3Blbi1jb250cmFjdA==:c2FtcGxlLWFzc2V0LWhvdHNwb3RzLWluLWJpemthaWE=:ZTZjNDljNDAtNDAwYS00NGZkLWJhZjQtMjk0NDUxMDI0MDIy",
+            "@type": "odrl:Offer",
+            "odrl:permission": {
+                "odrl:action": {
+                    "@id": "odrl:use"
+                }
+            },
+            "odrl:prohibition": [],
+            "odrl:obligation": []
+        },
+        "dcat:distribution": [
+            {
+                "@type": "dcat:Distribution",
+                "dct:format": {
+                    "@id": "HttpData-PULL"
+                },
+                "dcat:accessService": {
+                    "@id": "51cb9aa5-6a0b-4cfe-8ec4-7cc591e012f0",
+                    "@type": "dcat:DataService"
+                },
+                "cbm:hasDataDictionary": {
+                    "@type": "cbm:DataDictionary",
+                    "cbm:hasField": [
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "locationId",
+                            "dct:description": "Unique identifier for the location",
+                            "dct:title": "locationId",
+                            "cbm:sampleValue": "L2521366",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "countryCode",
+                            "dct:description": "ISO country code",
+                            "dct:title": "countryCode",
+                            "cbm:sampleValue": "ES",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "subnational1Code",
+                            "dct:description": "First level subnational administrative division code",
+                            "dct:title": "subnational1Code",
+                            "cbm:sampleValue": "ES-PV",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "subnational2Code",
+                            "dct:description": "Second level subnational administrative division code",
+                            "dct:title": "subnational2Code",
+                            "cbm:sampleValue": "ES-PV-GP",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "latitude",
+                            "dct:description": "Geographical latitude of the location",
+                            "dct:title": "latitude",
+                            "cbm:sampleValue": "43.2809",
+                            "cbm:datatype": "number"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "longitude",
+                            "dct:description": "Geographical longitude of the location",
+                            "dct:title": "longitude",
+                            "cbm:sampleValue": "-1.78801",
+                            "cbm:datatype": "number"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "locationName",
+                            "dct:description": "Name of the location",
+                            "dct:title": "locationName",
+                            "cbm:sampleValue": "Aiako Harria PNat--Aiako Harriak",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "observationDateTime",
+                            "dct:description": "Date and time of the observation",
+                            "dct:title": "observationDateTime",
+                            "cbm:sampleValue": "2025-05-18 10:30",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "numSpeciesObserved",
+                            "dct:description": "Number of species observed at the location",
+                            "dct:title": "numSpeciesObserved",
+                            "cbm:sampleValue": "131",
+                            "cbm:datatype": "number"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type": "dcat:Distribution",
+                "dct:format": {
+                    "@id": "HttpData-PUSH"
+                },
+                "dcat:accessService": {
+                    "@id": "51cb9aa5-6a0b-4cfe-8ec4-7cc591e012f0",
+                    "@type": "dcat:DataService"
+                },
+                "cbm:hasDataDictionary": {
+                    "@type": "cbm:DataDictionary",
+                    "cbm:hasField": [
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "locationId",
+                            "dct:description": "Unique identifier for the location",
+                            "dct:title": "locationId",
+                            "cbm:sampleValue": "L2521366",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "countryCode",
+                            "dct:description": "ISO country code",
+                            "dct:title": "countryCode",
+                            "cbm:sampleValue": "ES",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "subnational1Code",
+                            "dct:description": "First level subnational administrative division code",
+                            "dct:title": "subnational1Code",
+                            "cbm:sampleValue": "ES-PV",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "subnational2Code",
+                            "dct:description": "Second level subnational administrative division code",
+                            "dct:title": "subnational2Code",
+                            "cbm:sampleValue": "ES-PV-GP",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "latitude",
+                            "dct:description": "Geographical latitude of the location",
+                            "dct:title": "latitude",
+                            "cbm:sampleValue": "43.2809",
+                            "cbm:datatype": "number"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "longitude",
+                            "dct:description": "Geographical longitude of the location",
+                            "dct:title": "longitude",
+                            "cbm:sampleValue": "-1.78801",
+                            "cbm:datatype": "number"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "locationName",
+                            "dct:description": "Name of the location",
+                            "dct:title": "locationName",
+                            "cbm:sampleValue": "Aiako Harria PNat--Aiako Harriak",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "observationDateTime",
+                            "dct:description": "Date and time of the observation",
+                            "dct:title": "observationDateTime",
+                            "cbm:sampleValue": "2025-05-18 10:30",
+                            "cbm:datatype": "string"
+                        },
+                        {
+                            "@type": "cbm:Field",
+                            "schema:name": "numSpeciesObserved",
+                            "dct:description": "Number of species observed at the location",
+                            "dct:title": "numSpeciesObserved",
+                            "cbm:sampleValue": "131",
+                            "cbm:datatype": "number"
+                        }
+                    ]
+                }
+            }
+        ],
+        "dct:license": "https://opendatacommons.org/licenses/odbl/1.0/",
+        "cbm:isSampleOf": "asset-hotspots-in-bizkaia",
+        "dct:accessRights": "https://publications.europa.eu/resource/authority/access-right/PUBLIC",
+        "dct:description": "Get a list of hotspots in Bizkaia",
+        "schema:algorithm": "clustering",
+        "dspace:participantId": "provider-ebird",
+        "dct:issued": "2026-02-20T08:20:28+00:00",
+        "dct:type": "Dataset",
+        "dct:modified": "2026-02-20T08:20:28+00:00",
+        "dct:title": "Hotspots in Bizkaia",
+        "id": "sample-asset-hotspots-in-bizkaia",
+        "contenttype": "application/json",
+        "@context": {
+            "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+            "edc": "https://w3id.org/edc/v0.0.1/ns/",
+            "odrl": "http://www.w3.org/ns/odrl/2/",
+            "dcat": "http://www.w3.org/ns/dcat#",
+            "dct": "http://purl.org/dc/terms/",
+            "dspace": "https://w3id.org/dspace/v0.8/",
+            "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+            "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+            "schema": "https://schema.org/"
+        }
+    }

@@ -1,0 +1,515 @@
+{
+  "@id": "dataset-1b73708e",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "ZGF0YXNldC0xYjczNzA4ZQ==:cG9saWN5OnJlc2VhcmNoX29ubHk6ZGF0YXNldC0xYjczNzA4ZQ==",
+    "@type": "odrl:Offer",
+    "odrl:permission": [
+      {
+        "odrl:action": {
+          "@id": "odrl:read"
+        },
+        "odrl:constraint": [
+          {
+            "odrl:leftOperand": "purpose",
+            "odrl:operator": {
+              "@id": "odrl:isAnyOf"
+            },
+            "odrl:rightOperand": [
+              "research",
+              "academic",
+              "scientific"
+            ]
+          }
+        ],
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:derive"
+        },
+        "odrl:constraint": [
+          {
+            "odrl:leftOperand": "purpose",
+            "odrl:operator": {
+              "@id": "odrl:isAnyOf"
+            },
+            "odrl:rightOperand": [
+              "research"
+            ]
+          }
+        ],
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      }
+    ],
+    "odrl:prohibition": [
+      {
+        "odrl:action": {
+          "@id": "odrl:sell"
+        }
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:commercialize"
+        }
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:distribute"
+        }
+      }
+    ],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha de los datos",
+            "dct:description": "Date in DD.MM.YYYY format",
+            "dct:title": "Fecha de los datos",
+            "cbm:sampleValue": "14.11.2017",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Unidad",
+            "dct:description": "Unit code",
+            "dct:title": "Código de Unidad",
+            "cbm:sampleValue": "10000002",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Descripción de la unidad",
+            "dct:description": "Description of the unit",
+            "dct:title": "Descripción de la unidad",
+            "cbm:sampleValue": "10000002 01 JUNTA MUNICIPAL DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Área de gobierno/JM distrito/Org.aut.",
+            "dct:description": "Area of government, district, or organization",
+            "dct:title": "Área de gobierno/JM distrito/Org.aut.",
+            "cbm:sampleValue": "10000002 01 JUNTA MUNICIPAL DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Coordinación general de Área de gobierno",
+            "dct:description": "General coordination of the area of government",
+            "dct:title": "Coordinación general de Área de gobierno",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Dirección general/Coordinacióndistrito",
+            "dct:description": "General direction/coordination of the district",
+            "dct:title": "Dirección general/Coordinacióndistrito",
+            "cbm:sampleValue": "10006943 011 COORDINACION DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de unidad adscripción puesto",
+            "dct:description": "Unit code for assignment position",
+            "dct:title": "Código de unidad adscripción puesto",
+            "cbm:sampleValue": "10000041",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Denominación unidad adscripción puesto",
+            "dct:description": "Name of unit for assignment position",
+            "dct:title": "Denominación unidad adscripción puesto",
+            "cbm:sampleValue": "CONCEJAL PRESIDENTE JMD CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de puesto",
+            "dct:description": "Position code",
+            "dct:title": "Código de puesto",
+            "cbm:sampleValue": "30000017",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Denominación de puesto",
+            "dct:description": "Name of the position",
+            "dct:title": "Denominación de puesto",
+            "cbm:sampleValue": "ASESOR/A N26",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nivel complemento de destino",
+            "dct:description": "Level of destination supplement",
+            "dct:title": "Nivel complemento de destino",
+            "cbm:sampleValue": "18.0",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Complemento específico",
+            "dct:description": "Specific supplement, including geographic coordinates (latitude and longitude)",
+            "dct:title": "Complemento específico",
+            "cbm:sampleValue": "51.489,28",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Dotación",
+            "dct:description": "Supply or allocation status",
+            "dct:title": "Dotación",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Forma de provisión",
+            "dct:description": "Provision method",
+            "dct:title": "Forma de provisión",
+            "cbm:sampleValue": "LD",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Tipo de puesto",
+            "dct:description": "Type of position",
+            "dct:title": "Tipo de puesto",
+            "cbm:sampleValue": "E",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Administración de procedencia",
+            "dct:description": "Origin administration",
+            "dct:title": "Administración de procedencia",
+            "cbm:sampleValue": "AM",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Grupo",
+            "dct:description": "Group or category",
+            "dct:title": "Grupo",
+            "cbm:sampleValue": "C1C2",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Escala",
+            "dct:description": "Scale code",
+            "dct:title": "Código de Escala",
+            "cbm:sampleValue": "AG",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Subescala",
+            "dct:description": "Subscale code",
+            "dct:title": "Código de Subescala",
+            "cbm:sampleValue": "ADVA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de categoría/especialidad",
+            "dct:description": "Category or specialty code",
+            "dct:title": "Código de categoría/especialidad",
+            "cbm:sampleValue": "A000",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Requisitos/Titulación",
+            "dct:description": "Requirements/title",
+            "dct:title": "Requisitos/Titulación",
+            "cbm:sampleValue": "R.JURÍDICA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Observaciones",
+            "dct:description": "Notes or observations",
+            "dct:title": "Observaciones",
+            "cbm:sampleValue": "MAÑANA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre y apellidos",
+            "dct:description": "Name and surname of the employee",
+            "dct:title": "Nombre y apellidos",
+            "cbm:sampleValue": "JOSUE GONZALEZ PEREZ",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Vinculación del ocupante",
+            "dct:description": "Occupant's connection or affiliation",
+            "dct:title": "Vinculación del ocupante",
+            "cbm:sampleValue": "Eventual",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Fecha de los datos",
+            "dct:description": "Date in DD.MM.YYYY format",
+            "dct:title": "Fecha de los datos",
+            "cbm:sampleValue": "14.11.2017",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Unidad",
+            "dct:description": "Unit code",
+            "dct:title": "Código de Unidad",
+            "cbm:sampleValue": "10000002",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Descripción de la unidad",
+            "dct:description": "Description of the unit",
+            "dct:title": "Descripción de la unidad",
+            "cbm:sampleValue": "10000002 01 JUNTA MUNICIPAL DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Área de gobierno/JM distrito/Org.aut.",
+            "dct:description": "Area of government, district, or organization",
+            "dct:title": "Área de gobierno/JM distrito/Org.aut.",
+            "cbm:sampleValue": "10000002 01 JUNTA MUNICIPAL DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Coordinación general de Área de gobierno",
+            "dct:description": "General coordination of the area of government",
+            "dct:title": "Coordinación general de Área de gobierno",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Dirección general/Coordinacióndistrito",
+            "dct:description": "General direction/coordination of the district",
+            "dct:title": "Dirección general/Coordinacióndistrito",
+            "cbm:sampleValue": "10006943 011 COORDINACION DEL DISTRITO DE CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de unidad adscripción puesto",
+            "dct:description": "Unit code for assignment position",
+            "dct:title": "Código de unidad adscripción puesto",
+            "cbm:sampleValue": "10000041",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Denominación unidad adscripción puesto",
+            "dct:description": "Name of unit for assignment position",
+            "dct:title": "Denominación unidad adscripción puesto",
+            "cbm:sampleValue": "CONCEJAL PRESIDENTE JMD CENTRO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de puesto",
+            "dct:description": "Position code",
+            "dct:title": "Código de puesto",
+            "cbm:sampleValue": "30000017",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Denominación de puesto",
+            "dct:description": "Name of the position",
+            "dct:title": "Denominación de puesto",
+            "cbm:sampleValue": "ASESOR/A N26",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nivel complemento de destino",
+            "dct:description": "Level of destination supplement",
+            "dct:title": "Nivel complemento de destino",
+            "cbm:sampleValue": "18.0",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Complemento específico",
+            "dct:description": "Specific supplement, including geographic coordinates (latitude and longitude)",
+            "dct:title": "Complemento específico",
+            "cbm:sampleValue": "51.489,28",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Dotación",
+            "dct:description": "Supply or allocation status",
+            "dct:title": "Dotación",
+            "cbm:sampleValue": "S",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Forma de provisión",
+            "dct:description": "Provision method",
+            "dct:title": "Forma de provisión",
+            "cbm:sampleValue": "LD",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Tipo de puesto",
+            "dct:description": "Type of position",
+            "dct:title": "Tipo de puesto",
+            "cbm:sampleValue": "E",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Administración de procedencia",
+            "dct:description": "Origin administration",
+            "dct:title": "Administración de procedencia",
+            "cbm:sampleValue": "AM",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Grupo",
+            "dct:description": "Group or category",
+            "dct:title": "Grupo",
+            "cbm:sampleValue": "C1C2",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Escala",
+            "dct:description": "Scale code",
+            "dct:title": "Código de Escala",
+            "cbm:sampleValue": "AG",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de Subescala",
+            "dct:description": "Subscale code",
+            "dct:title": "Código de Subescala",
+            "cbm:sampleValue": "ADVA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Código de categoría/especialidad",
+            "dct:description": "Category or specialty code",
+            "dct:title": "Código de categoría/especialidad",
+            "cbm:sampleValue": "A000",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Requisitos/Titulación",
+            "dct:description": "Requirements/title",
+            "dct:title": "Requisitos/Titulación",
+            "cbm:sampleValue": "R.JURÍDICA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Observaciones",
+            "dct:description": "Notes or observations",
+            "dct:title": "Observaciones",
+            "cbm:sampleValue": "MAÑANA",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre y apellidos",
+            "dct:description": "Name and surname of the employee",
+            "dct:title": "Nombre y apellidos",
+            "cbm:sampleValue": "JOSUE GONZALEZ PEREZ",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Vinculación del ocupante",
+            "dct:description": "Occupant's connection or affiliation",
+            "dct:title": "Vinculación del ocupante",
+            "cbm:sampleValue": "Eventual",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "CC",
+  "dct:accessRights": "dct:accessRights",
+  "dct:description": "This dataset contains information about public sector employees, including their unit of assignment, position, and other relevant details. The data is organized by date, with each row representing a single employee's information on that date.",
+  "dspace:participantId": "AMAEM",
+  "dct:issued": "2026-03-26T22:18:49.238283+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-26T22:18:49.238283+00:00",
+  "dct:title": "Public Sector Employee Data",
+  "id": "dataset-1b73708e",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "cbm:isSampleOf": "cbm:isSampleOf",
+  "dspace:slug": "employees"
+}

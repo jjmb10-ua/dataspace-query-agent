@@ -1,0 +1,23 @@
+[project]
+name = "langgraph-prueba"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "isodate>=0.7.2",
+  "langchain-ollama>=0.3.10",
+  "langchain>=0.3.0",
+  "langgraph>=0.6.8",
+  "langsmith>=0.4.31",
+  "openpyxl>=3.1.5",
+  "pandas>=3.0.1",
+  "python-dotenv>=1.0.1",
+  "matplotlib>=3.10",
+  "pyyaml>=6.0",
+  "seaborn>=0.13",
+  "sqlglot>=27.0",
+  "typing-extensions>=4.15.0",
+  "bert-score>=0.3.13",
+  "scikit-learn>=1.5.0",
+]

@@ -1,0 +1,401 @@
+{
+  "@id": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "policy:0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+    "@type": "odrl:Offer",
+    "odrl:permission": {},
+    "odrl:prohibition": [],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "MES",
+            "dct:description": "Month of participation",
+            "dct:title": "MES",
+            "cbm:sampleValue": "FEBRERO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "idEncuesta",
+            "dct:description": "Survey ID",
+            "dct:title": "idEncuesta",
+            "cbm:sampleValue": "1b2ed397cfd76810VgnVCM2000001f4a900aRCRD",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre Encuesta",
+            "dct:description": "Survey name",
+            "dct:title": "Nombre Encuesta",
+            "cbm:sampleValue": "2023 Almacén de Villa Encuesta",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FechaFinParticipación",
+            "dct:description": "Date of participation",
+            "dct:title": "FechaFinParticipación",
+            "cbm:sampleValue": "2023-12-20 00:00:00.0",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "idParticipacion",
+            "dct:description": "Participant ID",
+            "dct:title": "idParticipacion",
+            "cbm:sampleValue": "209483",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FechaParticipacion",
+            "dct:description": "Date and time of participation",
+            "dct:title": "FechaParticipacion",
+            "cbm:sampleValue": "2023-2-27 10:26:58. 0",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Edad",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Edad",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nacionalidad",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Nacionalidad",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Sexo",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Sexo",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración de la amabilidad y cortesía en el trato por parte del personal que le atendió.",
+            "dct:description": "Rating for courtesy and politeness of staff",
+            "dct:title": "Valoración de la amabilidad y cortesía en el trato por parte del personal que le atendió.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración de la claridad y facilidad de comprensión del lenguaje utilizado por el personal.",
+            "dct:description": "Rating for clarity and ease of understanding of language used by staff",
+            "dct:title": "Valoración de la claridad y facilidad de comprensión del lenguaje utilizado por el personal.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración global del servicio recibido.",
+            "dct:description": "Global rating for service received",
+            "dct:title": "Valoración global del servicio recibido.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "¿Cuál ha sido el servicio solicitado?",
+            "dct:description": "Type of service requested",
+            "dct:title": "¿Cuál ha sido el servicio solicitado?",
+            "cbm:sampleValue": "Solicitud de mobiliario y/o enseres.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Si has elegido \"Otros\", indica cuál:",
+            "dct:description": "If other, specify type of service",
+            "dct:title": "Si has elegido \"Otros\", indica cuál:",
+            "cbm:sampleValue": "Consultas del servicio",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "¿Es la primera vez que hacía uso del Almacén de Villa?",
+            "dct:description": "Whether it was the first time using the Almacén de Villa",
+            "dct:title": "¿Es la primera vez que hacía uso del Almacén de Villa?",
+            "cbm:sampleValue": "No.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Área de Gobierno.",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Área de Gobierno.",
+            "cbm:sampleValue": "A.G. de Hacienda y Personal.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distritos",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Distritos",
+            "cbm:sampleValue": "Vicálvaro.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "OOAA.",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "OOAA.",
+            "cbm:sampleValue": "NS/NC",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Sugerencias y/o mejoras del servicio que consideres proponer.",
+            "dct:description": "Suggestions or improvements for the service",
+            "dct:title": "Sugerencias y/o mejoras del servicio que consideres proponer.",
+            "cbm:sampleValue": "No lo conozco lo suficiente para formular sugerencias",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Genero",
+            "dct:description": "Gender",
+            "dct:title": "Genero",
+            "cbm:sampleValue": "Hombre",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "MES",
+            "dct:description": "Month of participation",
+            "dct:title": "MES",
+            "cbm:sampleValue": "FEBRERO",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "idEncuesta",
+            "dct:description": "Survey ID",
+            "dct:title": "idEncuesta",
+            "cbm:sampleValue": "1b2ed397cfd76810VgnVCM2000001f4a900aRCRD",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nombre Encuesta",
+            "dct:description": "Survey name",
+            "dct:title": "Nombre Encuesta",
+            "cbm:sampleValue": "2023 Almacén de Villa Encuesta",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FechaFinParticipación",
+            "dct:description": "Date of participation",
+            "dct:title": "FechaFinParticipación",
+            "cbm:sampleValue": "2023-12-20 00:00:00.0",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "idParticipacion",
+            "dct:description": "Participant ID",
+            "dct:title": "idParticipacion",
+            "cbm:sampleValue": "209483",
+            "cbm:datatype": "number"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FechaParticipacion",
+            "dct:description": "Date and time of participation",
+            "dct:title": "FechaParticipacion",
+            "cbm:sampleValue": "2023-2-27 10:26:58. 0",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distrito",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Distrito",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Edad",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Edad",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Nacionalidad",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Nacionalidad",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Sexo",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Sexo",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración de la amabilidad y cortesía en el trato por parte del personal que le atendió.",
+            "dct:description": "Rating for courtesy and politeness of staff",
+            "dct:title": "Valoración de la amabilidad y cortesía en el trato por parte del personal que le atendió.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración de la claridad y facilidad de comprensión del lenguaje utilizado por el personal.",
+            "dct:description": "Rating for clarity and ease of understanding of language used by staff",
+            "dct:title": "Valoración de la claridad y facilidad de comprensión del lenguaje utilizado por el personal.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Valoración global del servicio recibido.",
+            "dct:description": "Global rating for service received",
+            "dct:title": "Valoración global del servicio recibido.",
+            "cbm:sampleValue": "8",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "¿Cuál ha sido el servicio solicitado?",
+            "dct:description": "Type of service requested",
+            "dct:title": "¿Cuál ha sido el servicio solicitado?",
+            "cbm:sampleValue": "Solicitud de mobiliario y/o enseres.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Si has elegido \"Otros\", indica cuál:",
+            "dct:description": "If other, specify type of service",
+            "dct:title": "Si has elegido \"Otros\", indica cuál:",
+            "cbm:sampleValue": "Consultas del servicio",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "¿Es la primera vez que hacía uso del Almacén de Villa?",
+            "dct:description": "Whether it was the first time using the Almacén de Villa",
+            "dct:title": "¿Es la primera vez que hacía uso del Almacén de Villa?",
+            "cbm:sampleValue": "No.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Área de Gobierno.",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Área de Gobierno.",
+            "cbm:sampleValue": "A.G. de Hacienda y Personal.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Distritos",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "Distritos",
+            "cbm:sampleValue": "Vicálvaro.",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "OOAA.",
+            "dct:description": "Undetermined data pattern",
+            "dct:title": "OOAA.",
+            "cbm:sampleValue": "NS/NC",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Sugerencias y/o mejoras del servicio que consideres proponer.",
+            "dct:description": "Suggestions or improvements for the service",
+            "dct:title": "Sugerencias y/o mejoras del servicio que consideres proponer.",
+            "cbm:sampleValue": "No lo conozco lo suficiente para formular sugerencias",
+            "cbm:datatype": "string"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "Genero",
+            "dct:description": "Gender",
+            "dct:title": "Genero",
+            "cbm:sampleValue": "Hombre",
+            "cbm:datatype": "string"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "",
+  "dct:accessRights": "",
+  "dct:description": "Dataset containing survey results from the Almacén de Villa in 2023, including information on user experience, service quality, and demographics. The dataset includes variables such as month of participation, survey ID, survey name, date of participation, participant ID, district, age, nationality, sex, and ratings for various aspects of the service.",
+  "dspace:participantId": "",
+  "dct:issued": "2026-03-26T22:09:27.107760+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-26T22:09:27.107760+00:00",
+  "dct:title": "Almacén de Villa Encuesta 2023",
+  "id": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "dspace:slug": "encuesta"
+}

@@ -1,0 +1,705 @@
+{
+  "@id": "dataset-1d82794a",
+  "@type": "dct:Dataset",
+  "odrl:hasPolicy": {
+    "@id": "policy:dataset-1d82794a",
+    "@type": "odrl:Offer",
+    "odrl:permission": {},
+    "odrl:prohibition": [],
+    "odrl:obligation": []
+  },
+  "dcat:distribution": [
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PULL"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PK",
+            "dct:description": "Unique identifier for each facility",
+            "dct:title": "PK",
+            "cbm:sampleValue": "23711",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NOMBRE",
+            "dct:description": "Name of the facility",
+            "dct:title": "NOMBRE",
+            "cbm:sampleValue": "Apartamentos Municipales para Mayores 'Retiro'",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DESCRIPCION-ENTIDAD",
+            "dct:description": "Description of the entity (unknown)",
+            "dct:title": "DESCRIPCION-ENTIDAD",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "HORARIO",
+            "dct:description": "Operating hours (unknown)",
+            "dct:title": "HORARIO",
+            "cbm:sampleValue": "De lunes a domingo (Se recomienda no realizar visitas durante el horario de comidas y de descanso)",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "EQUIPAMIENTO",
+            "dct:description": "Facility equipment",
+            "dct:title": "EQUIPAMIENTO",
+            "cbm:sampleValue": "Alojamiento.",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TRANSPORTE",
+            "dct:description": "Transportation options available",
+            "dct:title": "TRANSPORTE",
+            "cbm:sampleValue": "Metro: Sainz de BarandaBus: 15, 30, 56, 143, 202",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DESCRIPCION",
+            "dct:description": "Description of the facility's services and conditions for admission",
+            "dct:title": "DESCRIPCION",
+            "cbm:sampleValue": "Condiciones de Admisión: - Estar empadronado en el municipio de Madrid.- Ser mayor de 65 años (también el cónyuge que conviva con él, siempre que tenga cumplidos los 60 años).- Ser autónomo en la realización de las actividades básicas diarias.- Carecer de vivienda propia o ser ésta inadecuada y/o encontrarse en riesgo por vivir solo.- Estar dispuesto a ingresar en un Centro Residencial Asistido cuando no se valga por sí mismo.",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ACCESIBILIDAD",
+            "dct:description": "Accessibility level (1-3)",
+            "dct:title": "ACCESIBILIDAD",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CONTENT-URL",
+            "dct:description": "Link to additional information about the facility",
+            "dct:title": "CONTENT-URL",
+            "cbm:sampleValue": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ce926545f951c010VgnVCM2000000c205a0aRCRD",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NOMBRE-VIA",
+            "dct:description": "Name of the street where the facility is located",
+            "dct:title": "NOMBRE-VIA",
+            "cbm:sampleValue": "JOSE MARTINEZ DE VELASCO",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CLASE-VIAL",
+            "dct:description": "Type of road (e.g. calle, avenida)",
+            "dct:title": "CLASE-VIAL",
+            "cbm:sampleValue": "CALLE",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TIPO-NUM",
+            "dct:description": "Type of address number (V for vía)",
+            "dct:title": "TIPO-NUM",
+            "cbm:sampleValue": "V",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NUM",
+            "dct:description": "Address number",
+            "dct:title": "NUM",
+            "cbm:sampleValue": "22.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PLANTA",
+            "dct:description": "Floor level (unknown)",
+            "dct:title": "PLANTA",
+            "cbm:sampleValue": "BAJA",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PUERTA",
+            "dct:description": "Door number (unknown)",
+            "dct:title": "PUERTA",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ESCALERAS",
+            "dct:description": "Elevator availability (unknown)",
+            "dct:title": "ESCALERAS",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ORIENTACION",
+            "dct:description": "Facility orientation (unknown)",
+            "dct:title": "ORIENTACION",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LOCALIDAD",
+            "dct:description": "Location of the facility",
+            "dct:title": "LOCALIDAD",
+            "cbm:sampleValue": "MADRID",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PROVINCIA",
+            "dct:description": "Province where the facility is located",
+            "dct:title": "PROVINCIA",
+            "cbm:sampleValue": "MADRID",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CODIGO-POSTAL",
+            "dct:description": "Postal code of the facility's location",
+            "dct:title": "CODIGO-POSTAL",
+            "cbm:sampleValue": "28007.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COD-BARRIO",
+            "dct:description": "Neighborhood code",
+            "dct:title": "COD-BARRIO",
+            "cbm:sampleValue": "3.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "BARRIO",
+            "dct:description": "Name of the neighborhood where the facility is located",
+            "dct:title": "BARRIO",
+            "cbm:sampleValue": "ESTRELLA",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COD-DISTRITO",
+            "dct:description": "District code",
+            "dct:title": "COD-DISTRITO",
+            "cbm:sampleValue": "3.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DISTRITO",
+            "dct:description": "Name of the district where the facility is located",
+            "dct:title": "DISTRITO",
+            "cbm:sampleValue": "RETIRO",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COORDENADA-X",
+            "dct:description": "X-coordinate of the facility's location",
+            "dct:title": "COORDENADA-X",
+            "cbm:sampleValue": "443346",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COORDENADA-Y",
+            "dct:description": "Y-coordinate of the facility's location",
+            "dct:title": "COORDENADA-Y",
+            "cbm:sampleValue": "4473992",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LATITUD",
+            "dct:description": "Latitude of the facility's location",
+            "dct:title": "LATITUD",
+            "cbm:sampleValue": "40.41461489944016",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LONGITUD",
+            "dct:description": "Longitude of the facility's location",
+            "dct:title": "LONGITUD",
+            "cbm:sampleValue": "-3.667774590446818",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TELEFONO",
+            "dct:description": "Phone number of the facility",
+            "dct:title": "TELEFONO",
+            "cbm:sampleValue": "915 571 319",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FAX",
+            "dct:description": "Fax number (unknown)",
+            "dct:title": "FAX",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "EMAIL",
+            "dct:description": "Email address (unknown)",
+            "dct:title": "EMAIL",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TIPO",
+            "dct:description": "Type of facility",
+            "dct:title": "TIPO",
+            "cbm:sampleValue": "/contenido/entidadesYorganismos/CentrosAtencionSocialMayores/ResidenciasApartamentosMayores",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "dcat:Distribution",
+      "dct:format": {
+        "@id": "HttpData-PUSH"
+      },
+      "dcat:accessService": {
+        "@id": "",
+        "@type": "dcat:DataService"
+      },
+      "cbm:hasDataDictionary": {
+        "@type": "cbm:DataDictionary",
+        "cbm:hasField": [
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PK",
+            "dct:description": "Unique identifier for each facility",
+            "dct:title": "PK",
+            "cbm:sampleValue": "23711",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NOMBRE",
+            "dct:description": "Name of the facility",
+            "dct:title": "NOMBRE",
+            "cbm:sampleValue": "Apartamentos Municipales para Mayores 'Retiro'",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DESCRIPCION-ENTIDAD",
+            "dct:description": "Description of the entity (unknown)",
+            "dct:title": "DESCRIPCION-ENTIDAD",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "HORARIO",
+            "dct:description": "Operating hours (unknown)",
+            "dct:title": "HORARIO",
+            "cbm:sampleValue": "De lunes a domingo (Se recomienda no realizar visitas durante el horario de comidas y de descanso)",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "EQUIPAMIENTO",
+            "dct:description": "Facility equipment",
+            "dct:title": "EQUIPAMIENTO",
+            "cbm:sampleValue": "Alojamiento.",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TRANSPORTE",
+            "dct:description": "Transportation options available",
+            "dct:title": "TRANSPORTE",
+            "cbm:sampleValue": "Metro: Sainz de BarandaBus: 15, 30, 56, 143, 202",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DESCRIPCION",
+            "dct:description": "Description of the facility's services and conditions for admission",
+            "dct:title": "DESCRIPCION",
+            "cbm:sampleValue": "Condiciones de Admisión: - Estar empadronado en el municipio de Madrid.- Ser mayor de 65 años (también el cónyuge que conviva con él, siempre que tenga cumplidos los 60 años).- Ser autónomo en la realización de las actividades básicas diarias.- Carecer de vivienda propia o ser ésta inadecuada y/o encontrarse en riesgo por vivir solo.- Estar dispuesto a ingresar en un Centro Residencial Asistido cuando no se valga por sí mismo.",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ACCESIBILIDAD",
+            "dct:description": "Accessibility level (1-3)",
+            "dct:title": "ACCESIBILIDAD",
+            "cbm:sampleValue": "1",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CONTENT-URL",
+            "dct:description": "Link to additional information about the facility",
+            "dct:title": "CONTENT-URL",
+            "cbm:sampleValue": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ce926545f951c010VgnVCM2000000c205a0aRCRD",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NOMBRE-VIA",
+            "dct:description": "Name of the street where the facility is located",
+            "dct:title": "NOMBRE-VIA",
+            "cbm:sampleValue": "JOSE MARTINEZ DE VELASCO",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CLASE-VIAL",
+            "dct:description": "Type of road (e.g. calle, avenida)",
+            "dct:title": "CLASE-VIAL",
+            "cbm:sampleValue": "CALLE",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TIPO-NUM",
+            "dct:description": "Type of address number (V for vía)",
+            "dct:title": "TIPO-NUM",
+            "cbm:sampleValue": "V",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "NUM",
+            "dct:description": "Address number",
+            "dct:title": "NUM",
+            "cbm:sampleValue": "22.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PLANTA",
+            "dct:description": "Floor level (unknown)",
+            "dct:title": "PLANTA",
+            "cbm:sampleValue": "BAJA",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PUERTA",
+            "dct:description": "Door number (unknown)",
+            "dct:title": "PUERTA",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ESCALERAS",
+            "dct:description": "Elevator availability (unknown)",
+            "dct:title": "ESCALERAS",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "ORIENTACION",
+            "dct:description": "Facility orientation (unknown)",
+            "dct:title": "ORIENTACION",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LOCALIDAD",
+            "dct:description": "Location of the facility",
+            "dct:title": "LOCALIDAD",
+            "cbm:sampleValue": "MADRID",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "PROVINCIA",
+            "dct:description": "Province where the facility is located",
+            "dct:title": "PROVINCIA",
+            "cbm:sampleValue": "MADRID",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "CODIGO-POSTAL",
+            "dct:description": "Postal code of the facility's location",
+            "dct:title": "CODIGO-POSTAL",
+            "cbm:sampleValue": "28007.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COD-BARRIO",
+            "dct:description": "Neighborhood code",
+            "dct:title": "COD-BARRIO",
+            "cbm:sampleValue": "3.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "BARRIO",
+            "dct:description": "Name of the neighborhood where the facility is located",
+            "dct:title": "BARRIO",
+            "cbm:sampleValue": "ESTRELLA",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COD-DISTRITO",
+            "dct:description": "District code",
+            "dct:title": "COD-DISTRITO",
+            "cbm:sampleValue": "3.0",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "DISTRITO",
+            "dct:description": "Name of the district where the facility is located",
+            "dct:title": "DISTRITO",
+            "cbm:sampleValue": "RETIRO",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COORDENADA-X",
+            "dct:description": "X-coordinate of the facility's location",
+            "dct:title": "COORDENADA-X",
+            "cbm:sampleValue": "443346",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "COORDENADA-Y",
+            "dct:description": "Y-coordinate of the facility's location",
+            "dct:title": "COORDENADA-Y",
+            "cbm:sampleValue": "4473992",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LATITUD",
+            "dct:description": "Latitude of the facility's location",
+            "dct:title": "LATITUD",
+            "cbm:sampleValue": "40.41461489944016",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "LONGITUD",
+            "dct:description": "Longitude of the facility's location",
+            "dct:title": "LONGITUD",
+            "cbm:sampleValue": "-3.667774590446818",
+            "cbm:datatype": "number",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TELEFONO",
+            "dct:description": "Phone number of the facility",
+            "dct:title": "TELEFONO",
+            "cbm:sampleValue": "915 571 319",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "FAX",
+            "dct:description": "Fax number (unknown)",
+            "dct:title": "FAX",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "EMAIL",
+            "dct:description": "Email address (unknown)",
+            "dct:title": "EMAIL",
+            "cbm:sampleValue": "",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          },
+          {
+            "@type": "cbm:Field",
+            "schema:name": "TIPO",
+            "dct:description": "Type of facility",
+            "dct:title": "TIPO",
+            "cbm:sampleValue": "/contenido/entidadesYorganismos/CentrosAtencionSocialMayores/ResidenciasApartamentosMayores",
+            "cbm:datatype": "string",
+            "dimension_type": "categorical",
+            "measure_type": "reckoning"
+          }
+        ]
+      }
+    }
+  ],
+  "dct:license": "",
+  "dct:accessRights": "",
+  "dct:description": "Metadata for elderly care facilities in Madrid, including their location, accessibility, and services offered.",
+  "dspace:participantId": "",
+  "dct:issued": "2026-03-27T09:37:23.613015+00:00",
+  "dct:type": "Dataset",
+  "dct:modified": "2026-03-27T09:37:23.613015+00:00",
+  "dct:title": "Madrid Elderly Care Facilities",
+  "id": "dataset-1d82794a",
+  "contenttype": "application/json",
+  "@context": {
+    "@vocab": "https://w3id.org/edc/v0.0.1/ns/",
+    "edc": "https://w3id.org/edc/v0.0.1/ns/",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "dspace": "https://w3id.org/dspace/v0.8/",
+    "cbm": "https://w3id.org/cbm/v0.0.1/ns/",
+    "rdf": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/"
+  },
+  "dspace:slug": "elderly"
+}

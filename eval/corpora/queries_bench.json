@@ -1,0 +1,1474 @@
+{
+  "version": "1.2",
+  "description": "Corpus para benchmarks 8.4 / 8.4b / 8.5 (NL -> ADaS -> SQL y ablaciones). 53 consultas: 8 simple, 10 temporal, 10 multi-catalog, 10 summarizability, 10 ambiguous, 5 complex (TOP-K + filtros temporales + multi-agregacion). Cada entrada lleva un ADaSIntent gold + un SQL canonico cuando aplica.",
+  "catalogs_in_scope": {
+    "kiosks": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+    "practices": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+    "encuesta": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+    "taxi": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+    "employees": "dataset-1b73708e",
+    "elderly": "dataset-1d82794a",
+    "sewage": "dataset-343017ba",
+    "elderly_b": "dataset-dda14449"
+  },
+  "queries": [
+    {
+      "id": "simple-01-kiosks-by-district",
+      "query": "¿Cuántos kioscos hay por distrito en Madrid?",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Conteo de kioscos por distrito",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "kioscos",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, COUNT(*) AS total FROM kiosks GROUP BY Distrito"
+    },
+    {
+      "id": "simple-02-sewage-volume-per-district",
+      "query": "Suma del volumen de las plantas de tratamiento de aguas por distrito",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "plantas de tratamiento",
+        "analysis_goal": "Volumen total agregado por distrito",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "semi-tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, SUM(Volumen) AS volumen_total FROM sewage GROUP BY Distrito"
+    },
+    {
+      "id": "simple-03-employees-by-area",
+      "query": "Número de empleados públicos por área de gobierno",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "empleados públicos",
+        "analysis_goal": "Conteo de empleados por área de gobierno",
+        "catalogs_involved": [
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno",
+            "catalog": "dataset-1b73708e",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "empleados",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT \"Área de gobierno\", COUNT(*) AS total FROM employees GROUP BY \"Área de gobierno\""
+    },
+    {
+      "id": "simple-05-kiosks-avg-surface-by-state",
+      "query": "Superficie media de los kioscos según su estado",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Superficie media agregada por estado",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado del quiosco",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT \"Estado del quiosco\", AVG(\"Superficie (m2)\") FROM kiosks GROUP BY \"Estado del quiosco\""
+    },
+    {
+      "id": "simple-06-taxi-incidents-by-state",
+      "query": "Número de incidencias de taxi por estado",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Conteo de incidencias por estado",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Estado, COUNT(*) FROM taxi GROUP BY Estado"
+    },
+    {
+      "id": "simple-07-elderly-centers-by-neighborhood",
+      "query": "Número de centros para mayores por barrio",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "centros para mayores",
+        "analysis_goal": "Conteo de centros por barrio",
+        "catalogs_involved": [
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "BARRIO",
+            "catalog": "dataset-1d82794a",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "centros",
+            "catalog": "dataset-1d82794a",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT BARRIO, COUNT(*) FROM elderly GROUP BY BARRIO"
+    },
+    {
+      "id": "simple-08-practices-by-category",
+      "query": "¿Cuántas buenas prácticas hay registradas por categoría?",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "buenas prácticas",
+        "analysis_goal": "Conteo de prácticas por categoría",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "categoria",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "buenas prácticas",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT categoria, COUNT(*) FROM practices GROUP BY categoria"
+    },
+    {
+      "id": "simple-10-survey-rating-by-district",
+      "query": "Valoración global media del servicio por distrito",
+      "category": "simple",
+      "expected_intent": {
+        "phenomenon": "participantes de encuesta",
+        "analysis_goal": "Valoración media global por distrito",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, AVG(\"Valoración global del servicio recibido\") FROM encuesta GROUP BY Distrito"
+    },
+    {
+      "id": "temporal-01-kiosks-active-2024",
+      "query": "Kioscos abiertos durante 2024",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Listado de kioscos activos en 2024",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha inicio",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "temporal",
+            "temporal_filter": "year=2024"
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT * FROM kiosks WHERE strftime('%Y', \"Fecha inicio\") = '2024'"
+    },
+    {
+      "id": "temporal-02-survey-by-month",
+      "query": "Edad media de los participantes de la encuesta agrupada por mes",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "participantes de encuesta",
+        "analysis_goal": "Edad media por mes",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "MES",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT MES, AVG(Edad) FROM encuesta GROUP BY MES"
+    },
+    {
+      "id": "temporal-03-taxi-2023",
+      "query": "Incidencias de taxi anotadas en 2023",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Listado de incidencias anotadas en 2023",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal",
+            "temporal_filter": "year=2023"
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT * FROM taxi WHERE strftime('%Y', \"Fecha anotación incidencia\") = '2023'"
+    },
+    {
+      "id": "temporal-04-practices-recent",
+      "query": "Buenas prácticas actualizadas durante el último año",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "buenas prácticas",
+        "analysis_goal": "Listado de prácticas actualizadas en el último año",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "fecha_actualizacion",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "type": "temporal",
+            "temporal_filter": "last_year"
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT * FROM practices WHERE fecha_actualizacion >= date('now', '-1 year')"
+    },
+    {
+      "id": "temporal-05-sewage-old",
+      "query": "Plantas de tratamiento construidas antes del año 2000",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "plantas de tratamiento",
+        "analysis_goal": "Listado de plantas con año de construcción < 2000",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "type": "temporal",
+            "temporal_filter": "year<2000"
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT * FROM sewage WHERE \"Año construcción\" < 2000"
+    },
+    {
+      "id": "temporal-06-kiosks-closed-2022",
+      "query": "Kioscos cuya fecha de cierre fue en 2022",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Listado de kioscos cerrados durante 2022",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha fin",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "temporal",
+            "temporal_filter": "year=2022"
+          }
+        ],
+        "summary_attributes": [],
+        "aggregation_type": "raw"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT * FROM kiosks WHERE strftime('%Y', \"Fecha fin\") = '2022'"
+    },
+    {
+      "id": "temporal-07-survey-by-quarter",
+      "query": "Número de encuestas por trimestre",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "participantes de encuesta",
+        "analysis_goal": "Conteo de encuestas por trimestre",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "MES",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "encuestas",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT ((MES-1)/3)+1 AS trimestre, COUNT(*) FROM encuesta GROUP BY trimestre"
+    },
+    {
+      "id": "temporal-08-taxi-monthly-2024",
+      "query": "Incidencias de taxi mes a mes durante 2024",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Conteo mensual de incidencias en 2024",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal",
+            "temporal_filter": "year=2024"
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT strftime('%Y-%m', \"Fecha anotación incidencia\") AS mes, COUNT(*) FROM taxi WHERE strftime('%Y', \"Fecha anotación incidencia\") = '2024' GROUP BY mes"
+    },
+    {
+      "id": "temporal-09-employees-snapshot",
+      "query": "Empleados públicos por fecha de los datos",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "empleados públicos",
+        "analysis_goal": "Conteo de empleados por fecha de snapshot",
+        "catalogs_involved": [
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha de los datos",
+            "catalog": "dataset-1b73708e",
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "empleados",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT \"Fecha de los datos\", COUNT(*) FROM employees GROUP BY \"Fecha de los datos\""
+    },
+    {
+      "id": "temporal-10-taxi-resolution-time",
+      "query": "Tiempo medio de resolución de las incidencias de taxi en días",
+      "category": "temporal",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Diferencia media entre fecha de cierre y de anotación",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha cierre incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal"
+          },
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal"
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "tiempo de resolución",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "AVG",
+            "measure_type": "reckoning"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT AVG(julianday(\"Fecha cierre incidencia\") - julianday(\"Fecha anotación incidencia\")) FROM taxi"
+    },
+    {
+      "id": "multi-01-districts-kiosks-and-elderly",
+      "query": "¿En qué distritos hay tanto kioscos como centros para mayores?",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "distritos con kioscos y centros para mayores",
+        "analysis_goal": "Intersección de distritos entre catálogos",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT DISTINCT k.Distrito FROM kiosks k INNER JOIN elderly e ON k.Distrito = e.DISTRITO"
+    },
+    {
+      "id": "multi-02-taxi-incidents-by-employee-area",
+      "query": "Incidencias de taxi por área de gobierno donde trabajan empleados públicos",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Conteo de incidencias cruzado con áreas de empleados públicos",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno",
+            "catalog": "dataset-1b73708e",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT e.\"Área de gobierno\", COUNT(t.\"N° incidencia\") FROM taxi t JOIN employees e ON t.Distrito = e.Distrito GROUP BY e.\"Área de gobierno\""
+    },
+    {
+      "id": "multi-03-sewage-and-elderly-by-district",
+      "query": "Distritos con plantas de tratamiento y centros para mayores",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "distritos con plantas y centros",
+        "analysis_goal": "Intersección de distritos entre sewage y elderly",
+        "catalogs_involved": [
+          "dataset-343017ba",
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT DISTINCT s.Distrito FROM sewage s INNER JOIN elderly e ON s.Distrito = e.DISTRITO"
+    },
+    {
+      "id": "multi-04-survey-and-kiosks-by-district",
+      "query": "Distritos con encuestas registradas y kioscos activos",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "distritos con encuestas y kioscos",
+        "analysis_goal": "Intersección de distritos entre encuesta y kiosks",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT DISTINCT s.Distrito FROM encuesta s INNER JOIN kiosks k ON s.Distrito = k.Distrito"
+    },
+    {
+      "id": "multi-05-elderly-by-employee-area",
+      "query": "Número de centros para mayores en cada área de gobierno municipal",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "centros para mayores",
+        "analysis_goal": "Conteo de centros agrupados por área de gobierno",
+        "catalogs_involved": [
+          "dataset-1d82794a",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno",
+            "catalog": "dataset-1b73708e",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "centros",
+            "catalog": "dataset-1d82794a",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT emp.\"Área de gobierno\", COUNT(e.PK) FROM elderly e JOIN employees emp ON e.DISTRITO = emp.Distrito GROUP BY emp.\"Área de gobierno\""
+    },
+    {
+      "id": "multi-06-taxi-employees-by-district",
+      "query": "Incidencias de taxi por distrito y plantilla de empleados públicos en el mismo distrito",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "incidencias y empleados",
+        "analysis_goal": "Comparativa por distrito entre incidencias y dotación de empleados",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          },
+          {
+            "attribute": "empleados",
+            "catalog": "dataset-1b73708e",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT t.Distrito, COUNT(DISTINCT t.\"N° incidencia\") AS incidencias, COUNT(DISTINCT emp.\"Nombre y apellidos\") AS empleados FROM taxi t JOIN employees emp ON t.Distrito = emp.Distrito GROUP BY t.Distrito"
+    },
+    {
+      "id": "multi-07-practices-by-employee-area",
+      "query": "Buenas prácticas registradas por área de gobierno de los empleados públicos",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "buenas prácticas",
+        "analysis_goal": "Conteo de prácticas agrupado por área de gobierno",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+          "dataset-1b73708e"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Área de gobierno",
+            "catalog": "dataset-1b73708e",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "buenas prácticas",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT emp.\"Área de gobierno\", COUNT(p.Codigo_identificativo) FROM practices p JOIN employees emp ON p.area_distrito_organismo_empresa_de_adscripcion = emp.\"Área de gobierno\" GROUP BY emp.\"Área de gobierno\""
+    },
+    {
+      "id": "multi-08-elderly-without-kiosks",
+      "query": "Distritos donde hay centros para mayores pero no kioscos",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "distritos sin kioscos",
+        "analysis_goal": "Diferencia de distritos entre elderly y kiosks",
+        "catalogs_involved": [
+          "dataset-1d82794a",
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-1d82794a",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT DISTINCT e.DISTRITO FROM elderly e WHERE e.DISTRITO NOT IN (SELECT k.Distrito FROM kiosks k)"
+    },
+    {
+      "id": "multi-09-kiosks-surface-in-survey-districts",
+      "query": "Superficie media de los kioscos en los distritos con encuestas registradas",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "kioscos",
+        "analysis_goal": "Superficie media de kioscos restringida a distritos con encuestas",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT k.Distrito, AVG(k.\"Superficie (m2)\") FROM kiosks k WHERE k.Distrito IN (SELECT s.Distrito FROM encuesta s) GROUP BY k.Distrito"
+    },
+    {
+      "id": "multi-10-survey-near-elderly",
+      "query": "Encuestas registradas en barrios con centros para mayores",
+      "category": "multi-catalog",
+      "expected_intent": {
+        "phenomenon": "encuestas en barrios con centros",
+        "analysis_goal": "Listado de encuestas filtrado por barrios con centros",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT s.* FROM encuesta s WHERE s.Distrito IN (SELECT e.DISTRITO FROM elderly e)"
+    },
+    {
+      "id": "summarizability-01-sum-of-counts",
+      "query": "Suma del número de incidencias de taxi por estado",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Total de incidencias por estado (operación cuestionable: SUM sobre conteo discreto debería ser COUNT)",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Estado",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "categorical"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": "SELECT Estado, COUNT(*) FROM taxi GROUP BY Estado"
+    },
+    {
+      "id": "summarizability-02-avg-of-ids",
+      "query": "Promedio del PK de los centros para mayores por distrito",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "centros para mayores",
+        "analysis_goal": "Promedio del identificador por distrito (operación carente de sentido semántico)",
+        "catalogs_involved": [
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-1d82794a",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "PK",
+            "catalog": "dataset-1d82794a",
+            "function": "AVG",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-03-sum-of-ages",
+      "query": "Suma total de las edades de los participantes de la encuesta",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "participantes de encuesta",
+        "analysis_goal": "Suma de edades global (operación cuestionable: SUM sobre snapshot no es agregable)",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "SUM",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-04-avg-construction-year",
+      "query": "Promedio del año de construcción de las plantas de tratamiento",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "plantas de tratamiento",
+        "analysis_goal": "Promedio del año de construcción (operación poco significativa semánticamente)",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-05-avg-district-code",
+      "query": "Media del código de distrito de las plantas de tratamiento",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "plantas de tratamiento",
+        "analysis_goal": "Media de un código identificador (operación inválida por summarizability)",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Codigo Distrito",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-06-sum-of-ratings",
+      "query": "Suma total de las valoraciones globales del servicio",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "participantes de encuesta",
+        "analysis_goal": "Suma de una escala Likert (operación carente de sentido: la escala no es aditiva)",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "SUM",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-07-mixed-aggregation",
+      "query": "Cuántas incidencias hay y valoración media simultáneamente sin agrupar",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "incidencias y valoraciones",
+        "analysis_goal": "Combinar COUNT con AVG global sin dimensiones de corte",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          },
+          {
+            "attribute": "Valoración global del servicio recibido",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "cross_table"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-08-sum-of-dates",
+      "query": "Suma total de las fechas de actualización de las buenas prácticas",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "buenas prácticas",
+        "analysis_goal": "Suma de fechas (operación absurda: una fecha no se suma)",
+        "catalogs_involved": [
+          "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "fecha_actualizacion",
+            "catalog": "0a05b8f8014b46830f44f62dccc112a789b8cf1e-3d521648",
+            "function": "SUM",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-09-avg-latitude",
+      "query": "Latitud media de los centros para mayores por distrito",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "centros para mayores",
+        "analysis_goal": "Promedio de coordenada (operación cuestionable: una latitud no es agregable como medida)",
+        "catalogs_involved": [
+          "dataset-1d82794a"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "DISTRITO",
+            "catalog": "dataset-1d82794a",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "LATITUD",
+            "catalog": "dataset-1d82794a",
+            "function": "AVG",
+            "measure_type": "snapshot"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "summarizability-10-sum-of-attempts",
+      "query": "Suma del número de intentos de localización en todas las incidencias",
+      "category": "summarizability",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi",
+        "analysis_goal": "Suma de un contador de eventos (operación cuestionable: tally global)",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "N° de intentos de localización",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "SUM",
+            "measure_type": "tally"
+          }
+        ],
+        "aggregation_type": "aggregated"
+      },
+      "expected_hitl": "none",
+      "expected_summarizability_warning": true,
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-01-missing-column",
+      "query": "Muéstrame el caudal medio por distrito",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "caudal"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-02-incoherent-cross",
+      "query": "Edad media de los kioscos por nacionalidad",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "Edad",
+        "Nacionalidad"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-03-missing-catalog",
+      "query": "Listado de hospitales de Madrid",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "hospitales"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-04-missing-attribute",
+      "query": "Salario medio de los taxistas por distrito",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "Salario",
+        "taxistas"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-05-missing-attribute-temp",
+      "query": "Temperatura media en los distritos durante 2024",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "Temperatura"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-06-no-relation",
+      "query": "Clientes únicos atendidos por cada kiosco",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "clientes",
+        "kioscos"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-07-missing-measure",
+      "query": "Coste de las plantas de tratamiento por año",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "Coste"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-08-incoherent-relation",
+      "query": "Resultados de las encuestas realizadas en los centros para mayores",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "encuesta",
+        "centros"
+      ],
+      "expected_sql_canonical": null,
+      "notes": "Los catálogos de encuesta y elderly no comparten clave común; relación incoherente."
+    },
+    {
+      "id": "ambiguous-09-missing-attribute-env",
+      "query": "Niveles de contaminación atmosférica por distrito",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "contaminación"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "ambiguous-10-missing-attribute-prod",
+      "query": "Producción anual de cada empleado público",
+      "category": "ambiguous",
+      "expected_intent": null,
+      "expected_hitl": "clarification",
+      "expected_gaps_contains": [
+        "Producción"
+      ],
+      "expected_sql_canonical": null
+    },
+    {
+      "id": "complex-01-kiosks-top10-active-by-district",
+      "query": "Media de la superficie de los 10 kioscos mas grandes inaugurados entre 2018 y 2022 que sigan en estado activo, agrupado por distrito.",
+      "category": "complex",
+      "expected_intent": {
+        "phenomenon": "kioscos activos top-10 por superficie",
+        "analysis_goal": "Media de superficie de los 10 kioscos mayores activos inaugurados 2018-2022, por distrito",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Fecha inicio",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "temporal",
+            "temporal_filter": "2018-01-01..2022-12-31"
+          },
+          {
+            "attribute": "Estado del quiosco",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "categorical",
+            "instances": [
+              "Activo"
+            ]
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "AVG",
+            "measure_type": "extensive"
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 10
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, AVG(\"Superficie (m2)\") AS superficie_media FROM (SELECT Distrito, \"Superficie (m2)\" FROM kiosks WHERE \"Fecha inicio\" BETWEEN '2018-01-01' AND '2022-12-31' AND \"Estado del quiosco\" = 'Activo' ORDER BY \"Superficie (m2)\" DESC LIMIT 10) top10 GROUP BY Distrito"
+    },
+    {
+      "id": "complex-02-sewage-top5-pre2000-by-district",
+      "query": "Volumen total y promedio de las 5 plantas de tratamiento con mayor volumen construidas antes del anyo 2000, agrupado por distrito.",
+      "category": "complex",
+      "expected_intent": {
+        "phenomenon": "plantas de tratamiento top-5 anteriores a 2000",
+        "analysis_goal": "Volumen total y promedio por distrito de las 5 plantas mayores construidas antes de 2000",
+        "catalogs_involved": [
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "dataset-343017ba",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Año construcción",
+            "catalog": "dataset-343017ba",
+            "type": "temporal",
+            "temporal_filter": "<2000"
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "extensive"
+          },
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "AVG",
+            "measure_type": "extensive"
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 5
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, SUM(\"Volumen (m3)\") AS volumen_total, AVG(\"Volumen (m3)\") AS volumen_medio FROM (SELECT Distrito, \"Volumen (m3)\" FROM sewage WHERE \"Año construcción\" < 2000 ORDER BY \"Volumen (m3)\" DESC LIMIT 5) top5 GROUP BY Distrito"
+    },
+    {
+      "id": "complex-03-taxi-top3-months-2024",
+      "query": "Top 3 meses de 2024 con mas incidencias resueltas, mostrando ademas el tiempo medio en dias entre anotacion y cierre.",
+      "category": "complex",
+      "expected_intent": {
+        "phenomenon": "incidencias de taxi resueltas",
+        "analysis_goal": "Top 3 meses 2024 con mas incidencias resueltas y su tiempo medio de cierre",
+        "catalogs_involved": [
+          "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Resolución",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "categorical",
+            "instances": [
+              "Resuelta"
+            ]
+          },
+          {
+            "attribute": "Fecha anotación incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "type": "temporal",
+            "temporal_filter": "year=2024"
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "Nº incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "COUNT",
+            "measure_type": "tally"
+          },
+          {
+            "attribute": "Fecha cierre incidencia",
+            "catalog": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+            "function": "AVG",
+            "measure_type": "extensive"
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 3
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT strftime('%m', \"Fecha anotación incidencia\") AS mes, COUNT(*) AS total_incidencias, AVG(julianday(\"Fecha cierre incidencia\") - julianday(\"Fecha anotación incidencia\")) AS dias_promedio FROM taxi WHERE strftime('%Y', \"Fecha anotación incidencia\") = '2024' AND \"Resolución\" = 'Resuelta' GROUP BY mes ORDER BY total_incidencias DESC LIMIT 3"
+    },
+    {
+      "id": "complex-04-encuesta-top5-distritos-edad-valoracion",
+      "query": "Top 5 distritos con mas participantes cuya edad este entre 25 y 65 y cuya valoracion global del servicio sea mayor o igual a 4, mostrando ademas la edad media de cada uno.",
+      "category": "complex",
+      "expected_intent": {
+        "phenomenon": "participantes encuesta filtrados",
+        "analysis_goal": "Top 5 distritos por numero de participantes 25-65 con valoracion >=4, con edad media",
+        "catalogs_involved": [
+          "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "numeric"
+          },
+          {
+            "attribute": "Valoración global del servicio recibido.",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "type": "numeric"
+          }
+        ],
+        "summary_attributes": [
+          {
+            "attribute": "idParticipacion",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "COUNT",
+            "measure_type": "tally"
+          },
+          {
+            "attribute": "Edad",
+            "catalog": "0b4042e413570745faea7737eb30f773e435c8ac-ad0e83ef",
+            "function": "AVG",
+            "measure_type": "intensive"
+          }
+        ],
+        "aggregation_type": "aggregated",
+        "limit": 5
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT Distrito, COUNT(*) AS total_participantes, AVG(CAST(Edad AS NUMERIC)) AS edad_media FROM encuesta WHERE CAST(Edad AS NUMERIC) BETWEEN 25 AND 65 AND CAST(\"Valoración global del servicio recibido.\" AS NUMERIC) >= 4 GROUP BY Distrito ORDER BY total_participantes DESC LIMIT 5"
+    },
+    {
+      "id": "complex-05-kiosks-sewage-by-district",
+      "query": "Por distrito, suma de la superficie total de kioscos y suma del volumen total de plantas de tratamiento, considerando solo los distritos con al menos 5 kioscos.",
+      "category": "complex",
+      "expected_intent": {
+        "phenomenon": "actividad combinada kioscos y plantas de tratamiento",
+        "analysis_goal": "Suma de superficie de kioscos y volumen de plantas por distrito, distritos con >=5 kioscos",
+        "catalogs_involved": [
+          "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+          "dataset-343017ba"
+        ],
+        "explicit_categories": [
+          {
+            "attribute": "Distrito",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "type": "spatial"
+          }
+        ],
+        "implicit_categories": [],
+        "summary_attributes": [
+          {
+            "attribute": "Superficie (m2)",
+            "catalog": "00a3d3a086b43c8b6a1c7d91d31454e6940ac88c-d3529f24",
+            "function": "SUM",
+            "measure_type": "extensive"
+          },
+          {
+            "attribute": "Volumen (m3)",
+            "catalog": "dataset-343017ba",
+            "function": "SUM",
+            "measure_type": "extensive"
+          }
+        ],
+        "aggregation_type": "cross_table",
+        "requires_join": true
+      },
+      "expected_hitl": "none",
+      "expected_sql_canonical": "SELECT k.Distrito, SUM(CAST(k.\"Superficie (m2)\" AS NUMERIC)) AS superficie_total, SUM(s.\"Volumen (m3)\") AS volumen_total FROM kiosks k LEFT JOIN sewage s ON k.Distrito = s.Distrito GROUP BY k.Distrito HAVING COUNT(DISTINCT k.Direccion) >= 5"
+    }
+  ]
+}

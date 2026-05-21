@@ -1,0 +1,63 @@
+{
+  "run_id": "dcat_v2_run",
+  "timestamp": "2026-05-20T18:24:47+00:00",
+  "benchmarks": [
+    "dcat_v2"
+  ],
+  "models": [
+    "llama3.1",
+    "llama3.2",
+    "gemma4",
+    "qwen3"
+  ],
+  "statuses": [
+    {
+      "benchmark": "dcat_v2",
+      "section": "8.3",
+      "model_id": "llama3.1",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\dcat_v2_run\\llama3.1\\dcat_v2.json",
+      "ok": true,
+      "elapsed_s": 2085.2,
+      "summary": {
+        "total": 10
+      }
+    },
+    {
+      "benchmark": "dcat_v2",
+      "section": "8.3",
+      "model_id": "llama3.2",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\dcat_v2_run\\llama3.2\\dcat_v2.json",
+      "ok": true,
+      "elapsed_s": 306.04,
+      "summary": {
+        "total": 10
+      }
+    },
+    {
+      "benchmark": "dcat_v2",
+      "section": "8.3",
+      "model_id": "gemma4",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\dcat_v2_run\\gemma4\\dcat_v2.json",
+      "ok": true,
+      "elapsed_s": 635.37,
+      "summary": {
+        "total": 10
+      }
+    },
+    {
+      "benchmark": "dcat_v2",
+      "section": "8.3",
+      "model_id": "qwen3",
+      "model_dependent": true,
+      "output": "C:\\Users\\juanj\\Desktop\\UA\\Javi\\langgraph\\eval\\results\\dcat_v2_run\\qwen3\\dcat_v2.json",
+      "ok": true,
+      "elapsed_s": 2666.82,
+      "summary": {
+        "total": 10
+      }
+    }
+  ]
+}
