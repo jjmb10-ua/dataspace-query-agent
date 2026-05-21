@@ -2,26 +2,49 @@
   "@id": "dataset-1b73708e",
   "@type": "dct:Dataset",
   "odrl:hasPolicy": {
-    "@id": "ZGF0YXNldC0xYjczNzA4ZQ==:cG9saWN5OnJlc2VhcmNoX29ubHk6ZGF0YXNldC0xYjczNzA4ZQ==",
+    "@id": "policy:open_access:dataset-1b73708e",
     "@type": "odrl:Offer",
     "odrl:permission": [
       {
         "odrl:action": {
           "@id": "odrl:read"
         },
-        "odrl:constraint": [
+        "odrl:duty": [
           {
-            "odrl:leftOperand": "purpose",
-            "odrl:operator": {
-              "@id": "odrl:isAnyOf"
-            },
-            "odrl:rightOperand": [
-              "research",
-              "academic",
-              "scientific"
-            ]
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
           }
-        ],
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:query"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:aggregate"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:use"
+        },
         "odrl:duty": [
           {
             "odrl:action": {
@@ -34,17 +57,23 @@
         "odrl:action": {
           "@id": "odrl:derive"
         },
-        "odrl:constraint": [
+        "odrl:duty": [
           {
-            "odrl:leftOperand": "purpose",
-            "odrl:operator": {
-              "@id": "odrl:isAnyOf"
-            },
-            "odrl:rightOperand": [
-              "research"
-            ]
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          },
+          {
+            "odrl:action": {
+              "@id": "odrl:shareAlike"
+            }
           }
-        ],
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:distribute"
+        },
         "odrl:duty": [
           {
             "odrl:action": {
@@ -58,16 +87,6 @@
       {
         "odrl:action": {
           "@id": "odrl:sell"
-        }
-      },
-      {
-        "odrl:action": {
-          "@id": "odrl:commercialize"
-        }
-      },
-      {
-        "odrl:action": {
-          "@id": "odrl:distribute"
         }
       }
     ],

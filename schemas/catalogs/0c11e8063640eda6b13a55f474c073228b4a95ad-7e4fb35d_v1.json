@@ -2,10 +2,94 @@
   "@id": "0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
   "@type": "dct:Dataset",
   "odrl:hasPolicy": {
-    "@id": "policy:0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
+    "@id": "policy:open_access:0c11e8063640eda6b13a55f474c073228b4a95ad-7e4fb35d",
     "@type": "odrl:Offer",
-    "odrl:permission": {},
-    "odrl:prohibition": [],
+    "odrl:permission": [
+      {
+        "odrl:action": {
+          "@id": "odrl:read"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:query"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:aggregate"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:use"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:derive"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          },
+          {
+            "odrl:action": {
+              "@id": "odrl:shareAlike"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:distribute"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      }
+    ],
+    "odrl:prohibition": [
+      {
+        "odrl:action": {
+          "@id": "odrl:sell"
+        }
+      }
+    ],
     "odrl:obligation": []
   },
   "dcat:distribution": [

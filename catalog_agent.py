@@ -1005,6 +1005,32 @@ def node_save_catalog(state: CatalogState) -> Dict[str, Any]:
             ],
         }
 
+    # ── Política ODRL por defecto en modo headless ──
+    # Si el catálogo no trae política con permisos declarados (caso típico
+    # del modo batch sin revisión humana, en el que ``to_jsonld()`` deja un
+    # esqueleto ``odrl:hasPolicy`` vacío), se aplica ``open_access`` por
+    # defecto. Sin esto, el agente de extracción evaluaría una política sin
+    # permisos y denegaría todas las acciones. ``open_access`` permite
+    # ``read``, ``query`` y ``aggregate`` con atribución como única
+    # obligación, lo cual coincide con la semántica esperada para datasets
+    # abiertos.
+    existing_policy = catalog_jsonld.get("odrl:hasPolicy") or {}
+    perms = existing_policy.get("odrl:permission") or existing_policy.get("permission")
+    has_permissions = bool(perms) if not isinstance(perms, dict) else bool(perms)
+    if not has_permissions:
+        from utils.odrl.profile import DataSpaceProfile
+        from utils.odrl.serializer import to_dataspace_jsonld
+        asset_id_for_policy = catalog_jsonld.get("@id", "unknown")
+        default_policy = DataSpaceProfile.create_policy_from_pattern(
+            pattern_name="open_access",
+            asset_id=asset_id_for_policy,
+        )
+        catalog_jsonld["odrl:hasPolicy"] = to_dataspace_jsonld(default_policy)
+        logger.info(
+            f"Política ODRL ausente o sin permisos; aplicado patrón 'open_access' "
+            f"por defecto a '{asset_id_for_policy}'."
+        )
+
     # ── Se guarda en fichero JSON ──
     asset_id = catalog_jsonld.get("@id", "unknown")
     output_dir = Path("schemas/catalogs")

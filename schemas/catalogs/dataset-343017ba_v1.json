@@ -2,9 +2,45 @@
   "@id": "dataset-343017ba",
   "@type": "dct:Dataset",
   "odrl:hasPolicy": {
-    "@id": "ZGF0YXNldC0zNDMwMTdiYQ==:cG9saWN5Om9wZW5fYWNjZXNzOmRhdGFzZXQtMzQzMDE3YmE=",
+    "@id": "policy:open_access:dataset-343017ba",
     "@type": "odrl:Offer",
     "odrl:permission": [
+      {
+        "odrl:action": {
+          "@id": "odrl:read"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:query"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:aggregate"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
       {
         "odrl:action": {
           "@id": "odrl:use"

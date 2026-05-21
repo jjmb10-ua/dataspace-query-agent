@@ -2,39 +2,91 @@
   "@id": "dataset-dda14449",
   "@type": "dct:Dataset",
   "odrl:hasPolicy": {
-    "@id": "ZGF0YXNldC1kZGExNDQ0OQ==:cG9saWN5OmFnZ3JlZ2F0ZV9tZWFuX29ubHk6ZGF0YXNldC1kZGExNDQ0OQ==",
+    "@id": "policy:open_access:dataset-dda14449",
     "@type": "odrl:Offer",
-    "odrl:permission": {
-      "odrl:action": {
-        "@id": "odrl:aggregate"
-      },
-      "odrl:duty": [
-        {
-          "odrl:action": {
-            "@id": "odrl:attribute"
-          }
-        }
-      ]
-    },
-    "odrl:prohibition": [
+    "odrl:permission": [
       {
         "odrl:action": {
           "@id": "odrl:read"
-        }
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
       },
       {
         "odrl:action": {
-          "@id": "odrl:export"
-        }
+          "@id": "odrl:query"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
       },
       {
         "odrl:action": {
-          "@id": "odrl:copy"
-        }
+          "@id": "odrl:aggregate"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:use"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      },
+      {
+        "odrl:action": {
+          "@id": "odrl:derive"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          },
+          {
+            "odrl:action": {
+              "@id": "odrl:shareAlike"
+            }
+          }
+        ]
       },
       {
         "odrl:action": {
           "@id": "odrl:distribute"
+        },
+        "odrl:duty": [
+          {
+            "odrl:action": {
+              "@id": "odrl:attribute"
+            }
+          }
+        ]
+      }
+    ],
+    "odrl:prohibition": [
+      {
+        "odrl:action": {
+          "@id": "odrl:sell"
         }
       }
     ],

@@ -37,6 +37,9 @@ POLICY_PATTERNS: Dict[str, Dict[str, Any]] = {
     "open_access": {
         "description": "Datos abiertos con atribución obligatoria (CC-BY)",
         "permissions": [
+            {"action": "read", "duties": ["attribute"]},
+            {"action": "query", "duties": ["attribute"]},
+            {"action": "aggregate", "duties": ["attribute"]},
             {"action": "use", "duties": ["attribute"]},
             {"action": "derive", "duties": ["attribute", "shareAlike"]},
             {"action": "distribute", "duties": ["attribute"]}

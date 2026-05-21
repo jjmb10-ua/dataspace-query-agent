@@ -10,6 +10,11 @@ mecanismo de respaldo.
 
 Proyecto desarrollado como Trabajo de Fin de Grado.
 
+> Este TFG se ha desarrollado en el marco del proyecto CLIO (Descubrimiento
+> de datos basado en CatáLogos Inteligentes para espacios de datOs),
+> financiado por el Ministerio para la Transformación Digital y de la
+> Función Pública de España con fondos NextGenEU (TSI-100130-2024-69).
+
 ## Inicio rápido
 
 ```bash
